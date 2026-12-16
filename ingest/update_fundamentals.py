@@ -145,17 +145,30 @@ def parse_publish_date(value):
     return datetime.min
 
 
+
 def latest_financial_disclosure(session, oid, start_date, end_date):
     payload = {
         "fromDate": start_date.isoformat(),
         "toDate": end_date.isoformat(),
         "memberType": "IGS",
-        "disclosureClass": "FR",
-        "subjectList": [FINANCIAL_REPORT_SUBJECT],
         "mkkMemberOidList": [oid],
         "inactiveMkkMemberOidList": [],
+        "disclosureClass": "FR",
+        "subjectList": [FINANCIAL_REPORT_SUBJECT],
+        "isLate": "",
+        "mainSector": "",
+        "sector": "",
+        "subSector": "",
+        "marketOid": "",
+        "index": "",
+        "bdkReview": "",
         "bdkMemberOidList": [],
+        "year": "",
+        "term": "",
+        "ruleType": "",
+        "period": "",
         "fromSrc": False,
+        "srcCategory": "",
         "disclosureIndexList": [],
     }
 
@@ -164,7 +177,11 @@ def latest_financial_disclosure(session, oid, start_date, end_date):
         KAP_DISCLOSURES,
         method="post",
         json=payload,
-        headers={**HEADERS, "Content-Type": "application/json"},
+        headers={
+            **HEADERS,
+            "Content-Type": "application/json",
+            "Origin": "https://www.kap.org.tr",
+        },
     )
 
     if not isinstance(data, list):
@@ -178,10 +195,14 @@ def latest_financial_disclosure(session, oid, start_date, end_date):
         and item.get("disclosureIndex")
         and item.get("disclosureClass") == "FR"
     ]
+
     if not reports:
         return None
 
-    return max(reports, key=lambda item: parse_publish_date(item.get("publishDate")))
+    return max(
+        reports,
+        key=lambda item: parse_publish_date(item.get("publishDate"))
+    )
 
 
 def extract_statement_rows(html):
