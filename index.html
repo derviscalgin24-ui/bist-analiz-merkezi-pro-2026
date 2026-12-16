@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="tr">
 <head>
@@ -40,11 +39,20 @@ th{color:#a9c5e4}
 .warn{color:var(--gold)}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .result{line-height:1.7;font-size:13px}
+.stock-row{cursor:pointer}
+.stock-row:hover,.stock-row:active{background:#1b3049}
+.stock-row td:first-child{color:#8ecbff}
+.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.detail-item{background:var(--p2);border:1px solid var(--line);padding:11px;border-radius:9px;min-width:0}
+.detail-item small{display:block;color:var(--muted);font-size:11px}
+.detail-item strong{display:block;margin-top:5px;font-size:16px;overflow-wrap:anywhere}
+#stockDetail{display:none;margin-top:12px;scroll-margin-top:12px}
 footer{color:var(--muted);font-size:11px;padding:22px 4px}
 @media(max-width:700px){
 .stats{grid-template-columns:repeat(2,1fr)}
 .grid{grid-template-columns:1fr}
 .stat strong{font-size:19px}
+.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -94,7 +102,8 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 
 <div class="panel" style="margin-top:12px">
 <h2>BIST hisse listesi</h2>
-<input id="search" placeholder="Hisse kodu ara…" oninput="renderTable()">
+<p class="muted small">Ayrıntısını görmek istediğin hisseye dokun.</p>
+<input id="search" placeholder="Hisse kodu ara…">
 <div class="tablewrap">
 <table>
 <thead>
@@ -106,6 +115,14 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <tbody id="stockRows"><tr><td colspan="10">Veri yükleniyor…</td></tr></tbody>
 </table>
 </div>
+</div>
+
+<div class="panel" id="stockDetail">
+<div class="actions" style="justify-content:space-between;align-items:center">
+<h2 id="detailTitle">Hisse ayrıntısı</h2>
+<button class="btn" id="closeDetail">Kapat ✕</button>
+</div>
+<div id="detailBody"></div>
 </div>
 </section>
 
@@ -201,7 +218,7 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <h2>Veri Merkezi</h2>
 <p id="dataInfo" class="result muted">Otomatik veri dosyası kontrol ediliyor.</p>
 <div class="actions">
-<button class="btn primary" onclick="loadMarket()">Veriyi şimdi yenile</button>
+<button class="btn primary" id="refreshData">Veriyi şimdi yenile</button>
 </div>
 <p class="small muted">Kaynak: data/market.json • Yahoo Finance / yfinance • KAP şirket evreni. Güncelleme GitHub Actions tarafından yapılır.</p>
 </div>
@@ -235,6 +252,69 @@ b.classList.add("active");
 document.getElementById(b.dataset.tab).classList.add("active");
 };
 });
+
+document.getElementById("search").addEventListener("input",renderTable);
+document.getElementById("closeDetail").addEventListener("click",()=>{
+document.getElementById("stockDetail").style.display="none";
+});
+document.getElementById("refreshData").addEventListener("click",loadMarket);
+
+/* Hisse satırına dokunulduğunda ayrıntıyı aç */
+document.getElementById("stockRows").addEventListener("click",e=>{
+const row=e.target.closest("tr[data-ticker]");
+if(!row)return;
+openStock(row.dataset.ticker);
+});
+
+function openStock(ticker){
+const s=stocks.find(x=>String(x.ticker)===String(ticker));
+if(!s)return;
+
+const box=document.getElementById("stockDetail");
+document.getElementById("detailTitle").textContent=s.ticker+" · Hisse ayrıntısı";
+
+const item=(label,value,suffix="")=>`
+<div class="detail-item">
+<small>${label}</small>
+<strong>${fmt(value)}${suffix}</strong>
+</div>`;
+
+document.getElementById("detailBody").innerHTML=`
+<div class="detail-grid">
+${item("Son fiyat",s.price," TL")}
+${item("Günlük değişim",s.change_pct,"%")}
+${item("İşlem hacmi",s.volume)}
+${item("RSI 14",s.rsi)}
+${item("MACD",s.macd)}
+${item("MACD sinyal",s.macd_signal)}
+${item("MACD histogram",s.macd_histogram)}
+${item("MA20",s.ma20," TL")}
+${item("MA50",s.ma50," TL")}
+${item("MA100",s.ma100," TL")}
+${item("MA200",s.ma200," TL")}
+${item("ATR14",s.atr14," TL")}
+${item("ATR %",s.atr_pct,"%")}
+${item("Bollinger alt",s.bb_lower," TL")}
+${item("Bollinger orta",s.bb_middle," TL")}
+${item("Bollinger üst",s.bb_upper," TL")}
+${item("20 günlük getiri",s.return_20d_pct,"%")}
+${item("60 günlük getiri",s.return_60d_pct,"%")}
+${item("120 günlük getiri",s.return_120d_pct,"%")}
+${item("252 günlük en yüksek",s.high252," TL")}
+${item("252 günlük en düşük",s.low252," TL")}
+${item("Zirveden düşüş",s.drawdown252_pct,"%")}
+${item("20 günlük ortalama hacim",s.avg_volume20)}
+${item("Yıllıklandırılmış oynaklık",s.volatility20_annualized_pct,"%")}
+</div>
+<p class="muted small" style="margin-top:14px">
+Veri tarihi: ${esc(s.as_of||"—")}<br>
+Kaynak: ${esc(meta.price_source||"Yahoo Finance")}<br>
+Bu ayrıntı ekranı mevcut fiyat ve teknik verileri gösterir. Temel bilanço, adil değer, AKD ve takas verileri henüz bağlı değildir.
+</p>`;
+
+box.style.display="block";
+box.scrollIntoView({behavior:"smooth",block:"start"});
+}
 
 async function loadMarket(){
 const box=document.getElementById("status");
@@ -289,21 +369,16 @@ const macd=Number(s.macd);
 const sig=Number(s.macd_signal);
 
 let parts=[];
-
 if(valid(s.rsi))parts.push(r>=70?"RSI yüksek":r<=30?"RSI düşük":"RSI orta");
-
 if(valid(s.price)&&valid(s.ma20)&&valid(s.ma50)){
 parts.push(p>m20&&m20>m50?"Kısa trend pozitif":p<m20&&m20<m50?"Kısa trend negatif":"Ortalamalar karışık");
 }
-
 if(valid(s.price)&&valid(s.ma200)){
 parts.push(p>m200?"MA200 üzerinde":"MA200 altında");
 }
-
 if(valid(s.macd)&&valid(s.macd_signal)){
-parts.push(macd>sig?"MACD pozitif":"MACD negatif");
+parts.push(macd>sig?"MACD sinyal üzerinde":"MACD sinyal altında");
 }
-
 const view=parts.length?parts.join(" · "):"Yetersiz veri";
 
 return `<tr>
@@ -352,10 +427,10 @@ return `<tr>
 
 function renderTable(){
 const term=(document.getElementById("search")?.value||"").toUpperCase();
-const arr=stocks.filter(s=>String(s.ticker).includes(term));
+const arr=stocks.filter(s=>String(s.ticker).toUpperCase().includes(term));
 
 document.getElementById("stockRows").innerHTML=arr.map(s=>`
-<tr>
+<tr class="stock-row" data-ticker="${esc(s.ticker)}">
 <td><b>${esc(s.ticker)}</b></td>
 <td>${fmt(s.price)}</td>
 <td class="${Number(s.change_pct)>=0?"good":"bad"}">${fmt(s.change_pct)}%</td>
