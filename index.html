@@ -1,44 +1,381 @@
+
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><title>BIST Analiz Merkezi PRO</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>BIST Analiz Merkezi PRO</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--bg:#0b1220;--p:#121e30;--p2:#17263b;--line:#263951;--txt:#edf4ff;--muted:#9eb0c7;--green:#27c28a;--red:#ff6677;--gold:#f3c969;--blue:#6eb6ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,Arial}header{padding:17px;background:#101c2d;border-bottom:1px solid var(--line)}h1{font-size:21px;margin:0 0 5px}header p{margin:0;color:var(--muted);font-size:12px}main{max-width:1200px;margin:auto;padding:14px}.notice{background:#302719;border:1px solid #70572c;color:#ffe4a3;padding:11px;border-radius:10px;font-size:13px;margin-bottom:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}.stat,.panel{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:13px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:22px}nav{display:flex;gap:7px;overflow:auto;padding:5px 0 12px}nav button,.btn{background:var(--p2);color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:10px 12px;white-space:nowrap;cursor:pointer}nav button.active,.btn.primary{background:#174a70;border-color:#347fb2}section{display:none}section.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;color:#cfe2f8}input,select{background:#0c1727;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:11px;margin:5px 0}input{width:100%}.muted{color:var(--muted)}.small{font-size:12px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:#a9c5e4}.tablewrap{overflow:auto;max-height:520px}.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--gold)}.pill{display:inline-block;padding:4px 7px;border-radius:20px;background:#26384e;font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.result{line-height:1.7;font-size:13px}footer{color:var(--muted);font-size:11px;padding:22px 4px}@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.stat strong{font-size:19px}}
-</style></head>
+:root{--bg:#0b1220;--p:#121e30;--p2:#17263b;--line:#263951;--txt:#edf4ff;--muted:#9eb0c7;--green:#27c28a;--red:#ff6677;--gold:#f3c969}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,Arial}
+header{padding:17px;background:#101c2d;border-bottom:1px solid var(--line)}
+h1{font-size:21px;margin:0 0 5px}
+header p{margin:0;color:var(--muted);font-size:12px}
+main{max-width:1300px;margin:auto;padding:14px}
+.notice{background:#302719;border:1px solid #70572c;color:#ffe4a3;padding:11px;border-radius:10px;font-size:13px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}
+.stat,.panel{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:13px}
+.stat small{display:block;color:var(--muted)}
+.stat strong{font-size:22px}
+nav{display:flex;gap:7px;overflow:auto;padding:5px 0 12px}
+nav button,.btn{background:var(--p2);color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:10px 12px;white-space:nowrap;cursor:pointer}
+nav button.active,.btn.primary{background:#174a70;border-color:#347fb2}
+section{display:none}
+section.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+h2{font-size:17px;margin:0 0 12px}
+h3{font-size:14px;color:#cfe2f8}
+input{background:#0c1727;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:11px;margin:5px 0;width:100%}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:#a9c5e4}
+.tablewrap{overflow:auto;max-height:520px}
+.good{color:var(--green)}
+.bad{color:var(--red)}
+.warn{color:var(--gold)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.result{line-height:1.7;font-size:13px}
+footer{color:var(--muted);font-size:11px;padding:22px 4px}
+@media(max-width:700px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid{grid-template-columns:1fr}
+.stat strong{font-size:19px}
+}
+</style>
+</head>
 <body>
-<header><h1>BIST ANALİZ MERKEZİ PRO</h1><p>Kalite • Gerçek Değer • Zamanlama • Risk • Piyasa Akışı</p></header>
+<header>
+<h1>BIST ANALİZ MERKEZİ PRO</h1>
+<p>Kalite • Gerçek Değer • Zamanlama • Risk • Piyasa Akışı</p>
+</header>
+
 <main>
 <div class="notice" id="status">Veri dosyası yükleniyor…</div>
+
 <div class="stats">
 <div class="stat"><small>Verisi alınan hisse</small><strong id="nStocks">—</strong></div>
 <div class="stat"><small>Evren</small><strong id="universe">—</strong></div>
 <div class="stat"><small>Veri tarihi</small><strong id="dataDate" style="font-size:15px">—</strong></div>
 <div class="stat"><small>Eksik hisse</small><strong id="missing">—</strong></div>
 </div>
-<nav><button class="active" data-tab="overview">Genel Bakış</button><button data-tab="quality">1 · Kalite</button><button data-tab="value">2 · Gerçek Değer</button><button data-tab="timing">3 · Zamanlama</button><button data-tab="risk">4 · Risk</button><button data-tab="flow">5 · Kurum/Piyasa</button><button data-tab="data">Veri Merkezi</button></nav>
+
+<nav>
+<button class="active" data-tab="overview">Genel Bakış</button>
+<button data-tab="quality">1 · Kalite</button>
+<button data-tab="value">2 · Gerçek Değer</button>
+<button data-tab="timing">3 · Zamanlama</button>
+<button data-tab="risk">4 · Risk</button>
+<button data-tab="flow">5 · Kurum/Piyasa</button>
+<button data-tab="data">Veri Merkezi</button>
+</nav>
+
 <section id="overview" class="active">
-<div class="grid"><div class="panel"><h2>Veri özeti</h2><div id="summary" class="result muted">Veri bekleniyor.</div></div><div class="panel"><h2>Veri sınırları</h2><div class="result">• Fiyat ve teknik göstergeler Yahoo Finance kaynaklıdır.<br>• Veriler gecikmeli veya gün sonudur; canlı veri değildir.<br>• Temel bilanço, nakit akışı, temettü, AKD, takas ve kademe henüz bağlı değildir.<br>• Eksik veriyle kalite veya gerçek değer sonucu üretilmez.</div></div></div>
-<div class="panel" style="margin-top:12px"><h2>BIST hisse listesi</h2><input id="search" placeholder="Hisse kodu ara…" oninput="renderTable()"><div class="tablewrap"><table><thead><tr><th>Kod</th><th>Fiyat</th><th>Günlük %</th><th>Hacim</th><th>RSI</th><th>MACD</th><th>MA20</th><th>MA50</th><th>MA200</th><th>Tarih</th></tr></thead><tbody id="stockRows"><tr><td colspan="10">Veri yükleniyor…</td></tr></tbody></table></div></div>
+<div class="grid">
+<div class="panel">
+<h2>Veri özeti</h2>
+<div id="summary" class="result muted">Veri bekleniyor.</div>
+</div>
+<div class="panel">
+<h2>Veri sınırları</h2>
+<div class="result">
+• Fiyat ve teknik göstergeler Yahoo Finance kaynaklıdır.<br>
+• Veriler gecikmeli veya gün sonudur; canlı değildir.<br>
+• Temel bilanço, nakit akışı ve temettü henüz bağlı değildir.<br>
+• AKD, takas ve kademe verisi henüz bağlı değildir.<br>
+• Eksik veriyle kalite veya gerçek değer sonucu üretilmez.
+</div>
+</div>
+</div>
+
+<div class="panel" style="margin-top:12px">
+<h2>BIST hisse listesi</h2>
+<input id="search" placeholder="Hisse kodu ara…" oninput="renderTable()">
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Kod</th><th>Fiyat</th><th>Günlük %</th><th>Hacim</th>
+<th>RSI</th><th>MACD</th><th>MA20</th><th>MA50</th><th>MA200</th><th>Tarih</th>
+</tr>
+</thead>
+<tbody id="stockRows"><tr><td colspan="10">Veri yükleniyor…</td></tr></tbody>
+</table>
+</div>
+</div>
 </section>
-<section id="quality"><div class="panel"><h2>1 · Kaliteli hisse bulma motoru</h2><div class="notice">Temel bilanço verileri henüz bağlı değil. Bu nedenle hisse kalite puanı veya sıralaması oluşturulmuyor.</div><p class="muted small">Gerekli alanlar: ROE, ROIC, net borç, faiz karşılama, faaliyet nakit akışı, serbest nakit akışı, özsermaye büyümesi ve kâr kalitesi.</p></div></section>
-<section id="value"><div class="panel"><h2>2 · Gerçek değer hesaplama</h2><div class="notice">FCF, net borç, pay sayısı ve güncel finansal dönem verileri olmadan adil değer hesaplanmaz. Bu veriler henüz bağlı değil.</div></div></section>
-<section id="timing"><div class="panel"><h2>3 · Alım-satım zamanlama motoru</h2><p class="muted small">Teknik göstergeler otomatik veri dosyasından okunur. Bunlar tek başına al/sat tavsiyesi değildir.</p><div class="tablewrap"><table><thead><tr><th>Hisse</th><th>RSI</th><th>MACD</th><th>MACD sinyal</th><th>MA20</th><th>MA50</th><th>MA200</th><th>Teknik görünüm</th></tr></thead><tbody id="timingRows"></tbody></table></div></div></section>
-<section id="risk"><div class="panel"><h2>4 · Risk kontrol motoru</h2><div class="notice">Temel borç, likidite, nakit akışı ve bilanço kalemleri henüz gelmedi. Finansal risk puanı üretilmiyor.</div><p class="muted small">Fiyat verisi tek başına şirketin finansal riskini ölçmeye yetmez.</p></div></section>
-<section id="flow"><div class="panel"><h2>5 · Kurum ve piyasa hareketleri</h2><div class="notice">AKD, aracı kurum dağılımı, takas değişimi ve 20/25 kademe verisi bağlı değildir. Uydurma veri gösterilmez.</div></div></section>
-<section id="data"><div class="panel"><h2>Veri Merkezi</h2><p id="dataInfo" class="result muted">Otomatik veri dosyası kontrol ediliyor.</p><div class="actions"><button class="btn primary" onclick="loadMarket()">Veriyi şimdi yenile</button></div><p class="small muted">Kaynak: data/market.json • Yahoo Finance / yfinance • KAP şirket evreni. Güncelleme GitHub Actions tarafından yapılır.</p></div></section>
-<footer>Otomatik veri bağlantılı sürüm • Veriler cihazda saklanmaz; GitHub'daki market.json dosyasından okunur. Yatırım tavsiyesi değildir.</footer>
+
+<section id="quality">
+<div class="panel">
+<h2>1 · Kaliteli hisse bulma motoru</h2>
+<div class="notice">Temel bilanço verileri henüz bağlı değil. Bu nedenle kalite puanı veya hisse sıralaması üretilmiyor.</div>
+<p class="muted small">Gerekli alanlar: ROE, ROIC, net borç, faiz karşılama, faaliyet nakit akışı, serbest nakit akışı, özsermaye büyümesi ve kâr kalitesi.</p>
+</div>
+</section>
+
+<section id="value">
+<div class="panel">
+<h2>2 · Gerçek değer hesaplama</h2>
+<div class="notice">Serbest nakit akışı, net borç, pay sayısı ve güncel finansal dönem verileri olmadan adil değer hesaplanmaz.</div>
+</div>
+</section>
+
+<section id="timing">
+<div class="panel">
+<h2>3 · Teknik zamanlama motoru</h2>
+<p class="muted small">Göstergeler otomatik veri dosyasından okunur. Teknik görünüm tek başına alım veya satım tavsiyesi değildir.</p>
+
+<h3>Trend ve momentum göstergeleri</h3>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Hisse</th><th>RSI</th><th>MACD</th><th>MACD sinyal</th><th>Histogram</th>
+<th>MA20</th><th>MA50</th><th>MA100</th><th>MA200</th><th>Teknik görünüm</th>
+</tr>
+</thead>
+<tbody id="timingRows"></tbody>
+</table>
+</div>
+
+<h3 style="margin-top:20px">Volatilite ve Bollinger göstergeleri</h3>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Hisse</th><th>ATR14</th><th>ATR %</th><th>Bollinger alt</th>
+<th>Bollinger orta</th><th>Bollinger üst</th><th>20g oynaklık yıllık %</th>
+</tr>
+</thead>
+<tbody id="volatilityRows"></tbody>
+</table>
+</div>
+
+<h3 style="margin-top:20px">Getiri ve fiyat aralığı</h3>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Hisse</th><th>20g getiri %</th><th>60g getiri %</th>
+<th>120g getiri %</th><th>252g en yüksek</th>
+<th>252g en düşük</th><th>Zirveden düşüş %</th>
+</tr>
+</thead>
+<tbody id="performanceRows"></tbody>
+</table>
+</div>
+
+<h3 style="margin-top:20px">Hacim analizi</h3>
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>Hisse</th><th>Günlük hacim</th><th>20g ortalama hacim</th><th>Hacim / ortalama</th></tr>
+</thead>
+<tbody id="volumeRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="risk">
+<div class="panel">
+<h2>4 · Risk kontrol motoru</h2>
+<div class="notice">Temel borç, likidite, nakit akışı ve bilanço kalemleri henüz bağlı değil. Finansal risk puanı üretilmiyor.</div>
+<p class="muted small">Fiyat verisi tek başına şirketin finansal riskini ölçmeye yetmez. ATR ve volatilite göstergeleri teknik fiyat riskini incelemek için kullanılabilir.</p>
+</div>
+</section>
+
+<section id="flow">
+<div class="panel">
+<h2>5 · Kurum ve piyasa hareketleri</h2>
+<div class="notice">AKD, aracı kurum dağılımı, takas değişimi ve 20/25 kademe verisi henüz bağlı değildir. Uydurma veri gösterilmez.</div>
+</div>
+</section>
+
+<section id="data">
+<div class="panel">
+<h2>Veri Merkezi</h2>
+<p id="dataInfo" class="result muted">Otomatik veri dosyası kontrol ediliyor.</p>
+<div class="actions">
+<button class="btn primary" onclick="loadMarket()">Veriyi şimdi yenile</button>
+</div>
+<p class="small muted">Kaynak: data/market.json • Yahoo Finance / yfinance • KAP şirket evreni. Güncelleme GitHub Actions tarafından yapılır.</p>
+</div>
+</section>
+
+<footer>
+Otomatik veri bağlantılı sürüm • Veriler GitHub'daki market.json dosyasından okunur. Yatırım tavsiyesi değildir.
+</footer>
 </main>
+
 <script>
 let stocks=[],meta={};
-const fmt=v=>v===null||v===undefined||v===""?"—":Number(v).toLocaleString("tr-TR",{maximumFractionDigits:2});
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll("section").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
-async function loadMarket(){let box=document.getElementById("status");box.textContent="Piyasa verisi alınıyor…";try{let r=await fetch("./data/market.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("market.json HTTP "+r.status);let j=await r.json();if(!Array.isArray(j.records))throw Error("Veri dosyasının records alanı bulunamadı.");stocks=j.records;meta=j;render();let d=(j.generated_at||"").replace("T"," ").replace("+00:00"," UTC");box.innerHTML='<b class="good">Otomatik veri bağlantısı başarılı.</b> Veriler gecikmeli/gün sonudur; canlı değildir. Son dosya üretimi: '+esc(d);document.getElementById("dataInfo").textContent=`${stocks.length} kayıt okundu. Evren ${j.universe_count??"—"}; veri alınamayan ${j.missing_count??"—"}. Kaynak: ${j.price_source||"—"}.`;}catch(e){box.innerHTML='<b class="bad">Veri okunamadı:</b> '+esc(e.message)+' — GitHub Actions ile veri dosyasının üretildiğini kontrol et.';document.getElementById("dataInfo").textContent=e.message;}}
-function render(){document.getElementById("nStocks").textContent=stocks.length;document.getElementById("universe").textContent=meta.universe_count??"—";document.getElementById("missing").textContent=meta.missing_count??"—";document.getElementById("dataDate").textContent=(stocks[0]?.as_of)||"—";document.getElementById("summary").innerHTML=`<b>${stocks.length}</b> hisse için fiyat ve teknik veri yüklendi.<br>Şirket evreni: <b>${meta.universe_count??"—"}</b><br>Veri alınamayan: <b>${meta.missing_count??"—"}</b><br>Veri üretim zamanı: <b>${esc(meta.generated_at||"—")}</b><br>Kaynak: ${esc(meta.price_source||"—")}.`;renderTable();document.getElementById("timingRows").innerHTML=stocks.map(s=>{let r=Number(s.rsi),view=Number.isFinite(r)?(r>=70?"RSI yüksek":r<=30?"RSI düşük":"RSI orta"):"Eksik";return `<tr><td><b>${esc(s.ticker)}</b></td><td>${fmt(s.rsi)}</td><td>${fmt(s.macd)}</td><td>${fmt(s.macd_signal)}</td><td>${fmt(s.ma20)}</td><td>${fmt(s.ma50)}</td><td>${fmt(s.ma200)}</td><td>${view}</td></tr>`}).join("");}
-function renderTable(){let term=(document.getElementById("search")?.value||"").toUpperCase();let arr=stocks.filter(s=>String(s.ticker).includes(term));document.getElementById("stockRows").innerHTML=arr.map(s=>`<tr><td><b>${esc(s.ticker)}</b></td><td>${fmt(s.price)}</td><td class="${Number(s.change_pct)>=0?"good":"bad"}">${fmt(s.change_pct)}%</td><td>${fmt(s.volume)}</td><td>${fmt(s.rsi)}</td><td>${fmt(s.macd)}</td><td>${fmt(s.ma20)}</td><td>${fmt(s.ma50)}</td><td>${fmt(s.ma200)}</td><td>${esc(s.as_of||"—")}</td></tr>`).join("")||'<tr><td colspan="10">Eşleşme yok</td></tr>'}
+
+const fmt=v=>{
+if(v===null||v===undefined||v==="")return "—";
+const n=Number(v);
+return Number.isFinite(n)?n.toLocaleString("tr-TR",{maximumFractionDigits:2}):"—";
+};
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+const valid=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v));
+
+document.querySelectorAll("nav button").forEach(b=>{
+b.onclick=()=>{
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+document.querySelectorAll("section").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+document.getElementById(b.dataset.tab).classList.add("active");
+};
+});
+
+async function loadMarket(){
+const box=document.getElementById("status");
+box.textContent="Piyasa verisi alınıyor…";
+
+try{
+const r=await fetch("./data/market.json?ts="+Date.now(),{cache:"no-store"});
+if(!r.ok)throw Error("market.json HTTP "+r.status);
+
+const j=await r.json();
+if(!Array.isArray(j.records))throw Error("Veri dosyasının records alanı bulunamadı.");
+
+stocks=j.records;
+meta=j;
+render();
+
+const d=(j.generated_at||"").replace("T"," ").replace("+00:00"," UTC");
+box.innerHTML='<b class="good">Otomatik veri bağlantısı başarılı.</b> Veriler gecikmeli/gün sonudur; canlı değildir. Son üretim: '+esc(d);
+
+document.getElementById("dataInfo").textContent=
+`${stocks.length} kayıt okundu. Evren ${j.universe_count??"—"}; veri alınamayan ${j.missing_count??"—"}. Kaynak: ${j.price_source||"—"}. Şema: ${j.schema_version??"—"}.`;
+
+}catch(e){
+box.innerHTML='<b class="bad">Veri okunamadı:</b> '+esc(e.message);
+document.getElementById("dataInfo").textContent=e.message;
+}
+}
+
+function render(){
+document.getElementById("nStocks").textContent=stocks.length;
+document.getElementById("universe").textContent=meta.universe_count??"—";
+document.getElementById("missing").textContent=meta.missing_count??"—";
+document.getElementById("dataDate").textContent=stocks[0]?.as_of||"—";
+
+document.getElementById("summary").innerHTML=
+`<b>${stocks.length}</b> hisse için fiyat ve teknik veri yüklendi.<br>
+Şirket evreni: <b>${meta.universe_count??"—"}</b><br>
+Veri alınamayan: <b>${meta.missing_count??"—"}</b><br>
+Veri üretim zamanı: <b>${esc(meta.generated_at||"—")}</b><br>
+Geçmiş dönem: ${esc(meta.history_period||"—")}<br>
+Kaynak: ${esc(meta.price_source||"—")}.`;
+
+renderTable();
+
+document.getElementById("timingRows").innerHTML=stocks.map(s=>{
+const r=Number(s.rsi);
+const p=Number(s.price);
+const m20=Number(s.ma20);
+const m50=Number(s.ma50);
+const m200=Number(s.ma200);
+const macd=Number(s.macd);
+const sig=Number(s.macd_signal);
+
+let parts=[];
+
+if(valid(s.rsi))parts.push(r>=70?"RSI yüksek":r<=30?"RSI düşük":"RSI orta");
+
+if(valid(s.price)&&valid(s.ma20)&&valid(s.ma50)){
+parts.push(p>m20&&m20>m50?"Kısa trend pozitif":p<m20&&m20<m50?"Kısa trend negatif":"Ortalamalar karışık");
+}
+
+if(valid(s.price)&&valid(s.ma200)){
+parts.push(p>m200?"MA200 üzerinde":"MA200 altında");
+}
+
+if(valid(s.macd)&&valid(s.macd_signal)){
+parts.push(macd>sig?"MACD pozitif":"MACD negatif");
+}
+
+const view=parts.length?parts.join(" · "):"Yetersiz veri";
+
+return `<tr>
+<td><b>${esc(s.ticker)}</b></td>
+<td>${fmt(s.rsi)}</td><td>${fmt(s.macd)}</td>
+<td>${fmt(s.macd_signal)}</td><td>${fmt(s.macd_histogram)}</td>
+<td>${fmt(s.ma20)}</td><td>${fmt(s.ma50)}</td>
+<td>${fmt(s.ma100)}</td><td>${fmt(s.ma200)}</td>
+<td>${view}</td>
+</tr>`;
+}).join("");
+
+document.getElementById("volatilityRows").innerHTML=stocks.map(s=>`
+<tr>
+<td><b>${esc(s.ticker)}</b></td>
+<td>${fmt(s.atr14)}</td>
+<td>${fmt(s.atr_pct)}</td>
+<td>${fmt(s.bb_lower)}</td>
+<td>${fmt(s.bb_middle)}</td>
+<td>${fmt(s.bb_upper)}</td>
+<td>${fmt(s.volatility20_annualized_pct)}</td>
+</tr>`).join("");
+
+document.getElementById("performanceRows").innerHTML=stocks.map(s=>`
+<tr>
+<td><b>${esc(s.ticker)}</b></td>
+<td>${fmt(s.return_20d_pct)}</td>
+<td>${fmt(s.return_60d_pct)}</td>
+<td>${fmt(s.return_120d_pct)}</td>
+<td>${fmt(s.high252)}</td>
+<td>${fmt(s.low252)}</td>
+<td>${fmt(s.drawdown252_pct)}</td>
+</tr>`).join("");
+
+document.getElementById("volumeRows").innerHTML=stocks.map(s=>{
+let ratio=valid(s.volume)&&valid(s.avg_volume20)&&Number(s.avg_volume20)>0
+?Number(s.volume)/Number(s.avg_volume20):null;
+return `<tr>
+<td><b>${esc(s.ticker)}</b></td>
+<td>${fmt(s.volume)}</td>
+<td>${fmt(s.avg_volume20)}</td>
+<td>${ratio===null?"—":fmt(ratio)+" kat"}</td>
+</tr>`;
+}).join("");
+}
+
+function renderTable(){
+const term=(document.getElementById("search")?.value||"").toUpperCase();
+const arr=stocks.filter(s=>String(s.ticker).includes(term));
+
+document.getElementById("stockRows").innerHTML=arr.map(s=>`
+<tr>
+<td><b>${esc(s.ticker)}</b></td>
+<td>${fmt(s.price)}</td>
+<td class="${Number(s.change_pct)>=0?"good":"bad"}">${fmt(s.change_pct)}%</td>
+<td>${fmt(s.volume)}</td>
+<td>${fmt(s.rsi)}</td>
+<td>${fmt(s.macd)}</td>
+<td>${fmt(s.ma20)}</td>
+<td>${fmt(s.ma50)}</td>
+<td>${fmt(s.ma200)}</td>
+<td>${esc(s.as_of||"—")}</td>
+</tr>`).join("")||'<tr><td colspan="10">Eşleşme yok</td></tr>';
+}
+
 loadMarket();
-if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-</script></body></html>
+
+if("serviceWorker"in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./sw.js").catch(()=>{});
+});
+}
+</script>
+</body>
+</html>
