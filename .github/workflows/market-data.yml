@@ -28,11 +28,14 @@ jobs:
           pip install -r ingest/requirements.txt
           pip install pytest
 
-      - name: Test PRO analysis engine
-        run: pytest -q test_engine.py
+      - name: Test analysis and KAP parser
+        run: pytest -q
 
       - name: Collect market data
         run: python ingest/update_market.py
+
+      - name: Collect KAP financial statements
+        run: python ingest/update_fundamentals.py --market data/market.json --output data/fundamentals.json
 
       - name: Generate PRO analysis
         run: python engine.py --market data/market.json --fundamentals data/fundamentals.json --output data/analysis.json
@@ -41,6 +44,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market.json data/analysis.json
-          git diff --cached --quiet || git commit -m "Update BIST market data and PRO analysis"
+          git add data/market.json data/fundamentals.json data/analysis.json
+          git diff --cached --quiet || git commit -m "Update BIST market and KAP fundamentals"
           git push
