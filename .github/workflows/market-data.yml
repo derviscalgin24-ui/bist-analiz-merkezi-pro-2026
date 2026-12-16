@@ -35,7 +35,7 @@ jobs:
         run: python ingest/update_market.py
 
       - name: Collect KAP financial statements
-        run: python ingest/update_fundamentals.py --market data/market.json --output data/fundamentals.json
+        run: python ingest/update_fundamentals.py --market data/market.json --output data/fundamentals.json --limit 3 --diagnose
 
       - name: Generate PRO analysis
         run: python engine.py --market data/market.json --fundamentals data/fundamentals.json --output data/analysis.json
