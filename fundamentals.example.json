@@ -1,0 +1,23 @@
+{
+  "as_of": "YYYY-MM-DD",
+  "source": "KAP financial report; enter reported figures only",
+  "companies": {
+    "TICKER": {
+      "period": "2026/09",
+      "consolidated": true,
+      "source_url": "https://www.kap.org.tr/",
+      "currency": "TRY",
+      "net_income": null,
+      "equity": null,
+      "total_assets": null,
+      "operating_cash_flow": null,
+      "capex": null,
+      "cash": null,
+      "short_term_debt": null,
+      "long_term_debt": null,
+      "eps": null,
+      "book_value_per_share": null,
+      "reference_pe": null
+    }
+  }
+}
