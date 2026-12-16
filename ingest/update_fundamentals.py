@@ -1,187 +1,398 @@
 
-
 #!/usr/bin/env python3
-"""KAP browser-session diagnostic. Does not write financial data."""
+"""KAP ve Is Yatirim finansal kaynak erisim testi."""
+from __future__ import annotations
+
 import argparse
 import json
+import re
 import sys
-from datetime import date, timedelta
+import time
+import unicodedata
+from datetime import date
 from pathlib import Path
+from urllib.parse import urljoin
 
-from playwright.sync_api import sync_playwright
+import requests
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).resolve().parents[1]
+
+KAP = "https://www.kap.org.tr"
+KAP_LIST = f"{KAP}/tr/bist-sirketler"
+KAP_SUMMARY = "/sirket-bilgileri/ozet/"
+KAP_FINANCIAL = "/sirket-finansal-bilgileri/"
+
+ISY_URL = (
+    "https://www.isyatirim.com.tr/_Layouts/15/"
+    "IsYatirim.Website/Common/Data.aspx/MaliTablo"
+)
+
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/json,text/plain,*/*",
+    "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8",
+}
 
 
-KAP_HOME = "https://www.kap.org.tr/tr/"
-KAP_LIST = "https://www.kap.org.tr/tr/api/disclosure/list/main"
+def norm(value):
+    value = str(value or "").replace("ı", "i").replace("İ", "i").lower()
+    value = unicodedata.normalize("NFKD", value)
+    value = "".join(c for c in value if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", value).strip()
 
 
-def find_disclosures(obj):
-    """Find disclosure records without assuming one fixed response wrapper."""
-    found = []
+def kap_directory(html):
+    soup = BeautifulSoup(html, "html.parser")
+    result = {}
 
-    def walk(value):
-        if isinstance(value, dict):
-            if "disclosureIndex" in value:
-                found.append(value)
-            for child in value.values():
-                walk(child)
-        elif isinstance(value, list):
-            for child in value:
-                walk(child)
+    for row in soup.find_all("tr"):
+        cells = row.find_all("td", recursive=False)
+        if not cells:
+            continue
 
-    walk(obj)
-    unique = {}
-    for item in found:
-        unique[str(item.get("disclosureIndex"))] = item
-    return list(unique.values())
+        anchor = cells[0].find("a", href=True)
+        if anchor is None:
+            continue
+
+        href = str(anchor.get("href") or "")
+        if KAP_SUMMARY not in href:
+            continue
+
+        parts = [
+            div.get_text(" ", strip=True)
+            for div in anchor.find_all("div")
+        ]
+        if not parts:
+            parts = [anchor.get_text(" ", strip=True)]
+
+        entry = {
+            "url": urljoin(
+                KAP,
+                href.replace(KAP_SUMMARY, KAP_FINANCIAL),
+            ),
+            "title": (
+                cells[1].get_text(" ", strip=True)
+                if len(cells) > 1 else ""
+            ),
+        }
+
+        for part in parts:
+            for code in re.split(r"[\s,;/]+", part.upper()):
+                if re.fullmatch(r"[A-Z0-9]{2,8}", code):
+                    result.setdefault(code, entry)
+
+    return result
+
+
+def kap_financial_check(html):
+    soup = BeautifulSoup(html, "html.parser")
+    rows = [
+        [c.get_text(" ", strip=True) for c in tr.find_all(["th", "td"])]
+        for table in soup.find_all("table")
+        for tr in table.find_all("tr")
+    ]
+
+    labels = [norm(row[0]) if row else "" for row in rows]
+
+    balance_i = next(
+        (i for i, x in enumerate(labels)
+         if x == "finansal durum tablosu"),
+        None,
+    )
+    income_i = next(
+        (i for i, x in enumerate(labels)
+         if x.startswith(
+             "kar veya zarar ve diger kapsamli gelir tablosu"
+         )),
+        None,
+    )
+
+    if balance_i is None or income_i is None:
+        raise ValueError("KAP finansal tablo basliklari bulunamadi")
+
+    def read_section(start, end):
+        block = rows[start:end]
+        header = block[0] if block else []
+
+        periods = [
+            x.strip() for x in header[1:]
+            if re.fullmatch(r"20\d{2}/\d{2}", x.strip())
+        ]
+
+        items = []
+        for row in block[1:]:
+            if not row or not row[0].strip():
+                continue
+            if norm(row[0]) in (
+                "sunum para birimi",
+                "finansal tablo niteligi",
+            ):
+                continue
+            items.append(row[0].strip())
+
+        return {
+            "periods": periods,
+            "item_count": len(items),
+            "sample_items": items[:8],
+        }
+
+    if balance_i < income_i:
+        balance = read_section(balance_i, income_i)
+        income = read_section(income_i, len(rows))
+    else:
+        income = read_section(income_i, balance_i)
+        balance = read_section(balance_i, len(rows))
+
+    if not balance["periods"] or not income["periods"]:
+        raise ValueError("KAP donem bilgileri okunamadi")
+
+    return {
+        "balance_sheet": balance,
+        "income_statement": income,
+    }
+
+
+def isyatirim_check(session, ticker):
+    today = date.today()
+    periods = [
+        (today.year, 9),
+        (today.year, 6),
+        (today.year, 3),
+        (today.year - 1, 12),
+    ]
+
+    last_error = None
+
+    for group in ("XI_29", "UFRS"):
+        params = {
+            "companyCode": ticker,
+            "exchange": "TRY",
+            "financialGroup": group,
+        }
+
+        for i, (year, month) in enumerate(periods, 1):
+            params[f"year{i}"] = year
+            params[f"period{i}"] = month
+
+        try:
+            response = session.get(
+                ISY_URL,
+                params=params,
+                headers={
+                    "Accept": "application/json, text/plain, */*",
+                    "Referer": "https://www.isyatirim.com.tr/",
+                },
+                timeout=(8, 25),
+            )
+            response.raise_for_status()
+
+            payload = response.json()
+            items = payload.get("value") if isinstance(payload, dict) else None
+
+            if not isinstance(items, list):
+                raise ValueError("JSON value listesi bulunamadi")
+
+            if not items:
+                last_error = f"{group}: bos veri"
+                continue
+
+            samples = [
+                str(x.get("itemDescTr") or x.get("itemDescEng") or "")
+                for x in items[:8] if isinstance(x, dict)
+            ]
+
+            return {
+                "status": "OK",
+                "http": response.status_code,
+                "group": group,
+                "periods_requested": [
+                    f"{y}/{m:02d}" for y, m in periods
+                ],
+                "item_count": len(items),
+                "sample_items": samples,
+                "url": response.url,
+            }
+
+        except Exception as exc:
+            last_error = f"{group}: {type(exc).__name__}: {exc}"
+
+    raise RuntimeError(last_error or "Is Yatirim verisi alinamadi")
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--market", default="data/market.json")
-    parser.add_argument("--output", default="data/fundamentals.json")
+    parser.add_argument(
+        "--output", default="data/fundamentals.json"
+    )
     parser.add_argument("--limit", type=int, default=3)
     parser.add_argument("--diagnose", action="store_true")
     args = parser.parse_args()
 
     if not args.diagnose:
-        print("GUVENLIK: Bu test surumu yalnizca --diagnose modunda calisir.")
-        sys.exit(2)
+        print("Kaynak testi icin --diagnose kullanin.")
+        return 2
 
-    market_path = Path(args.market)
+    market_path = ROOT / args.market
     if not market_path.exists():
-        print(f"HATA: Piyasa dosyasi bulunamadi: {market_path}")
-        sys.exit(1)
+        print("HATA: market.json bulunamadi")
+        return 1
 
     market = json.loads(market_path.read_text(encoding="utf-8"))
-    tickers = []
-    for row in market.get("records", []):
-        ticker = str(row.get("ticker", "")).strip().upper()
-        if ticker and ticker not in tickers:
-            tickers.append(ticker)
-        if len(tickers) >= max(1, args.limit):
-            break
+
+    tickers = list(dict.fromkeys(
+        str(row.get("ticker", "")).strip().upper()
+        for row in market.get("records", [])
+        if isinstance(row, dict) and row.get("ticker")
+    ))[:max(1, args.limit)]
 
     if not tickers:
-        print("HATA: market.json icinde hisse kodu bulunamadi.")
-        sys.exit(1)
+        print("HATA: Hisse kodu bulunamadi")
+        return 1
 
-    today = date.today()
-    payload_base = {
-        "fromDate": (today - timedelta(days=730)).strftime("%d.%m.%Y"),
-        "toDate": today.strftime("%d.%m.%Y"),
-        "memberTypes": ["IGS", "DDK"],
+    session = requests.Session()
+    session.headers.update(HEADERS)
+
+    report = {
+        "checked_at": date.today().isoformat(),
+        "mode": "SOURCE_DIAGNOSTICS_ONLY",
+        "financial_data_written": False,
+        "kap_directory": {},
+        "companies": {},
     }
 
-    print("KAP TARAMA TESTI")
-    print("Hisseler:", ", ".join(tickers))
-    print("Tarih araligi:", payload_base["fromDate"], "-", payload_base["toDate"])
+    print("KAP sirket listesi test ediliyor...")
 
-    success = 0
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        page = browser.new_page(locale="tr-TR")
+    try:
+        response = session.get(KAP_LIST, timeout=(10, 35))
+        response.raise_for_status()
+        directory = kap_directory(response.text)
+
+        if len(directory) < 100:
+            raise ValueError(
+                f"Sirket listesi eksik: {len(directory)} kod"
+            )
+
+        report["kap_directory"] = {
+            "status": "OK",
+            "http": response.status_code,
+            "company_count": len(directory),
+        }
+        print("KAP sirket listesi OK:", len(directory))
+
+    except Exception as exc:
+        directory = {}
+        report["kap_directory"] = {
+            "status": "ERROR",
+            "error": f"{type(exc).__name__}: {exc}",
+        }
+        print("KAP liste HATA:", type(exc).__name__, str(exc))
+
+    kap_ok = 0
+    isy_ok = 0
+
+    for ticker in tickers:
+        print(f"\n--- {ticker} ---")
+        company = {}
+
+        entry = directory.get(ticker)
+
+        if entry:
+            try:
+                time.sleep(1.5)
+                response = session.get(
+                    entry["url"],
+                    headers={"Referer": KAP_LIST},
+                    timeout=(10, 35),
+                )
+                response.raise_for_status()
+
+                parsed = kap_financial_check(response.text)
+
+                company["kap_financials"] = {
+                    "status": "OK",
+                    "http": response.status_code,
+                    "title": entry["title"],
+                    "url": entry["url"],
+                    **parsed,
+                }
+                kap_ok += 1
+                print(
+                    "KAP finansal tablo OK:",
+                    parsed["balance_sheet"]["periods"],
+                    parsed["income_statement"]["periods"],
+                )
+
+            except Exception as exc:
+                company["kap_financials"] = {
+                    "status": "ERROR",
+                    "error": f"{type(exc).__name__}: {exc}",
+                }
+                print("KAP finansal HATA:", type(exc).__name__, str(exc))
+
+        else:
+            company["kap_financials"] = {
+                "status": "NOT_FOUND",
+                "error": "KAP sirket eslesmesi bulunamadi",
+            }
+            print("KAP sirket eslesmesi yok")
+
         try:
-            response = page.goto(KAP_HOME, wait_until="domcontentloaded", timeout=60000)
-            print("KAP ana sayfa HTTP:", response.status if response else "yanit yok")
-            page.wait_for_timeout(2000)
+            data = isyatirim_check(session, ticker)
+            company["isyatirim_malitablo"] = data
+            isy_ok += 1
+            print(
+                "Is Yatirim OK:",
+                data["group"],
+                "kalem:",
+                data["item_count"],
+            )
 
-            for ticker in tickers:
-                payload = dict(payload_base)
-                payload["stockCodes"] = ticker
+        except Exception as exc:
+            company["isyatirim_malitablo"] = {
+                "status": "ERROR",
+                "error": f"{type(exc).__name__}: {exc}",
+            }
+            print("Is Yatirim HATA:", type(exc).__name__, str(exc))
 
-                result = page.evaluate(
-                    """async ({url, payload}) => {
-                        try {
-                          const r = await fetch(url, {
-                            method: "POST",
-                            credentials: "include",
-                            headers: {
-                              "Content-Type": "application/json",
-                              "Accept": "application/json, text/plain, */*"
-                            },
-                            body: JSON.stringify(payload)
-                          });
-                          return {status: r.status, text: await r.text()};
-                        } catch (e) {
-                          return {status: 0, error: String(e)};
-                        }
-                    }""",
-                    {"url": KAP_LIST, "payload": payload},
-                )
+        report["companies"][ticker] = company
 
-                print(f"\n--- {ticker} ---")
-                print("Bildirim servisi HTTP:", result.get("status"))
+    report["summary"] = {
+        "tested": len(tickers),
+        "kap_success": kap_ok,
+        "isyatirim_success": isy_ok,
+        "financial_data_written": False,
+    }
 
-                if result.get("status") != 200:
-                    print("HATA:", result.get("error") or result.get("text", "")[:500])
-                    continue
+    output = ROOT / "data/source_diagnostics.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
 
-                try:
-                    data = json.loads(result.get("text", ""))
-                except json.JSONDecodeError:
-                    print("HATA: Servis JSON dondurmedi.")
-                    print(result.get("text", "")[:500])
-                    continue
+    # Eski motorun eksik veriyle yanlis karar vermesini engelle.
+    fundamentals = {
+        "as_of": None,
+        "source": "NOT_CONNECTED_YET",
+        "companies": {},
+    }
+    fundamentals_path = ROOT / args.output
+    fundamentals_path.parent.mkdir(parents=True, exist_ok=True)
+    fundamentals_path.write_text(
+        json.dumps(fundamentals, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
 
-                records = find_disclosures(data)
-                print("Bulunan bildirim kaydi:", len(records))
-                if not records:
-                    print("Yanitin ilk 1200 karakteri:")
-                    print(json.dumps(data, ensure_ascii=False)[:1200])
-                    continue
-
-                # Finansal rapor olma ihtimali yuksek en yeni kaydi sec.
-                records.sort(
-                    key=lambda x: str(
-                        x.get("publishDate") or x.get("disclosureDate") or ""
-                    ),
-                    reverse=True,
-                )
-                chosen = None
-                for item in records:
-                    detail = item.get("disclosureDetail") or {}
-                    basic = item.get("disclosureBasic") or {}
-                    searchable = json.dumps(
-                        [item, detail, basic], ensure_ascii=False
-                    ).lower()
-                    if any(word in searchable for word in (
-                        "finansal rapor", "finansal tablo", "financial report"
-                    )):
-                        chosen = item
-                        break
-
-                if chosen is None:
-                    chosen = records[0]
-
-                idx = chosen.get("disclosureIndex")
-                print("Secilen bildirim numarasi:", idx)
-                print("Bildirim alanlari:", ", ".join(chosen.keys()))
-
-                if not idx:
-                    print("HATA: Bildirim numarasi bulunamadi.")
-                    continue
-
-                report_url = f"https://www.kap.org.tr/tr/Bildirim/{idx}"
-                report_response = page.goto(
-                    report_url, wait_until="domcontentloaded", timeout=60000
-                )
-                page.wait_for_timeout(2500)
-                print("Bildirim sayfasi HTTP:",
-                      report_response.status if report_response else "yanit yok")
-                body = page.locator("body").inner_text(timeout=15000)
-                print("Sayfa metni (ilk 2500 karakter):")
-                print(body[:2500].replace("\n\n\n", "\n\n"))
-                success += 1
-
-            print("\nTEST SONUCU")
-            print(f"Bildirim sayfasi acilabilen sirket: {success}/{len(tickers)}")
-            print("Bu test fundamentals.json dosyasina veri yazmadi.")
-            if success == 0:
-                sys.exit(1)
-        finally:
-            browser.close()
+    print("\nTEST SONUCU")
+    print(json.dumps(report["summary"], ensure_ascii=False))
+    print("Rapor:", output)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
