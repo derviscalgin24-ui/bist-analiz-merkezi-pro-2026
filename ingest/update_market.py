@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 # BIST Analiz Merkezi PRO - Günlük veri toplama
 
@@ -16,10 +15,17 @@ import yfinance as yf
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "market.json"
 
-KAP_URL = "https://www.kap.org.tr/api/company/items/IGS/A"
+# KAP aktif BIST şirketleri listesi (IGS = BIST şirketleri, A = aktif)
+KAP_URL = "https://www.kap.org.tr/tr/api/company/items/IGS/A"
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 BIST-Analiz-Merkezi-PRO"
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/json, text/plain, */*",
+    "Referer": "https://www.kap.org.tr/tr/",
 }
 
 
@@ -31,12 +37,14 @@ def get_stock_codes(data):
         "stock",
         "ticker",
         "symbol",
-        "code"
+        "code",
     }
 
     if isinstance(data, dict):
         for key, value in data.items():
-            normalized = str(key).lower().replace("_", "").replace("-", "")
+            normalized = (
+                str(key).lower().replace("_", "").replace("-", "")
+            )
 
             if normalized in accepted_keys and isinstance(value, str):
                 code = value.strip().upper()
@@ -54,19 +62,24 @@ def get_stock_codes(data):
 
 
 def get_universe():
-    response = requests.get(
-        KAP_URL,
-        headers=HEADERS,
-        timeout=30
-    )
+    session = requests.Session()
+    session.headers.update(HEADERS)
 
+    response = session.get(KAP_URL, timeout=40)
     response.raise_for_status()
 
-    codes = sorted(get_stock_codes(response.json()))
+    try:
+        data = response.json()
+    except ValueError as error:
+        raise RuntimeError(
+            "KAP yanıtı JSON değil. KAP erişimi veya sayfa yanıtı değişmiş olabilir."
+        ) from error
+
+    codes = sorted(get_stock_codes(data))
 
     if len(codes) < 300:
         raise RuntimeError(
-            "KAP hisse listesi doğrulanamadı. "
+            f"KAP hisse listesi doğrulanamadı. Bulunan kod: {len(codes)}. "
             "Mevcut veri dosyası korunacak."
         )
 
@@ -83,7 +96,6 @@ def calculate_indicators(df):
     previous = float(close.iloc[-2])
 
     delta = close.diff()
-
     gains = delta.clip(lower=0).rolling(14).mean()
     losses = (-delta.clip(upper=0)).rolling(14).mean()
 
@@ -99,16 +111,8 @@ def calculate_indicators(df):
             else:
                 rsi = float(100 - 100 / (1 + gain / loss))
 
-    ema12 = close.ewm(
-        span=12,
-        adjust=False
-    ).mean()
-
-    ema26 = close.ewm(
-        span=26,
-        adjust=False
-    ).mean()
-
+    ema12 = close.ewm(span=12, adjust=False).mean()
+    ema26 = close.ewm(span=26, adjust=False).mean()
     macd_line = ema12 - ema26
 
     macd = (
@@ -124,14 +128,11 @@ def calculate_indicators(df):
     def average(period):
         if len(close) < period:
             return None
-
         return round(float(close.tail(period).mean()), 4)
 
     return {
         "price": round(price, 4),
-        "change_pct": round(
-            (price / previous - 1) * 100, 3
-        ),
+        "change_pct": round((price / previous - 1) * 100, 3),
         "rsi": round(rsi, 2) if rsi is not None else None,
         "macd": round(macd, 4) if macd is not None else None,
         "macd_signal": (
@@ -147,7 +148,7 @@ def calculate_indicators(df):
             and pd.notna(df["Volume"].iloc[-1])
             else None
         ),
-        "as_of": close.index[-1].strftime("%Y-%m-%d")
+        "as_of": close.index[-1].strftime("%Y-%m-%d"),
     }
 
 
@@ -155,23 +156,20 @@ def main():
     print("KAP şirket listesi alınıyor...")
 
     codes = get_universe()
-
     print("Bulunan şirket sayısı:", len(codes))
 
     records = []
     errors = []
-
     symbols = [code + ".IS" for code in codes]
 
     for start in range(0, len(symbols), 30):
-
         batch = symbols[start:start + 30]
 
         print(
             "Fiyatlar alınıyor:",
             start + 1,
             "-",
-            min(start + 30, len(symbols))
+            min(start + 30, len(symbols)),
         )
 
         try:
@@ -184,23 +182,24 @@ def main():
                 actions=False,
                 progress=False,
                 threads=False,
-                timeout=40
+                timeout=40,
             )
 
             for symbol in batch:
-
                 try:
                     if isinstance(data.columns, pd.MultiIndex):
                         if symbol not in data.columns.get_level_values(0):
                             errors.append(symbol)
                             continue
-
                         df = data[symbol].copy()
                     else:
                         df = data.copy()
 
-                    df = df.dropna(subset=["Close"])
+                    if "Close" not in df.columns:
+                        errors.append(symbol)
+                        continue
 
+                    df = df.dropna(subset=["Close"])
                     result = calculate_indicators(df)
 
                     if result is None:
@@ -212,7 +211,7 @@ def main():
                         "currency": "TRY",
                         "source": "Yahoo Finance / yfinance",
                         "period": "1d",
-                        "delay": "Gecikmeli veya gün sonu verisi"
+                        "delay": "Gecikmeli veya gün sonu verisi",
                     })
 
                     records.append(result)
@@ -229,7 +228,7 @@ def main():
 
     if len(records) < 250:
         raise RuntimeError(
-            "Yeterli veri alınamadı. "
+            f"Yeterli veri alınamadı. Başarılı: {len(records)}. "
             "Eski veri dosyası değiştirilmeyecek."
         )
 
@@ -246,35 +245,21 @@ def main():
         "missing_count": len(codes) - len(records),
         "records": records,
         "errors": sorted(set(
-            item.replace(".IS", "")
-            for item in errors
-        ))
+            item.replace(".IS", "") for item in errors
+        )),
     }
 
-    OUTPUT.parent.mkdir(
-        parents=True,
-        exist_ok=True
-    )
-
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     temporary = OUTPUT.with_suffix(".tmp")
 
     temporary.write_text(
-        json.dumps(
-            payload,
-            ensure_ascii=False,
-            separators=(",", ":")
-        ),
-        encoding="utf-8"
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
     )
 
     temporary.replace(OUTPUT)
 
-    print(
-        "Tamamlandı:",
-        len(records),
-        "/",
-        len(codes)
-    )
+    print("Tamamlandı:", len(records), "/", len(codes))
 
 
 if __name__ == "__main__":
