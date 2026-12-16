@@ -1,8 +1,9 @@
+
 from pathlib import Path
 import sys
 
-# engine.py şu anda depo kök dizininde bulunduğu için doğrudan oradan içe aktarılır.
-REPO_ROOT = Path(__file__).resolve().parents[1]
+# engine.py depo kök dizininde.
+REPO_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from engine import analyze, quality_motor, valuation_motor
