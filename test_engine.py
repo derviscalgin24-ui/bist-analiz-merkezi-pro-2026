@@ -1,46 +1,115 @@
 
-from pathlib import Path
-import sys
-
-# engine.py depo kök dizininde.
-REPO_ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(REPO_ROOT))
-
 from engine import analyze, quality_motor, valuation_motor
 
 
-def test_missing_fundamentals_blocks_buy():
-    market = {
+def sample_market():
+    return {
         "market_data_status": "DELAYED_OR_END_OF_DAY",
         "records": [{
             "ticker": "TEST",
             "price": 10,
-            "as_of": "2026-12-15",
-            "rsi": 25,
+            "as_of": "2026-12-17",
+            "rsi": 55,
             "ma20": 9,
             "ma50": 8,
             "ma200": 7,
             "macd_histogram": 1,
         }],
     }
-    out = analyze(market, {"as_of": None, "companies": {}})["records"][0]
+
+
+def sample_fundamentals():
+    return {
+        "as_of": "2026-09-30",
+        "companies": {
+            "TEST": {
+                "net_income": 100,
+                "equity": 500,
+                "total_assets": 1000,
+                "operating_cash_flow": 150,
+                "capex": 30,
+                "short_term_debt": 100,
+                "long_term_debt": 50,
+                "cash": 80,
+                "paid_in_capital": 100,
+                "period": "2026-09-30",
+                "source_url": "https://example.com/financials",
+                "eps": 1,
+            }
+        },
+    }
+
+
+def test_missing_fundamentals_blocks_buy():
+    out = analyze(
+        sample_market(),
+        {"as_of": None, "companies": {}},
+    )["records"][0]
+
     assert out["decision"] == "VERI_BEKLE"
     assert out["motors"]["flow"]["status"] == "VERI_YOK"
 
 
+def test_flow_data_does_not_block_stock():
+    out = analyze(
+        sample_market(),
+        sample_fundamentals(),
+    )["records"][0]
+
+    assert not any("AKD" in x or "takas" in x for x in out["blockers"])
+    assert out["motors"]["flow"]["status"] == "VERI_YOK"
+    assert out["motors"]["quality"]["score"] is not None
+    assert out["motors"]["timing"]["score"] is not None
+
+
+def test_unverified_eps_does_not_create_fair_value():
+    result = valuation_motor(
+        {"price": 10},
+        {"eps": 2, "reference_pe": 10},
+    )
+
+    assert result["fair_value"] is None
+    assert result["valuation_label"] == "Veri yetersiz"
+
+
+def test_negative_eps_no_valuation():
+    result = valuation_motor(
+        {"price": 10},
+        {"reported_eps": -1, "reference_pe": 10,
+         "reference_pe_source": "test"},
+    )
+
+    assert result["fair_value"] is None
+
+
+def test_missing_sector_pe_does_not_use_default():
+    result = valuation_motor(
+        {"price": 10},
+        {"reported_eps": 2, "reported_eps_source": "test"},
+    )
+
+    assert result["fair_value"] is None
+    assert result["valuation_label"] == "Veri yetersiz"
+
+
+def test_discount_formula_and_labels():
+    result = valuation_motor(
+        {"price": 10},
+        {
+            "reported_eps": 2,
+            "reported_eps_source": "test",
+            "reference_pe": 10,
+            "reference_pe_source": "test source",
+        },
+    )
+
+    assert result["fair_value"] == 20
+    assert result["discount_pct"] == 50
+    assert result["valuation_label"] == "Çok ucuz"
+
+
 def test_negative_equity_not_good_quality():
-    f = {
-        "net_income": 5,
-        "equity": -10,
-        "total_assets": 100,
-        "operating_cash_flow": 10,
-        "capex": 2,
-        "short_term_debt": 1,
-        "long_term_debt": 1,
-        "cash": 2,
-    }
-    assert quality_motor(f)["status"] == "SERMAYE_RISKI"
+    fundamentals = sample_fundamentals()["companies"]["TEST"].copy()
+    fundamentals["equity"] = -10
 
-
-def test_negative_eps_no_pe_valuation():
-    assert valuation_motor({"price": 10}, {"eps": -1})["fair_value"] is None
+    assert quality_motor(fundamentals)["status"] == "SERMAYE_RISKI"
