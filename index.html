@@ -450,7 +450,119 @@ if("serviceWorker"in navigator){
 window.addEventListener("load",()=>{
 navigator.serviceWorker.register("./sw.js").catch(()=>{});
 });
+} // ANALİZ MOTORLARINI EKRANA BAĞLA
+let motorData = [];
+
+async function motorlariYukle() {
+  try {
+    const [a, f] = await Promise.all([
+      fetch("./data/analysis.json?x=" + Date.now()),
+      fetch("./data/fundamentals.json?x=" + Date.now())
+    ]);
+    if (!a.ok || !f.ok) throw Error("Analiz dosyaları okunamadı");
+
+    const analiz = await a.json();
+    const temel = await f.json();
+    motorData = analiz.records || [];
+
+    const tablo = (id, baslik, aciklama, basliklar, satirlar) => {
+      document.getElementById(id).innerHTML =
+        `<div class="panel">
+          <h2>${baslik}</h2>
+          <p class="muted small">${aciklama}</p>
+          <p class="small">Analiz edilen hisse: ${motorData.length} · Finansal dönem: ${temel.as_of || "—"}</p>
+          <div class="tablewrap"><table>
+          <thead><tr>${basliklar.map(x=>`<th>${x}</th>`).join("")}</tr></thead>
+          <tbody>${satirlar}</tbody>
+          </table></div></div>`;
+    };
+
+    const satir = (x, hucreler) =>
+      `<tr class="stock-row" data-motor-ticker="${esc(x.ticker)}">
+        ${hucreler.map(v=>`<td>${v ?? "—"}</td>`).join("")}
+      </tr>`;
+
+    const kalite = motorData
+      .filter(x=>x.motors?.quality?.score!=null)
+      .sort((a,b)=>b.motors.quality.score-a.motors.quality.score);
+
+    tablo("quality","Kalite motoru",
+      "ROE, ROA, serbest nakit akışı ve net borç göstergeleri.",
+      ["Hisse","Puan","ROE %","ROA %","Serbest nakit akışı","Net borç","Gerekçe"],
+      kalite.map(x=>satir(x,[
+        x.ticker,x.motors.quality.score+"/100",
+        fmt(x.motors.quality.roe_pct),fmt(x.motors.quality.roa_pct),
+        fmt(x.motors.quality.free_cash_flow),
+        fmt(x.motors.quality.net_debt),
+        esc((x.motors.quality.reasons||[]).join(" · "))
+      ])).join(""));
+
+    const deger = motorData
+      .filter(x=>x.motors?.valuation?.fair_value!=null)
+      .sort((a,b)=>(b.motors.valuation.upside_pct??-999)-(a.motors.valuation.upside_pct??-999));
+
+    tablo("value","Gerçek değer motoru",
+      "HBK × referans F/K tahminidir; kesin hedef fiyat değildir.",
+      ["Hisse","Fiyat","Tahmini değer","Alt senaryo","Üst senaryo","Potansiyel %"],
+      deger.map(x=>satir(x,[
+        x.ticker,fmt(x.price),fmt(x.motors.valuation.fair_value),
+        fmt(x.motors.valuation.range_low),fmt(x.motors.valuation.range_high),
+        fmt(x.motors.valuation.upside_pct)
+      ])).join(""));
+
+    const risk = motorData
+      .filter(x=>x.motors?.risk?.score!=null)
+      .sort((a,b)=>b.motors.risk.score-a.motors.risk.score);
+
+    tablo("risk","Risk kontrol motoru",
+      "Yüksek puan, bu modelin ölçtüğü fiyat/borç riskinin görece düşük olduğunu gösterir.",
+      ["Hisse","Risk puanı","Durum","Gerekçeler"],
+      risk.map(x=>satir(x,[
+        x.ticker,x.motors.risk.score+"/100",
+        esc(x.motors.risk.status),
+        esc((x.motors.risk.reasons||[]).join(" · "))
+      ])).join(""));
+
+    document.getElementById("flow").innerHTML =
+      `<div class="panel"><h2>Kurum/Piyasa akışı</h2>
+      <div class="notice">AKD, takas ve 20/25 kademe verisi bağlı değil. Bu motor henüz çalışmıyor.</div></div>`;
+
+    document.querySelectorAll("[data-motor-ticker]").forEach(row=>{
+      row.addEventListener("click",()=>{
+        openStock(row.dataset.motorTicker);
+      });
+    });
+
+    const eskiOpenStock = window.openStock;
+    window.openStock = function(ticker) {
+      eskiOpenStock(ticker);
+      const x = motorData.find(z=>z.ticker===ticker);
+      if (!x) return;
+      const m=x.motors||{};
+      const alan=document.getElementById("detailBody");
+      alan.insertAdjacentHTML("beforeend",`
+        <h3>Motor sonuçları</h3>
+        <div class="detail-grid">
+          <div class="detail-item"><small>Kalite</small><strong>${fmt(m.quality?.score)}/100</strong></div>
+          <div class="detail-item"><small>Tahmini değer</small><strong>${fmt(m.valuation?.fair_value)} TL</strong></div>
+          <div class="detail-item"><small>Potansiyel</small><strong>${fmt(m.valuation?.upside_pct)}%</strong></div>
+          <div class="detail-item"><small>Zamanlama</small><strong>${fmt(m.timing?.score)}/100</strong></div>
+          <div class="detail-item"><small>Risk</small><strong>${fmt(m.risk?.score)}/100</strong></div>
+          <div class="detail-item"><small>Kurum akışı</small><strong>VERİ YOK</strong></div>
+        </div>
+        <p class="small muted">Analiz kararı: ${esc(x.decision)} · ${esc((x.blockers||[]).join(" · "))}</p>
+      `);
+    };
+
+    document.getElementById("analysisStatus").textContent =
+      "Analiz dosyası bağlandı · " + motorData.length + " hisse.";
+  } catch(e) {
+    document.getElementById("analysisStatus").textContent =
+      "Analiz bağlantı hatası: " + e.message;
+  }
 }
+
+motorlariYukle();
 </script>
 </body>
 </html>
