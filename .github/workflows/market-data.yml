@@ -1,4 +1,3 @@
-
 name: BIST Daily Market Data and PRO Analysis
 
 on:
@@ -36,7 +35,7 @@ jobs:
       - name: Collect market data
         run: python ingest/update_market.py
 
-      - name: Diagnose financial data sources
+      - name: Collect financial data
         run: |
           python ingest/update_fundamentals.py \
             --market data/market.json \
@@ -44,11 +43,11 @@ jobs:
             --limit 3 \
             --diagnose
 
-      - name: Save diagnostic report
+      - name: Save generated data
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/source_diagnostics.json
-          git diff --cached --quiet || git commit -m "Add raw financial data diagnostics"
+          git add data/fundamentals.json data/source_diagnostics.json
+          git diff --cached --quiet || git commit -m "Update financial data"
           git push
