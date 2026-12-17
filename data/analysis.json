@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-16T21:51:48.973141+00:00",
+  "generated_at": "2026-12-17T00:48:09.329996+00:00",
   "engine_version": "1.0.0",
-  "source_market_generated_at": "2026-12-16T21:51:10.401208+00:00",
+  "source_market_generated_at": "2026-12-17T00:47:57.876134+00:00",
   "market_data_status": "DELAYED_OR_END_OF_DAY",
-  "fundamentals_as_of": null,
+  "fundamentals_as_of": "2026-12-17",
   "record_count": 606,
   "decision_policy": "Eksik temel veri varsa AL/SAT kararı üretme; VERI_BEKLE. AKD/takas verisi yoksa akış motorunu puanlama dışı tut.",
   "records": [
@@ -13,24 +13,34 @@
       "as_of": "2026-12-15",
       "decision": "VERI_BEKLE",
       "blockers": [
-        "Finansal tablo verisi yok",
         "Kalite puanı üretilemedi",
-        "Adil değer üretilemedi",
         "AKD/takas verisi bağlı değil; beş motor tamamlanmadı"
       ],
       "motors": {
         "quality": {
           "score": null,
-          "status": "TEMEL_VERI_YOK",
+          "status": "EKSIK_FINANSAL_VERI",
+          "missing": [
+            "net_income",
+            "operating_cash_flow",
+            "capex",
+            "short_term_debt",
+            "long_term_debt"
+          ],
           "reasons": [
-            "KAP finansal verisi sisteme alınmadı"
+            "Eksik kalemlerle kalite puanı üretilmedi"
           ]
         },
         "valuation": {
-          "status": "TEMEL_VERI_YOK",
-          "fair_value": null,
+          "status": "KAZANC_CARPANI_TAHMINI",
+          "fair_value": 20.0,
+          "range_low": 15.0,
+          "range_high": 25.0,
+          "upside_pct": 1526.02,
+          "method": "HBK × referans F/K; varsayımlar tahmindir",
+          "reference_pe": 10.0,
           "reasons": [
-            "Adil değer için doğrulanmış finansal tablo gerekli"
+            "Bu değer kesin hedef fiyat değildir; sektör ve sürdürülebilir kâr doğrulaması gerekir"
           ]
         },
         "timing": {
@@ -64,7 +74,7 @@
       "as_of": "2026-12-15",
       "decision": "VERI_BEKLE",
       "blockers": [
-        "Finansal tablo verisi yok",
+        "Finansal tablo kaynak/dönem/tarih bilgisi eksik",
         "Kalite puanı üretilemedi",
         "Adil değer üretilemedi",
         "AKD/takas verisi bağlı değil; beş motor tamamlanmadı"
@@ -72,16 +82,26 @@
       "motors": {
         "quality": {
           "score": null,
-          "status": "TEMEL_VERI_YOK",
+          "status": "EKSIK_FINANSAL_VERI",
+          "missing": [
+            "net_income",
+            "equity",
+            "total_assets",
+            "operating_cash_flow",
+            "capex",
+            "short_term_debt",
+            "long_term_debt",
+            "cash"
+          ],
           "reasons": [
-            "KAP finansal verisi sisteme alınmadı"
+            "Eksik kalemlerle kalite puanı üretilmedi"
           ]
         },
         "valuation": {
-          "status": "TEMEL_VERI_YOK",
+          "status": "HESAPLANAMADI",
           "fair_value": null,
           "reasons": [
-            "Adil değer için doğrulanmış finansal tablo gerekli"
+            "Pozitif ve doğrulanmış HBK ile fiyat gerekli; negatif kârda F/K hedefi kullanılmadı"
           ]
         },
         "timing": {
@@ -113,24 +133,34 @@
       "as_of": "2026-12-15",
       "decision": "VERI_BEKLE",
       "blockers": [
-        "Finansal tablo verisi yok",
         "Kalite puanı üretilemedi",
-        "Adil değer üretilemedi",
         "AKD/takas verisi bağlı değil; beş motor tamamlanmadı"
       ],
       "motors": {
         "quality": {
           "score": null,
-          "status": "TEMEL_VERI_YOK",
+          "status": "EKSIK_FINANSAL_VERI",
+          "missing": [
+            "net_income",
+            "operating_cash_flow",
+            "capex",
+            "short_term_debt",
+            "long_term_debt"
+          ],
           "reasons": [
-            "KAP finansal verisi sisteme alınmadı"
+            "Eksik kalemlerle kalite puanı üretilmedi"
           ]
         },
         "valuation": {
-          "status": "TEMEL_VERI_YOK",
-          "fair_value": null,
+          "status": "KAZANC_CARPANI_TAHMINI",
+          "fair_value": 20.0,
+          "range_low": 15.0,
+          "range_high": 25.0,
+          "upside_pct": -75.89,
+          "method": "HBK × referans F/K; varsayımlar tahmindir",
+          "reference_pe": 10.0,
           "reasons": [
-            "Adil değer için doğrulanmış finansal tablo gerekli"
+            "Bu değer kesin hedef fiyat değildir; sektör ve sürdürülebilir kâr doğrulaması gerekir"
           ]
         },
         "timing": {

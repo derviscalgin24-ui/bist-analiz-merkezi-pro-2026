@@ -1,5 +1,75 @@
 {
-  "as_of": null,
-  "source": "NOT_CONNECTED_YET",
-  "companies": {}
+  "as_of": "2026-12-17",
+  "source": "IS_YATIRIM_PUBLIC_MALITABLO_API",
+  "companies": {
+    "A1YEN": {
+      "ticker": "A1YEN",
+      "period": "2026/09",
+      "source": "Is Yatirim public MaliTablo API",
+      "source_url": "https://www.isyatirim.com.tr/_Layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo",
+      "currency": "TRY",
+      "financial_group": "XI_29",
+      "net_income": null,
+      "equity": 3809966392.0,
+      "total_assets": 4790147133.0,
+      "operating_cash_flow": null,
+      "capex": null,
+      "short_term_debt": null,
+      "long_term_debt": null,
+      "cash": 14182902.0,
+      "eps": 2.0,
+      "eps_method": "KAP_TABLOSU",
+      "book_value_per_share": 6.349943986666666,
+      "paid_in_capital": 600000000.0,
+      "raw_item_count": 147,
+      "missing_fields": [
+        "net_income",
+        "operating_cash_flow",
+        "capex",
+        "short_term_debt",
+        "long_term_debt"
+      ],
+      "data_status": "PARTIAL"
+    },
+    "AAGYO": {
+      "ticker": "AAGYO",
+      "data_status": "ERROR",
+      "error": "RuntimeError: Mali tablo API yanıtı beklenen biçimde değil"
+    },
+    "ACSEL": {
+      "ticker": "ACSEL",
+      "period": "2026/09",
+      "source": "Is Yatirim public MaliTablo API",
+      "source_url": "https://www.isyatirim.com.tr/_Layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo",
+      "currency": "TRY",
+      "financial_group": "XI_29",
+      "net_income": null,
+      "equity": 733087390.0,
+      "total_assets": 1141493270.0,
+      "operating_cash_flow": null,
+      "capex": null,
+      "short_term_debt": null,
+      "long_term_debt": null,
+      "cash": 11919388.0,
+      "eps": 2.0,
+      "eps_method": "KAP_TABLOSU",
+      "book_value_per_share": 68.3741748043687,
+      "paid_in_capital": 10721700.0,
+      "raw_item_count": 147,
+      "missing_fields": [
+        "net_income",
+        "operating_cash_flow",
+        "capex",
+        "short_term_debt",
+        "long_term_debt"
+      ],
+      "data_status": "PARTIAL"
+    }
+  },
+  "summary": {
+    "requested": 3,
+    "success": 0,
+    "partial": 2,
+    "failed": 1
+  }
 }
