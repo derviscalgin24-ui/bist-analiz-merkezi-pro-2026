@@ -29,15 +29,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r ingest/requirements-playwright.txt
           pip install pytest
-          python -m playwright install --with-deps chromium
 
-      - name: Test analysis and KAP parser
+      - name: Test analysis engine
         run: pytest -q
 
       - name: Collect market data
         run: python ingest/update_market.py
 
-      - name: Diagnose KAP browser session
+      - name: Diagnose financial data sources
         run: |
           python ingest/update_fundamentals.py \
             --market data/market.json \
@@ -45,15 +44,11 @@ jobs:
             --limit 3 \
             --diagnose
 
-      - name: Generate PRO analysis
-        if: success()
-        run: python engine.py --market data/market.json --fundamentals data/fundamentals.json --output data/analysis.json
-
-      - name: Save updated data
-        if: success()
+      - name: Save diagnostic report
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market.json data/fundamentals.json data/analysis.json
-          git diff --cached --quiet || git commit -m "Update BIST market and KAP diagnostics"
+          git add data/source_diagnostics.json
+          git diff --cached --quiet || git commit -m "Add raw financial data diagnostics"
           git push
