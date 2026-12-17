@@ -1,6 +1,64 @@
 {
   "as_of": "2026-12-17",
   "source": "Is Yatirim public MaliTablo API",
-  "record_count": 0,
-  "companies": {}
+  "record_count": 3,
+  "companies": {
+    "A1YEN": {
+      "cash": 14182902.0,
+      "total_assets": 4790147133.0,
+      "short_term_debt": 218216123.0,
+      "long_term_debt": 201542378.0,
+      "equity": 3809966392.0,
+      "paid_in_capital": 600000000.0,
+      "net_income": 143589335.0,
+      "operating_cash_flow": -430436907.0,
+      "capex": 3873183.0,
+      "eps": 0.23931555833333334,
+      "book_value_per_share": 6.349943986666666,
+      "period": "2026-09-30",
+      "period_label": "2026/09",
+      "source": "Is Yatirim MaliTablo",
+      "source_url": "https://www.isyatirim.com.tr/_Layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=A1YEN&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=12&year3=2025&period3=9&year4=2025&period4=9",
+      "financial_group": "XI_29",
+      "missing_fields": []
+    },
+    "AAGYO": {
+      "cash": 2579092679.0,
+      "total_assets": 21767942234.0,
+      "short_term_debt": 0.0,
+      "long_term_debt": 0.0,
+      "equity": 17731459141.0,
+      "paid_in_capital": 701000000.0,
+      "net_income": 909353302.0,
+      "operating_cash_flow": 581181136.0,
+      "capex": 12219168.0,
+      "eps": 1.297222970042796,
+      "book_value_per_share": 25.29452088587732,
+      "period": "2026-09-30",
+      "period_label": "2026/09",
+      "source": "Is Yatirim MaliTablo",
+      "source_url": "https://www.isyatirim.com.tr/_Layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=AAGYO&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=12&year3=2025&period3=9&year4=2025&period4=9",
+      "financial_group": "XI_29",
+      "missing_fields": []
+    },
+    "ACSEL": {
+      "cash": 11919388.0,
+      "total_assets": 1141493270.0,
+      "short_term_debt": 106450937.0,
+      "long_term_debt": 12423529.0,
+      "equity": 733087390.0,
+      "paid_in_capital": 10721700.0,
+      "net_income": 19791371.0,
+      "operating_cash_flow": 165354083.0,
+      "capex": 8053485.0,
+      "eps": 1.8459172519283322,
+      "book_value_per_share": 68.3741748043687,
+      "period": "2026-09-30",
+      "period_label": "2026/09",
+      "source": "Is Yatirim MaliTablo",
+      "source_url": "https://www.isyatirim.com.tr/_Layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=ACSEL&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=12&year3=2025&period3=9&year4=2025&period4=9",
+      "financial_group": "XI_29",
+      "missing_fields": []
+    }
+  }
 }

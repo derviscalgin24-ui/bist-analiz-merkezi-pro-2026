@@ -2,19 +2,316 @@
   "as_of": "2026-12-17",
   "source": "IS_YATIRIM_MALITABLO_MAPPED_DIAGNOSTIC",
   "requested": 3,
-  "successful": 0,
+  "successful": 3,
   "results": [
     {
       "ticker": "A1YEN",
-      "error": "RuntimeError: MaliTablo satirlari bos: {'ok': False, 'errorCode': 'SYS0000', 'errorDescription': 'Failed to convert value of type \\'java.lang.String\\' to required type \\'int\\'; nested exception is java.lang.NumberFormatException: For input string: \"{year4}\"', 'transactionId': '1564899e97844d7eb62e3e240a8fcd01'}"
+      "cash": 14182902.0,
+      "total_assets": 4790147133.0,
+      "short_term_debt": 218216123.0,
+      "long_term_debt": 201542378.0,
+      "equity": 3809966392.0,
+      "paid_in_capital": 600000000.0,
+      "net_income": 143589335.0,
+      "operating_cash_flow": -430436907.0,
+      "capex": 3873183.0,
+      "eps": 0.23931555833333334,
+      "book_value_per_share": 6.349943986666666,
+      "period": "2026-09-30",
+      "period_label": "2026/09",
+      "source": "Is Yatirim MaliTablo",
+      "source_url": "https://www.isyatirim.com.tr/_Layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=A1YEN&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=12&year3=2025&period3=9&year4=2025&period4=9",
+      "financial_group": "XI_29",
+      "missing_fields": [],
+      "raw_rows": {
+        "4CAI": {
+          "itemCode": "4CAI",
+          "itemDescTr": "  Sabit Sermaye Yatırımları",
+          "itemDescEng": "  Capital Expenditures (CapEx)",
+          "value1": "-258364",
+          "value2": "-18480087",
+          "value3": "-14865268",
+          "value4": "-14865268"
+        },
+        "1BL": {
+          "itemCode": "1BL",
+          "itemDescTr": "TOPLAM VARLIKLAR",
+          "itemDescEng": "TOTAL ASSETS",
+          "value1": "4790147133",
+          "value2": "5270234533",
+          "value3": "3995545919",
+          "value4": "3995545919"
+        },
+        "1AA": {
+          "itemCode": "1AA",
+          "itemDescTr": "  Nakit ve Nakit Benzerleri",
+          "itemDescEng": "Cash and Cash Equivalents",
+          "value1": "14182902",
+          "value2": "61697409",
+          "value3": "15558810",
+          "value4": "15558810"
+        },
+        "2BA": {
+          "itemCode": "2BA",
+          "itemDescTr": "  Finansal Borçlar",
+          "itemDescEng": "Long-Term Financial Loans",
+          "value1": "201542378",
+          "value2": "402567222",
+          "value3": "350410388",
+          "value4": "350410388"
+        },
+        "2OA": {
+          "itemCode": "2OA",
+          "itemDescTr": "  Ödenmiş Sermaye",
+          "itemDescEng": "Share Capital",
+          "value1": "600000000",
+          "value2": "55000000",
+          "value3": "55000000",
+          "value4": "55000000"
+        },
+        "4C": {
+          "itemCode": "4C",
+          "itemDescTr": " İşletme Faaliyetlerinden Kaynaklanan Net Nakit",
+          "itemDescEng": " Net Cash from Operations",
+          "value1": "175843290",
+          "value2": "-367661575",
+          "value3": "238618622",
+          "value4": "238618622"
+        },
+        "2AA": {
+          "itemCode": "2AA",
+          "itemDescTr": "  Finansal Borçlar",
+          "itemDescEng": "Short-Term Financial Loans",
+          "value1": "218216123",
+          "value2": "253352068",
+          "value3": "198485284",
+          "value4": "198485284"
+        },
+        "3Z": {
+          "itemCode": "3Z",
+          "itemDescTr": "Ana Ortaklık Payları",
+          "itemDescEng": "Parent Shares",
+          "value1": "87558617",
+          "value2": "95308398",
+          "value3": "39277680",
+          "value4": "39277680"
+        },
+        "2O": {
+          "itemCode": "2O",
+          "itemDescTr": "  Ana Ortaklığa Ait Özkaynaklar",
+          "itemDescEng": "Parent Shareholders Capital",
+          "value1": "3809966392",
+          "value2": "4048143125",
+          "value3": "3030192895",
+          "value4": "3030192895"
+        }
+      }
     },
     {
       "ticker": "AAGYO",
-      "error": "RuntimeError: MaliTablo satirlari bos: {'ok': False, 'errorCode': 'SYS0000', 'errorDescription': 'Failed to convert value of type \\'java.lang.String\\' to required type \\'int\\'; nested exception is java.lang.NumberFormatException: For input string: \"{year4}\"', 'transactionId': '7c435b4fe0d94bcbb5353eea1162c721'}"
+      "cash": 2579092679.0,
+      "total_assets": 21767942234.0,
+      "short_term_debt": 0.0,
+      "long_term_debt": 0.0,
+      "equity": 17731459141.0,
+      "paid_in_capital": 701000000.0,
+      "net_income": 909353302.0,
+      "operating_cash_flow": 581181136.0,
+      "capex": 12219168.0,
+      "eps": 1.297222970042796,
+      "book_value_per_share": 25.29452088587732,
+      "period": "2026-09-30",
+      "period_label": "2026/09",
+      "source": "Is Yatirim MaliTablo",
+      "source_url": "https://www.isyatirim.com.tr/_Layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=AAGYO&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=12&year3=2025&period3=9&year4=2025&period4=9",
+      "financial_group": "XI_29",
+      "missing_fields": [],
+      "raw_rows": {
+        "4CAI": {
+          "itemCode": "4CAI",
+          "itemDescTr": "  Sabit Sermaye Yatırımları",
+          "itemDescEng": "  Capital Expenditures (CapEx)",
+          "value1": "-12219168",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        "1BL": {
+          "itemCode": "1BL",
+          "itemDescTr": "TOPLAM VARLIKLAR",
+          "itemDescEng": "TOTAL ASSETS",
+          "value1": "21767942234",
+          "value2": "19391786786",
+          "value3": "0",
+          "value4": "0"
+        },
+        "1AA": {
+          "itemCode": "1AA",
+          "itemDescTr": "  Nakit ve Nakit Benzerleri",
+          "itemDescEng": "Cash and Cash Equivalents",
+          "value1": "2579092679",
+          "value2": "99483789",
+          "value3": "0",
+          "value4": "0"
+        },
+        "2BA": {
+          "itemCode": "2BA",
+          "itemDescTr": "  Finansal Borçlar",
+          "itemDescEng": "Long-Term Financial Loans",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        "2OA": {
+          "itemCode": "2OA",
+          "itemDescTr": "  Ödenmiş Sermaye",
+          "itemDescEng": "Share Capital",
+          "value1": "701000000",
+          "value2": "595348000",
+          "value3": "0",
+          "value4": "0"
+        },
+        "4C": {
+          "itemCode": "4C",
+          "itemDescTr": " İşletme Faaliyetlerinden Kaynaklanan Net Nakit",
+          "itemDescEng": " Net Cash from Operations",
+          "value1": "535405824",
+          "value2": "28145985",
+          "value3": "-17629327",
+          "value4": "-17629327"
+        },
+        "2AA": {
+          "itemCode": "2AA",
+          "itemDescTr": "  Finansal Borçlar",
+          "itemDescEng": "Short-Term Financial Loans",
+          "value1": "0",
+          "value2": "471971753",
+          "value3": "0",
+          "value4": "0"
+        },
+        "3Z": {
+          "itemCode": "3Z",
+          "itemDescTr": "Ana Ortaklık Payları",
+          "itemDescEng": "Parent Shares",
+          "value1": "493557384",
+          "value2": "156168811",
+          "value3": "-259627107",
+          "value4": "-259627107"
+        },
+        "2O": {
+          "itemCode": "2O",
+          "itemDescTr": "  Ana Ortaklığa Ait Özkaynaklar",
+          "itemDescEng": "Parent Shareholders Capital",
+          "value1": "17731459141",
+          "value2": "15311656827",
+          "value3": "0",
+          "value4": "0"
+        }
+      }
     },
     {
       "ticker": "ACSEL",
-      "error": "RuntimeError: MaliTablo satirlari bos: {'ok': False, 'errorCode': 'SYS0000', 'errorDescription': 'Failed to convert value of type \\'java.lang.String\\' to required type \\'int\\'; nested exception is java.lang.NumberFormatException: For input string: \"{year4}\"', 'transactionId': '0d1753773cfe475c813456ea954b0015'}"
+      "cash": 11919388.0,
+      "total_assets": 1141493270.0,
+      "short_term_debt": 106450937.0,
+      "long_term_debt": 12423529.0,
+      "equity": 733087390.0,
+      "paid_in_capital": 10721700.0,
+      "net_income": 19791371.0,
+      "operating_cash_flow": 165354083.0,
+      "capex": 8053485.0,
+      "eps": 1.8459172519283322,
+      "book_value_per_share": 68.3741748043687,
+      "period": "2026-09-30",
+      "period_label": "2026/09",
+      "source": "Is Yatirim MaliTablo",
+      "source_url": "https://www.isyatirim.com.tr/_Layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=ACSEL&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=12&year3=2025&period3=9&year4=2025&period4=9",
+      "financial_group": "XI_29",
+      "missing_fields": [],
+      "raw_rows": {
+        "4CAI": {
+          "itemCode": "4CAI",
+          "itemDescTr": "  Sabit Sermaye Yatırımları",
+          "itemDescEng": "  Capital Expenditures (CapEx)",
+          "value1": "-3244515",
+          "value2": "-12930789",
+          "value3": "-8121819",
+          "value4": "-8121819"
+        },
+        "1BL": {
+          "itemCode": "1BL",
+          "itemDescTr": "TOPLAM VARLIKLAR",
+          "itemDescEng": "TOTAL ASSETS",
+          "value1": "1141493270",
+          "value2": "1170204944",
+          "value3": "892748794",
+          "value4": "892748794"
+        },
+        "1AA": {
+          "itemCode": "1AA",
+          "itemDescTr": "  Nakit ve Nakit Benzerleri",
+          "itemDescEng": "Cash and Cash Equivalents",
+          "value1": "11919388",
+          "value2": "32004413",
+          "value3": "16246674",
+          "value4": "16246674"
+        },
+        "2BA": {
+          "itemCode": "2BA",
+          "itemDescTr": "  Finansal Borçlar",
+          "itemDescEng": "Long-Term Financial Loans",
+          "value1": "12423529",
+          "value2": "91930215",
+          "value3": "90401388",
+          "value4": "90401388"
+        },
+        "2OA": {
+          "itemCode": "2OA",
+          "itemDescTr": "  Ödenmiş Sermaye",
+          "itemDescEng": "Share Capital",
+          "value1": "10721700",
+          "value2": "10721700",
+          "value3": "10721700",
+          "value4": "10721700"
+        },
+        "4C": {
+          "itemCode": "4C",
+          "itemDescTr": " İşletme Faaliyetlerinden Kaynaklanan Net Nakit",
+          "itemDescEng": " Net Cash from Operations",
+          "value1": "84729292",
+          "value2": "112420134",
+          "value3": "31795343",
+          "value4": "31795343"
+        },
+        "2AA": {
+          "itemCode": "2AA",
+          "itemDescTr": "  Finansal Borçlar",
+          "itemDescEng": "Short-Term Financial Loans",
+          "value1": "106450937",
+          "value2": "149192935",
+          "value3": "152085518",
+          "value4": "152085518"
+        },
+        "3Z": {
+          "itemCode": "3Z",
+          "itemDescTr": "Ana Ortaklık Payları",
+          "itemDescEng": "Parent Shares",
+          "value1": "18247620",
+          "value2": "-83508359",
+          "value3": "-85052110",
+          "value4": "-85052110"
+        },
+        "2O": {
+          "itemCode": "2O",
+          "itemDescTr": "  Ana Ortaklığa Ait Özkaynaklar",
+          "itemDescEng": "Parent Shareholders Capital",
+          "value1": "733087390",
+          "value2": "714839016",
+          "value3": "539802696",
+          "value4": "539802696"
+        }
+      }
     }
   ]
 }
