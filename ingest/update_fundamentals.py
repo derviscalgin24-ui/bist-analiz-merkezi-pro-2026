@@ -99,21 +99,35 @@ def fetch_rows(session: requests.Session, ticker: str, group: str, periods: list
         "exchange": "TRY",
         "financialGroup": group,
     }
-    for i, label in enumerate(periods, 1):
+
+    # API dört dönem parametresi zorunlu tutuyor.
+    requested = list(periods[:3])
+    if not requested:
+        raise RuntimeError("Finansal dönem bulunamadi")
+
+    while len(requested) < 4:
+        requested.append(requested[-1])
+
+    for i, label in enumerate(requested, 1):
         year, month = label.split("/")
-        params[f"year{i}"] = year
-        params[f"period{i}"] = month
+        params[f"year{i}"] = int(year)
+        params[f"period{i}"] = int(month)
+
     response = session.get(API_URL, params=params, timeout=40)
     response.raise_for_status()
     payload = response.json()
     rows = payload.get("value") if isinstance(payload, dict) else None
+
     if not isinstance(rows, list) or not rows:
         raise RuntimeError(f"MaliTablo satirlari bos: {str(payload)[:500]}")
+
     mapped = {}
     for row in rows:
         if isinstance(row, dict) and row.get("itemCode"):
             mapped[str(row["itemCode"]).strip()] = row
+
     return mapped, response.url
+
 
 
 def row_value(rows: dict, code: str, index: int = 1) -> float | None:
