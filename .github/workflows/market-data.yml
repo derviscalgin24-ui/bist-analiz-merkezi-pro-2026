@@ -35,6 +35,9 @@ jobs:
       - name: Collect market data
         run: python ingest/update_market.py
 
+      - name: Collect historical candles
+        run: python ingest/update_history.py
+
       - name: Collect ALL financial data
         run: |
           python ingest/update_fundamentals.py \
@@ -53,6 +56,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market.json data/fundamentals.json data/analysis.json
+          git add data/market.json data/history.json data/fundamentals.json data/analysis.json
           git diff --cached --quiet || git commit -m "Update all BIST analysis data"
           git push
