@@ -1,0 +1,4087 @@
+{
+  "as_of": "2026-12-17",
+  "source": "IS_YATIRIM_MALITABLO_RAW_DIAGNOSTIC",
+  "requested": 3,
+  "results": [
+    {
+      "ticker": "A1YEN",
+      "periods": [
+        "2026/09",
+        "2026/06",
+        "2026/03",
+        "2025/12",
+        "2025/09",
+        "2025/06",
+        "2025/03",
+        "2024/12",
+        "2024/09",
+        "2024/06",
+        "2024/03",
+        "2023/12"
+      ],
+      "selected_group": "XI_29",
+      "available_groups": [
+        {
+          "value": "XI_29",
+          "text": "Seri XI No:29 Konsolide Olmayan"
+        }
+      ],
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "request_url": "https://www.isyatirim.com.tr/_Layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=A1YEN&exchange=TRY&financialGroup=XI_29&year1=2026&period1=09&year2=2026&period2=06&year3=2026&period3=03&year4=2025&period4=12",
+      "payload_type": "dict",
+      "payload_keys": [
+        "ok",
+        "errorCode",
+        "errorDescription",
+        "transactionId",
+        "value"
+      ],
+      "row_count": 147,
+      "rows": [
+        {
+          "itemCode": "1A",
+          "itemDescTr": "Dönen Varlıklar",
+          "itemDescEng": "CURRENT ASSETS",
+          "value1": "336276109",
+          "value2": "286465935",
+          "value3": "257887018",
+          "value4": "294811420"
+        },
+        {
+          "itemCode": "1AA",
+          "itemDescTr": "  Nakit ve Nakit Benzerleri",
+          "itemDescEng": "Cash and Cash Equivalents",
+          "value1": "14182902",
+          "value2": "18057837",
+          "value3": "20373979",
+          "value4": "61697409"
+        },
+        {
+          "itemCode": "1AB",
+          "itemDescTr": "  Finansal Yatırımlar",
+          "itemDescEng": "Short-Term Financial Investments",
+          "value1": "227639759",
+          "value2": "196360755",
+          "value3": "188449262",
+          "value4": "165959854"
+        },
+        {
+          "itemCode": "1AC",
+          "itemDescTr": "  Ticari Alacaklar",
+          "itemDescEng": "Short-Term Trade Receivables",
+          "value1": "67026853",
+          "value2": "50822567",
+          "value3": "32059705",
+          "value4": "46914118"
+        },
+        {
+          "itemCode": "1AD",
+          "itemDescTr": "  Finans Sektörü Faaliyetlerinden Alacaklar",
+          "itemDescEng": "Short-Term Receivables from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1AE",
+          "itemDescTr": "  Diğer Alacaklar",
+          "itemDescEng": "Short-Term Other Receivables",
+          "value1": "6915735",
+          "value2": "5930417",
+          "value3": "5661881",
+          "value4": "6610578"
+        },
+        {
+          "itemCode": "1AEA",
+          "itemDescTr": "  Müşteri Sözleşmelerinden Doğan Varlıklar",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1AF",
+          "itemDescTr": "  Stoklar",
+          "itemDescEng": "Inventories",
+          "value1": "6216864",
+          "value2": "5917155",
+          "value3": "5641221",
+          "value4": "6772746"
+        },
+        {
+          "itemCode": "1AG",
+          "itemDescTr": "  Canlı Varlıklar",
+          "itemDescEng": "Short-Term Live Assets",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1AH",
+          "itemDescTr": "  Diğer Dönen Varlıklar",
+          "itemDescEng": "Other Current Assets",
+          "value1": "14293996",
+          "value2": "9377204",
+          "value3": "5700970",
+          "value4": "6856715"
+        },
+        {
+          "itemCode": "1AI",
+          "itemDescTr": "    (Ara Toplam)",
+          "itemDescEng": "  (Subtotal)",
+          "value1": "336276109",
+          "value2": "286465935",
+          "value3": "257887018",
+          "value4": "294811420"
+        },
+        {
+          "itemCode": "1AJ",
+          "itemDescTr": "  Satış Amacıyla Elde Tutulan Duran Varlıklar",
+          "itemDescEng": "Assets to be Sold",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1AK",
+          "itemDescTr": "Duran Varlıklar",
+          "itemDescEng": "LONG TERM ASSETS",
+          "value1": "4453871024",
+          "value2": "4273905448",
+          "value3": "4109048957",
+          "value4": "4975423113"
+        },
+        {
+          "itemCode": "1B",
+          "itemDescTr": "  Ticari Alacaklar",
+          "itemDescEng": "Trade Receivables",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BA",
+          "itemDescTr": "  Finans Sektörü Faaliyetlerinden Alacaklar",
+          "itemDescEng": "Long-Term Receivables from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BB",
+          "itemDescTr": "  Diğer Alacaklar",
+          "itemDescEng": "Other Receivables",
+          "value1": "678811",
+          "value2": "685443",
+          "value3": "669606",
+          "value4": "812874"
+        },
+        {
+          "itemCode": "1BBA",
+          "itemDescTr": "  Müşteri Sözleşmelerinden Doğan Varlıklar",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BC",
+          "itemDescTr": "  Finansal Yatırımlar",
+          "itemDescEng": "Financial Investments",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BD",
+          "itemDescTr": "  Özkaynak Yöntemiyle Değerlenen Yatırımlar",
+          "itemDescEng": "Investments with Equity Method",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BE",
+          "itemDescTr": "  Canlı Varlıklar",
+          "itemDescEng": "Long-Term Live Assets",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BF",
+          "itemDescTr": "  Yatırım Amaçlı Gayrimenkuller",
+          "itemDescEng": "Real Estate Investments",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BFA",
+          "itemDescTr": "  Stoklar",
+          "itemDescEng": "Stoklar",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BFAA",
+          "itemDescTr": "  Kullanım Hakkı Varlıkları",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BG",
+          "itemDescTr": "  Maddi Duran Varlıklar",
+          "itemDescEng": "Tangible Fixed Assets",
+          "value1": "4452708069",
+          "value2": "4272694805",
+          "value3": "4107800172",
+          "value4": "4972952048"
+        },
+        {
+          "itemCode": "1BGA",
+          "itemDescTr": "  Şerefiye",
+          "itemDescEng": "Goodwill",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BH",
+          "itemDescTr": "  Maddi Olmayan Duran Varlıklar",
+          "itemDescEng": "Intangible Fixed Assets",
+          "value1": "412850",
+          "value2": "485416",
+          "value3": "545201",
+          "value4": "753589"
+        },
+        {
+          "itemCode": "1BJ",
+          "itemDescTr": "  Ertelenmiş Vergi Varlığı",
+          "itemDescEng": "Long Term Deffered Tax Assets",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BK",
+          "itemDescTr": "  Diğer Duran Varlıklar",
+          "itemDescEng": "Other Long-Term Assets",
+          "value1": "71294",
+          "value2": "39784",
+          "value3": "33978",
+          "value4": "904603"
+        },
+        {
+          "itemCode": "1BL",
+          "itemDescTr": "TOPLAM VARLIKLAR",
+          "itemDescEng": "TOTAL ASSETS",
+          "value1": "4790147133",
+          "value2": "4560371383",
+          "value3": "4366935975",
+          "value4": "5270234533"
+        },
+        {
+          "itemCode": "1BM",
+          "itemDescTr": "KAYNAKLAR",
+          "itemDescEng": "LIABILITIES",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2A",
+          "itemDescTr": "Kısa Vadeli Yükümlülükler",
+          "itemDescEng": "SHORT TERM LIABILITIES",
+          "value1": "261023127",
+          "value2": "241959175",
+          "value3": "228696933",
+          "value4": "283138062"
+        },
+        {
+          "itemCode": "2AA",
+          "itemDescTr": "  Finansal Borçlar",
+          "itemDescEng": "Short-Term Financial Loans",
+          "value1": "218216123",
+          "value2": "212289455",
+          "value3": "206184450",
+          "value4": "253352068"
+        },
+        {
+          "itemCode": "2AAG",
+          "itemDescTr": "  Diğer Finansal Yükümlülükler",
+          "itemDescEng": "Other Short-Term Financial Liabilities",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2AAGAA",
+          "itemDescTr": "  Ticari Borçlar",
+          "itemDescEng": "Short-Term Trade Payables",
+          "value1": "18987812",
+          "value2": "20609911",
+          "value3": "15330350",
+          "value4": "17888735"
+        },
+        {
+          "itemCode": "2AAGAB",
+          "itemDescTr": "  Diğer Borçlar",
+          "itemDescEng": "Other Short-Term Loans",
+          "value1": "6830886",
+          "value2": "641228",
+          "value3": "625242",
+          "value4": "797157"
+        },
+        {
+          "itemCode": "2AAGAC",
+          "itemDescTr": "  Müşteri Söz. Doğan Yük.",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2AAGB",
+          "itemDescTr": "  Finans Sektörü Faaliyetlerinden Borçlar",
+          "itemDescEng": "Short-Term Loans from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2AAGC",
+          "itemDescTr": "  Devlet Teşvik ve Yardımları",
+          "itemDescEng": "Short-Term Government Promotions and Aids",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2AAGCA",
+          "itemDescTr": "  Ertelenmiş Gelirler (Müşteri Söz. Doğan Yük. Dış.Kal.)",
+          "itemDescEng": null,
+          "value1": "651977",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2AAGD",
+          "itemDescTr": "  Dönem Karı Vergi Yükümlülüğü",
+          "itemDescEng": "Taxation Liabilities on Income (-)",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2AAGE",
+          "itemDescTr": "  Borç Karşılıkları",
+          "itemDescEng": "Short-Term Provisions",
+          "value1": "3138656",
+          "value2": "2988744",
+          "value3": "3069648",
+          "value4": "3661813"
+        },
+        {
+          "itemCode": "2AAGF",
+          "itemDescTr": "  Diğer Kısa Vadeli Yükümlülükler",
+          "itemDescEng": "Other Short-Term Liabilities",
+          "value1": "13197673",
+          "value2": "5429837",
+          "value3": "3487243",
+          "value4": "7438288"
+        },
+        {
+          "itemCode": "2AAGG",
+          "itemDescTr": "    (Ara Toplam)",
+          "itemDescEng": "  (Subtotal)",
+          "value1": "261023127",
+          "value2": "241959175",
+          "value3": "228696933",
+          "value4": "283138062"
+        },
+        {
+          "itemCode": "2AAGH",
+          "itemDescTr": "  Satış Amaçlı Elde Tutulan Duran Varlıklara İlişkin Yükümlülükler",
+          "itemDescEng": "Liabilities on Assets to be Sold",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2B",
+          "itemDescTr": "Uzun Vadeli Yükümlülükler",
+          "itemDescEng": "LONG TERM LIABILITIES",
+          "value1": "719157614",
+          "value2": "754562628",
+          "value3": "762639751",
+          "value4": "938953347"
+        },
+        {
+          "itemCode": "2BA",
+          "itemDescTr": "  Finansal Borçlar",
+          "itemDescEng": "Long-Term Financial Loans",
+          "value1": "201542378",
+          "value2": "265954189",
+          "value3": "301532473",
+          "value4": "402567222"
+        },
+        {
+          "itemCode": "2BB",
+          "itemDescTr": "  Diğer Finansal Yükümlülükler",
+          "itemDescEng": "Other Short-Term Financial Liabilities",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BBA",
+          "itemDescTr": "  Ticari Borçlar",
+          "itemDescEng": "Long-Term Trade Payables",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BBB",
+          "itemDescTr": "  Diğer Borçlar",
+          "itemDescEng": "Other Long-Term Loans",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BBBA",
+          "itemDescTr": "  Müşteri Söz.Doğan Yük.",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BC",
+          "itemDescTr": "  Finans Sektörü Faaliyetlerinden Borçlar",
+          "itemDescEng": "Long-Term Loans from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BD",
+          "itemDescTr": "  Devlet Teşvik ve Yardımları",
+          "itemDescEng": "Long-Term Government Promotions and Aids",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BDA",
+          "itemDescTr": "  Ertelenmiş Gelirler (Müşteri Söz.Doğan Yük. Dış.Kal.)",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BE",
+          "itemDescTr": "    Uzun vadeli karşılıklar",
+          "itemDescEng": "Long-Term Provisions",
+          "value1": "220016",
+          "value2": "174052",
+          "value3": "302522",
+          "value4": "347327"
+        },
+        {
+          "itemCode": "2BF",
+          "itemDescTr": "  Çalışanlara Sağlanan Faydalara İliş.Karş.",
+          "itemDescEng": "Provisions for Retirment Pay",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BG",
+          "itemDescTr": "  Ertelenmiş Vergi Yükümlülüğü",
+          "itemDescEng": "Deferred Tax Liabilities",
+          "value1": "517395220",
+          "value2": "488434387",
+          "value3": "460804756",
+          "value4": "536038797"
+        },
+        {
+          "itemCode": "2BH",
+          "itemDescTr": "  Diğer Uzun Vadeli Yükümlülükler",
+          "itemDescEng": "Other Long-Term Liabilities",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "-0"
+        },
+        {
+          "itemCode": "2N",
+          "itemDescTr": "Özkaynaklar",
+          "itemDescEng": "SHAREHOLDERS EQUITY",
+          "value1": "3809966392",
+          "value2": "3563849580",
+          "value3": "3375599291",
+          "value4": "4048143125"
+        },
+        {
+          "itemCode": "2O",
+          "itemDescTr": "  Ana Ortaklığa Ait Özkaynaklar",
+          "itemDescEng": "Parent Shareholders Capital",
+          "value1": "3809966392",
+          "value2": "3563849580",
+          "value3": "3375599291",
+          "value4": "4048143125"
+        },
+        {
+          "itemCode": "2OA",
+          "itemDescTr": "  Ödenmiş Sermaye",
+          "itemDescEng": "Share Capital",
+          "value1": "600000000",
+          "value2": "600000000",
+          "value3": "55000000",
+          "value4": "55000000"
+        },
+        {
+          "itemCode": "2OC",
+          "itemDescTr": "  Karşılıklı İştirak Sermayesi Düzeltmesi (-)",
+          "itemDescEng": "Adjustments to Share Capital",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2OCA",
+          "itemDescTr": "  Hisse Senedi İhraç Primleri",
+          "itemDescEng": "Premium in Excess of Par",
+          "value1": "72910959",
+          "value2": "72910959",
+          "value3": "95698212",
+          "value4": "118969354"
+        },
+        {
+          "itemCode": "2OCB",
+          "itemDescTr": "  Değer Artış Fonları",
+          "itemDescEng": "Market Value Surpluses",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2OCC",
+          "itemDescTr": "  Yabancı Para Çevrim Farkları",
+          "itemDescEng": "FX Translation Differences ",
+          "value1": "2716391828",
+          "value2": "2532033340",
+          "value3": "2365964904",
+          "value4": "2797492100"
+        },
+        {
+          "itemCode": "2OCD",
+          "itemDescTr": "  Kardan Ayrılan Kısıtlanmış Yedekler",
+          "itemDescEng": "Income Reserves",
+          "value1": "1666155",
+          "value2": "1666155",
+          "value3": "1666155",
+          "value4": "2071318"
+        },
+        {
+          "itemCode": "2OCE",
+          "itemDescTr": "  Geçmiş Yıllar Kar/Zararları",
+          "itemDescEng": "Retained Earnings /(Acc. Losses)",
+          "value1": "112103325",
+          "value2": "112103325",
+          "value3": "634316072",
+          "value4": "693255687"
+        },
+        {
+          "itemCode": "2OCF",
+          "itemDescTr": "  Dönem Net Kar/Zararı",
+          "itemDescEng": "Current Year Income /(Losses)",
+          "value1": "87558617",
+          "value2": "25800293",
+          "value3": "3618440",
+          "value4": "95308398"
+        },
+        {
+          "itemCode": "2OD",
+          "itemDescTr": "  Diğer Özsermaye Kalemleri",
+          "itemDescEng": "Other Sholders Equity Items",
+          "value1": "219335508",
+          "value2": "219335508",
+          "value3": "219335508",
+          "value4": "272671799"
+        },
+        {
+          "itemCode": "2ODA",
+          "itemDescTr": "  Azınlık Payları",
+          "itemDescEng": "Minority Interests",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2ODB",
+          "itemDescTr": "TOPLAM KAYNAKLAR",
+          "itemDescEng": "TOTAL LIABILITIES AND S.HOLDERS EQUITY",
+          "value1": "4790147133",
+          "value2": "4560371383",
+          "value3": "4366935975",
+          "value4": "5270234533"
+        },
+        {
+          "itemCode": "3B",
+          "itemDescTr": "Sürdürülen Faaliyetler",
+          "itemDescEng": "Continuing Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3C",
+          "itemDescTr": "Satış Gelirleri",
+          "itemDescEng": "Net Sales",
+          "value1": "338726084",
+          "value2": "189656360",
+          "value3": "68897288",
+          "value4": "593365874"
+        },
+        {
+          "itemCode": "3CA",
+          "itemDescTr": "Satışların Maliyeti (-)",
+          "itemDescEng": "Cost Of Sales",
+          "value1": "-231232048",
+          "value2": "-142091421",
+          "value3": "-60050892",
+          "value4": "-357366642"
+        },
+        {
+          "itemCode": "3CAA",
+          "itemDescTr": "Ticari Faaliyetlerden Diğer Kar (Zarar)",
+          "itemDescEng": "Other Profit (Loss) from Trade Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3CAB",
+          "itemDescTr": "Ticari Faaliyetlerden Brüt Kar (Zarar)",
+          "itemDescEng": "Gross Profit (Loss) from Trade Operations",
+          "value1": "107494036",
+          "value2": "47564939",
+          "value3": "8846396",
+          "value4": "235999232"
+        },
+        {
+          "itemCode": "3CAC",
+          "itemDescTr": "Faiz, Ücret, Prim, Komisyon ve Diğer Gelirler",
+          "itemDescEng": "Proceeds from Interest, Fee, Premium, Commission and Other",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3CAD",
+          "itemDescTr": "Faiz, Ücret, Prim, Komisyon ve Diğer Giderler (-)",
+          "itemDescEng": "Expenses from Interest, Fee, Premium, Commission and Other",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3CAE",
+          "itemDescTr": "Finans Sektörü Faaliyetlerinden Diğer Kar (Zarar)",
+          "itemDescEng": "Other Profit (Loss) from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3CAF",
+          "itemDescTr": "Finans Sektörü Faaliyetlerinden Brüt Kar (Zarar)",
+          "itemDescEng": "Gross Profit (Loss) from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3CB",
+          "itemDescTr": "Diğer Gelir ve Giderler",
+          "itemDescEng": "Other Income (Expenses)",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3D",
+          "itemDescTr": "BRÜT KAR (ZARAR)",
+          "itemDescEng": "GROSS PROFIT (LOSS)",
+          "value1": "107494036",
+          "value2": "47564939",
+          "value3": "8846396",
+          "value4": "235999232"
+        },
+        {
+          "itemCode": "3DA",
+          "itemDescTr": "Pazarlama, Satış ve Dağıtım Giderleri (-)",
+          "itemDescEng": "Marketing Selling & Distrib. Expenses (-)",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3DB",
+          "itemDescTr": "Genel Yönetim Giderleri (-)",
+          "itemDescEng": "General Administrative Expenses (-)",
+          "value1": "-19798569",
+          "value2": "-14339110",
+          "value3": "-5756253",
+          "value4": "-25524954"
+        },
+        {
+          "itemCode": "3DC",
+          "itemDescTr": "Araştırma ve Geliştirme Giderleri (-)",
+          "itemDescEng": "Research & Development Expenses (-)",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3DD",
+          "itemDescTr": "Diğer Faaliyet Gelirleri",
+          "itemDescEng": "Income from Other Operations",
+          "value1": "405876",
+          "value2": "387088",
+          "value3": "6725563",
+          "value4": "83692"
+        },
+        {
+          "itemCode": "3DE",
+          "itemDescTr": "Diğer Faaliyet Giderleri (-)",
+          "itemDescEng": "Expenses from Other Operations (-)",
+          "value1": "-22094541",
+          "value2": "-6113199",
+          "value3": "-297456",
+          "value4": "-68192553"
+        },
+        {
+          "itemCode": "3DEA",
+          "itemDescTr": "Faaliyet Karı Öncesi Diğer Gelir ve Giderler",
+          "itemDescEng": "Other Income (Expenses) Before Operating Profits",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3DF",
+          "itemDescTr": "FAALİYET KARI (ZARARI)",
+          "itemDescEng": "OPERATING PROFITS",
+          "value1": "66006802",
+          "value2": "27499718",
+          "value3": "9518250",
+          "value4": "142365416"
+        },
+        {
+          "itemCode": "3H",
+          "itemDescTr": "Net Faaliyet Kar/Zararı",
+          "itemDescEng": "Net Operating Profits",
+          "value1": "87695467",
+          "value2": "33225829",
+          "value3": "3090143",
+          "value4": "210474278"
+        },
+        {
+          "itemCode": "3HA",
+          "itemDescTr": "  Yatırım Faaliyetlerinden Gelirler",
+          "itemDescEng": null,
+          "value1": "59543225",
+          "value2": "28936191",
+          "value3": "13522798",
+          "value4": "39625131"
+        },
+        {
+          "itemCode": "3HAA",
+          "itemDescTr": "  Yatırım Faaliyetlerinden Giderler (-)",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3HAB",
+          "itemDescTr": "  Diğer Gelir ve Giderler",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3HAC",
+          "itemDescTr": "Özkaynak Yöntemiyle Değerlenen Yatırımların Kar/Zararlarındaki Paylar",
+          "itemDescEng": "Profit (Loss) from Subsidiaries",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3HACA",
+          "itemDescTr": "Finansman Gideri Öncesi Faaliyet Karı/Zararı",
+          "itemDescEng": null,
+          "value1": "125550027",
+          "value2": "56435909",
+          "value3": "23041048",
+          "value4": "181990547"
+        },
+        {
+          "itemCode": "3HB",
+          "itemDescTr": "(Esas Faaliyet Dışı) Finansal Gelirler",
+          "itemDescEng": "Financial Income (from Other Operations)",
+          "value1": "6438785",
+          "value2": "2388618",
+          "value3": "1296618",
+          "value4": "5548993"
+        },
+        {
+          "itemCode": "3HC",
+          "itemDescTr": "(Esas Faaliyet Dışı) Finansal Giderler (-)",
+          "itemDescEng": "Financial Expenses (from Other Operations) (-)",
+          "value1": "-20822172",
+          "value2": "-13819384",
+          "value3": "-6668390",
+          "value4": "-40050583"
+        },
+        {
+          "itemCode": "3HCA",
+          "itemDescTr": "Vergi Öncesi Diğer Gelir ve Giderler",
+          "itemDescEng": "Other Income (Expenses) Before Tax",
+          "value1": "59543225",
+          "value2": "28936191",
+          "value3": "13522798",
+          "value4": "39625131"
+        },
+        {
+          "itemCode": "3I",
+          "itemDescTr": "SÜRDÜRÜLEN FAALİYETLER VERGİ ÖNCESİ KARI (ZARARI)",
+          "itemDescEng": "PROFIT BEFORE TAX FROM CONTINUING OPERATIONS ",
+          "value1": "111166640",
+          "value2": "45005143",
+          "value3": "17669276",
+          "value4": "147488958"
+        },
+        {
+          "itemCode": "3IA",
+          "itemDescTr": "Sürdürülen Faaliyetler Vergi Geliri (Gideri)",
+          "itemDescEng": "Taxation on Continuing Operations",
+          "value1": "-23608023",
+          "value2": "-19204850",
+          "value3": "-14050836",
+          "value4": "-52180559"
+        },
+        {
+          "itemCode": "3IB",
+          "itemDescTr": "  Dönem Vergi Geliri (Gideri)",
+          "itemDescEng": "  Taxation on Income (Expenses)",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3IC",
+          "itemDescTr": "  Ertelenmiş Vergi Geliri (Gideri)",
+          "itemDescEng": "  Income (Expenses) of Deferred Tax",
+          "value1": "-23608023",
+          "value2": "-19204850",
+          "value3": "-14050836",
+          "value4": "-52180559"
+        },
+        {
+          "itemCode": "3ID",
+          "itemDescTr": "  Diğer Vergi Geliri (Gideri)",
+          "itemDescEng": "  Other Taxation Income (Expenses)",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3J",
+          "itemDescTr": "SÜRDÜRÜLEN FAALİYETLER DÖNEM KARI/ZARARI",
+          "itemDescEng": "PROFIT FROM CONTINUING OPERATIONS ",
+          "value1": "87558617",
+          "value2": "25800293",
+          "value3": "3618440",
+          "value4": "95308398"
+        },
+        {
+          "itemCode": "3K",
+          "itemDescTr": "DURDURULAN FAALİYETLER",
+          "itemDescEng": "DISCONTINUED OPERATIONS ",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": null
+        },
+        {
+          "itemCode": "3KA",
+          "itemDescTr": "Durdurulan Faaliyetler Vergi Sonrası Dönem Karı (Zararı)",
+          "itemDescEng": "Profit After Taxes from Discontinued Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3L",
+          "itemDescTr": "DÖNEM KARI (ZARARI)",
+          "itemDescEng": "NET PROFIT AFTER TAXES",
+          "value1": "87558617",
+          "value2": "25800293",
+          "value3": "3618440",
+          "value4": "95308398"
+        },
+        {
+          "itemCode": "3LA",
+          "itemDescTr": "Dönem Kar/Zararının Dağılımı",
+          "itemDescEng": "Distrubition of Profit (Loss)",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": null
+        },
+        {
+          "itemCode": "3LB",
+          "itemDescTr": "Azınlık Payları",
+          "itemDescEng": "Minority Interests",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3Z",
+          "itemDescTr": "Ana Ortaklık Payları",
+          "itemDescEng": "Parent Shares",
+          "value1": "87558617",
+          "value2": "25800293",
+          "value3": "3618440",
+          "value4": "95308398"
+        },
+        {
+          "itemCode": "3ZD",
+          "itemDescTr": "Hisse Başına Kazanç",
+          "itemDescEng": "Earnings per Share",
+          "value1": "0",
+          "value2": "1",
+          "value3": "0",
+          "value4": "2"
+        },
+        {
+          "itemCode": "3ZE",
+          "itemDescTr": "Seyreltilmiş Hisse Başına Kazanç",
+          "itemDescEng": "Diluted Earnings per Share",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "2"
+        },
+        {
+          "itemCode": "3ZF",
+          "itemDescTr": "Sürdürülen Faaliyetlerden Hisse Başına Kazanç",
+          "itemDescEng": "Earnings per Share from Continuing Operations ",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "2"
+        },
+        {
+          "itemCode": "3ZG",
+          "itemDescTr": "Sürdürülen Faaliyetlerden Seyreltilmiş Hisse Başına Kazanç",
+          "itemDescEng": "Earnings per Share from Discontinued Operations ",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "2"
+        },
+        {
+          "itemCode": "4B",
+          "itemDescTr": "Amortisman Giderleri",
+          "itemDescEng": "Depreciation & Amortization",
+          "value1": "112867436",
+          "value2": "72679615",
+          "value3": "33993313",
+          "value4": "152856444"
+        },
+        {
+          "itemCode": "4BA",
+          "itemDescTr": "Kıdem Tazminatı",
+          "itemDescEng": "Severance Payments",
+          "value1": "164591",
+          "value2": "125622",
+          "value3": "84455",
+          "value4": "77724"
+        },
+        {
+          "itemCode": "4BB",
+          "itemDescTr": "Finansman Giderleri",
+          "itemDescEng": "Financial Expenses",
+          "value1": "-20822172",
+          "value2": "-13819384",
+          "value3": "-6668390",
+          "value4": "-40050583"
+        },
+        {
+          "itemCode": "4BC",
+          "itemDescTr": "Yurtiçi Satışlar",
+          "itemDescEng": "Domestic Sales",
+          "value1": "336077526",
+          "value2": "186742005",
+          "value3": "68627200",
+          "value4": "566772258"
+        },
+        {
+          "itemCode": "4BD",
+          "itemDescTr": "Yurtdışı Satışlar",
+          "itemDescEng": "Export Sales",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4BE",
+          "itemDescTr": "Net Yabancı Para Pozisyonu",
+          "itemDescEng": "Net Fx Position",
+          "value1": "-233686992",
+          "value2": "-325582331",
+          "value3": "-313684010",
+          "value4": "-405341385"
+        },
+        {
+          "itemCode": "4BEA",
+          "itemDescTr": "Parasal net yabancı para varlık/(yükümlülük) pozisyonu",
+          "itemDescEng": "Parasal net yabancı para varlık/(yükümlülük) pozisyonu",
+          "value1": "-235632599",
+          "value2": "-325582331",
+          "value3": "-313684010",
+          "value4": "-406188247"
+        },
+        {
+          "itemCode": "4BEB",
+          "itemDescTr": "Net YPP (Hedge Dahil)",
+          "itemDescEng": "Net YPP (Hedge Dahil)",
+          "value1": "-233686992",
+          "value2": "-325582331",
+          "value3": "-313684010",
+          "value4": "-405341385"
+        },
+        {
+          "itemCode": "4C",
+          "itemDescTr": " İşletme Faaliyetlerinden Kaynaklanan Net Nakit",
+          "itemDescEng": " Net Cash from Operations",
+          "value1": "175843290",
+          "value2": "-152869197",
+          "value3": "-63787597",
+          "value4": "-367661575"
+        },
+        {
+          "itemCode": "4CA",
+          "itemDescTr": " Düzeltme Öncesi Kar",
+          "itemDescEng": " Earnings Before Adjustments",
+          "value1": "87558617",
+          "value2": "25800293",
+          "value3": "3618440",
+          "value4": "95308398"
+        },
+        {
+          "itemCode": "4CAA",
+          "itemDescTr": " Düzeltmeler:",
+          "itemDescEng": " Adjustments:",
+          "value1": "109694149",
+          "value2": "-103839950",
+          "value3": "-71467298",
+          "value4": "-383158055"
+        },
+        {
+          "itemCode": "4CAB",
+          "itemDescTr": "  Amortisman & İtfa Payları",
+          "itemDescEng": "  Depreciation & Amortisation",
+          "value1": "112867436",
+          "value2": "72679615",
+          "value3": "33993313",
+          "value4": "152856444"
+        },
+        {
+          "itemCode": "4CAC",
+          "itemDescTr": "  Karşılıklardaki Değişim",
+          "itemDescEng": "  Change in Provisions",
+          "value1": "-49057",
+          "value2": "-84947",
+          "value3": "103893",
+          "value4": "171161"
+        },
+        {
+          "itemCode": "4CAD",
+          "itemDescTr": "  Diğer Gelir/ Gider",
+          "itemDescEng": "  Other Income / Expense",
+          "value1": "-3124230",
+          "value2": "-176434618",
+          "value3": "-105564504",
+          "value4": "-536185660"
+        },
+        {
+          "itemCode": "4CAE",
+          "itemDescTr": " İşletme Sermayesinde Değişikler Öncesi Faaliyet Karı (+)",
+          "itemDescEng": " Operating Profit Before Changes in Working Capital (+)",
+          "value1": "197252766",
+          "value2": "-78039657",
+          "value3": "-67848858",
+          "value4": "-287849657"
+        },
+        {
+          "itemCode": "4CAF",
+          "itemDescTr": "  İşletme Sermayesindeki Değişiklikler",
+          "itemDescEng": "  Change in Working Capital",
+          "value1": "-21149418",
+          "value2": "-74569482",
+          "value3": "4061261",
+          "value4": "-79811918"
+        },
+        {
+          "itemCode": "4CAG",
+          "itemDescTr": " Esas Faaliyet ile İlgili Oluşan Nakit (+)",
+          "itemDescEng": " Cash from Core Operations (+)",
+          "value1": "176103348",
+          "value2": "-152609139",
+          "value3": "-63787597",
+          "value4": "-367661575"
+        },
+        {
+          "itemCode": "4CAH",
+          "itemDescTr": "  Diğer İşletme Faaliyetlerinden Nakit",
+          "itemDescEng": "  Cash from Other Operations",
+          "value1": "-260058",
+          "value2": "-260058",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4CAI",
+          "itemDescTr": "  Sabit Sermaye Yatırımları",
+          "itemDescEng": "  Capital Expenditures (CapEx)",
+          "value1": "-258364",
+          "value2": "-106337",
+          "value3": "0",
+          "value4": "-18480087"
+        },
+        {
+          "itemCode": "4CAJ",
+          "itemDescTr": "  Diğer Yatırım Faaliyetlerinden Nakit",
+          "itemDescEng": "  Cash from Other Investment Operations",
+          "value1": "-41292957",
+          "value2": "-68702916",
+          "value3": "-46326130",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4CAK",
+          "itemDescTr": " Yatırım Faaliyetlerinden Kaynaklanan Nakit",
+          "itemDescEng": " Cash from Investment Operations",
+          "value1": "-41551321",
+          "value2": "-68809253",
+          "value3": "-46326130",
+          "value4": "-18480087"
+        },
+        {
+          "itemCode": "4CB",
+          "itemDescTr": "Serbest Nakit Akım",
+          "itemDescEng": "Free Cash Flow",
+          "value1": "134291969",
+          "value2": "-221678450",
+          "value3": "-110113727",
+          "value4": "-386141662"
+        },
+        {
+          "itemCode": "4CBA",
+          "itemDescTr": "Finansal Borçlardaki Değişim",
+          "itemDescEng": "Change in Financial Debt",
+          "value1": "-160475187",
+          "value2": "-80631140",
+          "value3": "-29685527",
+          "value4": "-217066952"
+        },
+        {
+          "itemCode": "4CBB",
+          "itemDescTr": "Temettü Ödemeleri",
+          "itemDescEng": "Dividends Paid",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4CBC",
+          "itemDescTr": "Sermaye Artırımı",
+          "itemDescEng": "Rights Issue",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4CBD",
+          "itemDescTr": "Diğer Finansman Faaliyetlerinden Nakit",
+          "itemDescEng": "Cash from Other Financial Operations",
+          "value1": "-13368949",
+          "value2": "-11009589",
+          "value3": "-5135347",
+          "value4": "-33717353"
+        },
+        {
+          "itemCode": "4CBE",
+          "itemDescTr": "Finansman Faaliyetlerden Kaynaklanan Nakit",
+          "itemDescEng": "Cash from Financial Operations",
+          "value1": "-173844136",
+          "value2": "-91640729",
+          "value3": "-34820874",
+          "value4": "-250784304"
+        },
+        {
+          "itemCode": "4CBF",
+          "itemDescTr": "Yab. Para Çev. Fark. Etk. Önc.Nak.Ve Nak. Benz. Net Artış/Azalış",
+          "itemDescEng": "Cash Net Inc. / Dec. before For.Cur. Trans. Dif.",
+          "value1": "-39552167",
+          "value2": "-313319179",
+          "value3": "-144934601",
+          "value4": "-636925967"
+        },
+        {
+          "itemCode": "4CBG",
+          "itemDescTr": " Yab.ı Para Çevrim Fark. Nakit Ve Nakit Benz. Üzerindeki Etkisi",
+          "itemDescEng": " Foreign Curr. Trans.Diff.Cash and Cash Benz. Imp.",
+          "value1": "4106055",
+          "value2": "281748002",
+          "value3": "115679566",
+          "value4": "687860124"
+        },
+        {
+          "itemCode": "4CBH",
+          "itemDescTr": " Diğer Nakit Girişi/Çıkışı",
+          "itemDescEng": " Other Cash Inflow/Outflow",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4CBI",
+          "itemDescTr": "Nakit ve Benzerlerindeki Değişim",
+          "itemDescEng": "Change in Cash & Cash Equivalents",
+          "value1": "-35446112",
+          "value2": "-31571177",
+          "value3": "-29255035",
+          "value4": "50934157"
+        },
+        {
+          "itemCode": "4CBJ",
+          "itemDescTr": "Diğer Nakit ve Nakit Benzerlerindeki Artış",
+          "itemDescEng": "Other Cash & Cash Equivalents Change",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4CBK",
+          "itemDescTr": "Dönem Başı Nakit Değerler",
+          "itemDescEng": "Cash at the beginning of the Quarter",
+          "value1": "49629014",
+          "value2": "49629014",
+          "value3": "49629014",
+          "value4": "10763252"
+        },
+        {
+          "itemCode": "4CBL",
+          "itemDescTr": "Dönem Sonu Nakit",
+          "itemDescEng": "Cash at the End of the Quarter",
+          "value1": "14182902",
+          "value2": "18057837",
+          "value3": "20373979",
+          "value4": "61697409"
+        }
+      ]
+    },
+    {
+      "ticker": "AAGYO",
+      "periods": [
+        "2026/09",
+        "2026/06",
+        "2026/03",
+        "2025/12",
+        "2025/09",
+        "2025/06",
+        "2025/03",
+        "2024/12",
+        "2023/12"
+      ],
+      "selected_group": "XI_29",
+      "available_groups": [
+        {
+          "value": "XI_29",
+          "text": "Seri XI No:29 Konsolide Olmayan"
+        }
+      ],
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "request_url": "https://www.isyatirim.com.tr/_Layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=AAGYO&exchange=TRY&financialGroup=XI_29&year1=2026&period1=09&year2=2026&period2=06&year3=2026&period3=03&year4=2025&period4=12",
+      "payload_type": "dict",
+      "payload_keys": [
+        "ok",
+        "errorCode",
+        "errorDescription",
+        "transactionId",
+        "value"
+      ],
+      "row_count": 147,
+      "rows": [
+        {
+          "itemCode": "1A",
+          "itemDescTr": "Dönen Varlıklar",
+          "itemDescEng": "CURRENT ASSETS",
+          "value1": "4180496137",
+          "value2": "3667174508",
+          "value3": "1828801799",
+          "value4": "1811801677"
+        },
+        {
+          "itemCode": "1AA",
+          "itemDescTr": "  Nakit ve Nakit Benzerleri",
+          "itemDescEng": "Cash and Cash Equivalents",
+          "value1": "2579092679",
+          "value2": "2116920003",
+          "value3": "488477842",
+          "value4": "99483789"
+        },
+        {
+          "itemCode": "1AB",
+          "itemDescTr": "  Finansal Yatırımlar",
+          "itemDescEng": "Short-Term Financial Investments",
+          "value1": "49999998",
+          "value2": "88743270",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1AC",
+          "itemDescTr": "  Ticari Alacaklar",
+          "itemDescEng": "Short-Term Trade Receivables",
+          "value1": "19169041",
+          "value2": "32773803",
+          "value3": "12570925",
+          "value4": "189998766"
+        },
+        {
+          "itemCode": "1AD",
+          "itemDescTr": "  Finans Sektörü Faaliyetlerinden Alacaklar",
+          "itemDescEng": "Short-Term Receivables from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1AE",
+          "itemDescTr": "  Diğer Alacaklar",
+          "itemDescEng": "Short-Term Other Receivables",
+          "value1": "4001780",
+          "value2": "4185592",
+          "value3": "1572991",
+          "value4": "1180133"
+        },
+        {
+          "itemCode": "1AEA",
+          "itemDescTr": "  Müşteri Sözleşmelerinden Doğan Varlıklar",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1AF",
+          "itemDescTr": "  Stoklar",
+          "itemDescEng": "Inventories",
+          "value1": "1442842193",
+          "value2": "1382513153",
+          "value3": "1301418127",
+          "value4": "1489899602"
+        },
+        {
+          "itemCode": "1AG",
+          "itemDescTr": "  Canlı Varlıklar",
+          "itemDescEng": "Short-Term Live Assets",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1AH",
+          "itemDescTr": "  Diğer Dönen Varlıklar",
+          "itemDescEng": "Other Current Assets",
+          "value1": "85390446",
+          "value2": "42038687",
+          "value3": "24761914",
+          "value4": "31239387"
+        },
+        {
+          "itemCode": "1AI",
+          "itemDescTr": "    (Ara Toplam)",
+          "itemDescEng": "  (Subtotal)",
+          "value1": "4180496137",
+          "value2": "3667174508",
+          "value3": "1828801799",
+          "value4": "1811801677"
+        },
+        {
+          "itemCode": "1AJ",
+          "itemDescTr": "  Satış Amacıyla Elde Tutulan Duran Varlıklar",
+          "itemDescEng": "Assets to be Sold",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1AK",
+          "itemDescTr": "Duran Varlıklar",
+          "itemDescEng": "LONG TERM ASSETS",
+          "value1": "17587446097",
+          "value2": "16660847376",
+          "value3": "15559204493",
+          "value4": "17579985109"
+        },
+        {
+          "itemCode": "1B",
+          "itemDescTr": "  Ticari Alacaklar",
+          "itemDescEng": "Trade Receivables",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "1742803"
+        },
+        {
+          "itemCode": "1BA",
+          "itemDescTr": "  Finans Sektörü Faaliyetlerinden Alacaklar",
+          "itemDescEng": "Long-Term Receivables from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BB",
+          "itemDescTr": "  Diğer Alacaklar",
+          "itemDescEng": "Other Receivables",
+          "value1": "9531",
+          "value2": "9027",
+          "value3": "6294",
+          "value4": "10826"
+        },
+        {
+          "itemCode": "1BBA",
+          "itemDescTr": "  Müşteri Sözleşmelerinden Doğan Varlıklar",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BC",
+          "itemDescTr": "  Finansal Yatırımlar",
+          "itemDescEng": "Financial Investments",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BD",
+          "itemDescTr": "  Özkaynak Yöntemiyle Değerlenen Yatırımlar",
+          "itemDescEng": "Investments with Equity Method",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BE",
+          "itemDescTr": "  Canlı Varlıklar",
+          "itemDescEng": "Long-Term Live Assets",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BF",
+          "itemDescTr": "  Yatırım Amaçlı Gayrimenkuller",
+          "itemDescEng": "Real Estate Investments",
+          "value1": "17454144190",
+          "value2": "16533479888",
+          "value3": "15449915301",
+          "value4": "17454125740"
+        },
+        {
+          "itemCode": "1BFA",
+          "itemDescTr": "  Stoklar",
+          "itemDescEng": "Stoklar",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BFAA",
+          "itemDescTr": "  Kullanım Hakkı Varlıkları",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BG",
+          "itemDescTr": "  Maddi Duran Varlıklar",
+          "itemDescEng": "Tangible Fixed Assets",
+          "value1": "133292376",
+          "value2": "127358461",
+          "value3": "109282898",
+          "value4": "124105741"
+        },
+        {
+          "itemCode": "1BGA",
+          "itemDescTr": "  Şerefiye",
+          "itemDescEng": "Goodwill",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BH",
+          "itemDescTr": "  Maddi Olmayan Duran Varlıklar",
+          "itemDescEng": "Intangible Fixed Assets",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BJ",
+          "itemDescTr": "  Ertelenmiş Vergi Varlığı",
+          "itemDescEng": "Long Term Deffered Tax Assets",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BK",
+          "itemDescTr": "  Diğer Duran Varlıklar",
+          "itemDescEng": "Other Long-Term Assets",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "-0"
+        },
+        {
+          "itemCode": "1BL",
+          "itemDescTr": "TOPLAM VARLIKLAR",
+          "itemDescEng": "TOTAL ASSETS",
+          "value1": "21767942234",
+          "value2": "20328021884",
+          "value3": "17388006292",
+          "value4": "19391786786"
+        },
+        {
+          "itemCode": "1BM",
+          "itemDescTr": "KAYNAKLAR",
+          "itemDescEng": "LIABILITIES",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2A",
+          "itemDescTr": "Kısa Vadeli Yükümlülükler",
+          "itemDescEng": "SHORT TERM LIABILITIES",
+          "value1": "53826400",
+          "value2": "65945716",
+          "value3": "420735799",
+          "value4": "586878923"
+        },
+        {
+          "itemCode": "2AA",
+          "itemDescTr": "  Finansal Borçlar",
+          "itemDescEng": "Short-Term Financial Loans",
+          "value1": "0",
+          "value2": "0",
+          "value3": "350756209",
+          "value4": "471971753"
+        },
+        {
+          "itemCode": "2AAG",
+          "itemDescTr": "  Diğer Finansal Yükümlülükler",
+          "itemDescEng": "Other Short-Term Financial Liabilities",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2AAGAA",
+          "itemDescTr": "  Ticari Borçlar",
+          "itemDescEng": "Short-Term Trade Payables",
+          "value1": "13353120",
+          "value2": "14998798",
+          "value3": "27502639",
+          "value4": "16597339"
+        },
+        {
+          "itemCode": "2AAGAB",
+          "itemDescTr": "  Diğer Borçlar",
+          "itemDescEng": "Other Short-Term Loans",
+          "value1": "18295050",
+          "value2": "16163651",
+          "value3": "3949408",
+          "value4": "1141968"
+        },
+        {
+          "itemCode": "2AAGAC",
+          "itemDescTr": "  Müşteri Söz. Doğan Yük.",
+          "itemDescEng": null,
+          "value1": "1484427",
+          "value2": "5323265",
+          "value3": "1189032",
+          "value4": "55706829"
+        },
+        {
+          "itemCode": "2AAGB",
+          "itemDescTr": "  Finans Sektörü Faaliyetlerinden Borçlar",
+          "itemDescEng": "Short-Term Loans from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2AAGC",
+          "itemDescTr": "  Devlet Teşvik ve Yardımları",
+          "itemDescEng": "Short-Term Government Promotions and Aids",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2AAGCA",
+          "itemDescTr": "  Ertelenmiş Gelirler (Müşteri Söz. Doğan Yük. Dış.Kal.)",
+          "itemDescEng": null,
+          "value1": "2309185",
+          "value2": "11880495",
+          "value3": "16940431",
+          "value4": "25042097"
+        },
+        {
+          "itemCode": "2AAGD",
+          "itemDescTr": "  Dönem Karı Vergi Yükümlülüğü",
+          "itemDescEng": "Taxation Liabilities on Income (-)",
+          "value1": "0",
+          "value2": "0",
+          "value3": "14712703",
+          "value4": "13729960"
+        },
+        {
+          "itemCode": "2AAGE",
+          "itemDescTr": "  Borç Karşılıkları",
+          "itemDescEng": "Short-Term Provisions",
+          "value1": "2330816",
+          "value2": "1225117",
+          "value3": "1148870",
+          "value4": "708854"
+        },
+        {
+          "itemCode": "2AAGF",
+          "itemDescTr": "  Diğer Kısa Vadeli Yükümlülükler",
+          "itemDescEng": "Other Short-Term Liabilities",
+          "value1": "16053802",
+          "value2": "16354390",
+          "value3": "4536507",
+          "value4": "1980122"
+        },
+        {
+          "itemCode": "2AAGG",
+          "itemDescTr": "    (Ara Toplam)",
+          "itemDescEng": "  (Subtotal)",
+          "value1": "53826400",
+          "value2": "65945716",
+          "value3": "420735799",
+          "value4": "586878923"
+        },
+        {
+          "itemCode": "2AAGH",
+          "itemDescTr": "  Satış Amaçlı Elde Tutulan Duran Varlıklara İlişkin Yükümlülükler",
+          "itemDescEng": "Liabilities on Assets to be Sold",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2B",
+          "itemDescTr": "Uzun Vadeli Yükümlülükler",
+          "itemDescEng": "LONG TERM LIABILITIES",
+          "value1": "3982656693",
+          "value2": "3670908771",
+          "value3": "3305625546",
+          "value4": "3493251036"
+        },
+        {
+          "itemCode": "2BA",
+          "itemDescTr": "  Finansal Borçlar",
+          "itemDescEng": "Long-Term Financial Loans",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BB",
+          "itemDescTr": "  Diğer Finansal Yükümlülükler",
+          "itemDescEng": "Other Short-Term Financial Liabilities",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BBA",
+          "itemDescTr": "  Ticari Borçlar",
+          "itemDescEng": "Long-Term Trade Payables",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BBB",
+          "itemDescTr": "  Diğer Borçlar",
+          "itemDescEng": "Other Long-Term Loans",
+          "value1": "4572634",
+          "value2": "5123405",
+          "value3": "4436918",
+          "value4": "7030224"
+        },
+        {
+          "itemCode": "2BBBA",
+          "itemDescTr": "  Müşteri Söz.Doğan Yük.",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BC",
+          "itemDescTr": "  Finans Sektörü Faaliyetlerinden Borçlar",
+          "itemDescEng": "Long-Term Loans from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BD",
+          "itemDescTr": "  Devlet Teşvik ve Yardımları",
+          "itemDescEng": "Long-Term Government Promotions and Aids",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BDA",
+          "itemDescTr": "  Ertelenmiş Gelirler (Müşteri Söz.Doğan Yük. Dış.Kal.)",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BE",
+          "itemDescTr": "    Uzun vadeli karşılıklar",
+          "itemDescEng": "Long-Term Provisions",
+          "value1": "4248471",
+          "value2": "6064474",
+          "value3": "5850522",
+          "value4": "6361040"
+        },
+        {
+          "itemCode": "2BF",
+          "itemDescTr": "  Çalışanlara Sağlanan Faydalara İliş.Karş.",
+          "itemDescEng": "Provisions for Retirment Pay",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BG",
+          "itemDescTr": "  Ertelenmiş Vergi Yükümlülüğü",
+          "itemDescEng": "Deferred Tax Liabilities",
+          "value1": "3973835588",
+          "value2": "3659720892",
+          "value3": "3295338106",
+          "value4": "3479859772"
+        },
+        {
+          "itemCode": "2BH",
+          "itemDescTr": "  Diğer Uzun Vadeli Yükümlülükler",
+          "itemDescEng": "Other Long-Term Liabilities",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2N",
+          "itemDescTr": "Özkaynaklar",
+          "itemDescEng": "SHAREHOLDERS EQUITY",
+          "value1": "17731459141",
+          "value2": "16591167397",
+          "value3": "13661644947",
+          "value4": "15311656827"
+        },
+        {
+          "itemCode": "2O",
+          "itemDescTr": "  Ana Ortaklığa Ait Özkaynaklar",
+          "itemDescEng": "Parent Shareholders Capital",
+          "value1": "17731459141",
+          "value2": "16591167397",
+          "value3": "13661644947",
+          "value4": "15311656827"
+        },
+        {
+          "itemCode": "2OA",
+          "itemDescTr": "  Ödenmiş Sermaye",
+          "itemDescEng": "Share Capital",
+          "value1": "701000000",
+          "value2": "701000000",
+          "value3": "595348000",
+          "value4": "595348000"
+        },
+        {
+          "itemCode": "2OC",
+          "itemDescTr": "  Karşılıklı İştirak Sermayesi Düzeltmesi (-)",
+          "itemDescEng": "Adjustments to Share Capital",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2OCA",
+          "itemDescTr": "  Hisse Senedi İhraç Primleri",
+          "itemDescEng": "Premium in Excess of Par",
+          "value1": "2186032263",
+          "value2": "2070724296",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2OCB",
+          "itemDescTr": "  Değer Artış Fonları",
+          "itemDescEng": "Market Value Surpluses",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2OCC",
+          "itemDescTr": "  Yabancı Para Çevrim Farkları",
+          "itemDescEng": "FX Translation Differences ",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2OCD",
+          "itemDescTr": "  Kardan Ayrılan Kısıtlanmış Yedekler",
+          "itemDescEng": "Income Reserves",
+          "value1": "53445768",
+          "value2": "47607068",
+          "value3": "44487013",
+          "value4": "14296407"
+        },
+        {
+          "itemCode": "2OCE",
+          "itemDescTr": "  Geçmiş Yıllar Kar/Zararları",
+          "itemDescEng": "Retained Earnings /(Acc. Losses)",
+          "value1": "13649179301",
+          "value2": "12932237347",
+          "value3": "12414816167",
+          "value4": "13905097020"
+        },
+        {
+          "itemCode": "2OCF",
+          "itemDescTr": "  Dönem Net Kar/Zararı",
+          "itemDescEng": "Current Year Income /(Losses)",
+          "value1": "493557384",
+          "value2": "261135023",
+          "value3": "108347048",
+          "value4": "156168811"
+        },
+        {
+          "itemCode": "2OD",
+          "itemDescTr": "  Diğer Özsermaye Kalemleri",
+          "itemDescEng": "Other Sholders Equity Items",
+          "value1": "648244425",
+          "value2": "578463663",
+          "value3": "498646719",
+          "value4": "495974527"
+        },
+        {
+          "itemCode": "2ODA",
+          "itemDescTr": "  Azınlık Payları",
+          "itemDescEng": "Minority Interests",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2ODB",
+          "itemDescTr": "TOPLAM KAYNAKLAR",
+          "itemDescEng": "TOTAL LIABILITIES AND S.HOLDERS EQUITY",
+          "value1": "21767942234",
+          "value2": "20328021884",
+          "value3": "17388006292",
+          "value4": "19391786786"
+        },
+        {
+          "itemCode": "3B",
+          "itemDescTr": "Sürdürülen Faaliyetler",
+          "itemDescEng": "Continuing Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3C",
+          "itemDescTr": "Satış Gelirleri",
+          "itemDescEng": "Net Sales",
+          "value1": "890544190",
+          "value2": "574785159",
+          "value3": "360563785",
+          "value4": "1618321699"
+        },
+        {
+          "itemCode": "3CA",
+          "itemDescTr": "Satışların Maliyeti (-)",
+          "itemDescEng": "Cost Of Sales",
+          "value1": "-61180957",
+          "value2": "-37368895",
+          "value3": "-23483744",
+          "value4": "-585058421"
+        },
+        {
+          "itemCode": "3CAA",
+          "itemDescTr": "Ticari Faaliyetlerden Diğer Kar (Zarar)",
+          "itemDescEng": "Other Profit (Loss) from Trade Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3CAB",
+          "itemDescTr": "Ticari Faaliyetlerden Brüt Kar (Zarar)",
+          "itemDescEng": "Gross Profit (Loss) from Trade Operations",
+          "value1": "829363233",
+          "value2": "537416264",
+          "value3": "337080041",
+          "value4": "1033263279"
+        },
+        {
+          "itemCode": "3CAC",
+          "itemDescTr": "Faiz, Ücret, Prim, Komisyon ve Diğer Gelirler",
+          "itemDescEng": "Proceeds from Interest, Fee, Premium, Commission and Other",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3CAD",
+          "itemDescTr": "Faiz, Ücret, Prim, Komisyon ve Diğer Giderler (-)",
+          "itemDescEng": "Expenses from Interest, Fee, Premium, Commission and Other",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3CAE",
+          "itemDescTr": "Finans Sektörü Faaliyetlerinden Diğer Kar (Zarar)",
+          "itemDescEng": "Other Profit (Loss) from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3CAF",
+          "itemDescTr": "Finans Sektörü Faaliyetlerinden Brüt Kar (Zarar)",
+          "itemDescEng": "Gross Profit (Loss) from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3CB",
+          "itemDescTr": "Diğer Gelir ve Giderler",
+          "itemDescEng": "Other Income (Expenses)",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3D",
+          "itemDescTr": "BRÜT KAR (ZARAR)",
+          "itemDescEng": "GROSS PROFIT (LOSS)",
+          "value1": "829363233",
+          "value2": "537416264",
+          "value3": "337080041",
+          "value4": "1033263279"
+        },
+        {
+          "itemCode": "3DA",
+          "itemDescTr": "Pazarlama, Satış ve Dağıtım Giderleri (-)",
+          "itemDescEng": "Marketing Selling & Distrib. Expenses (-)",
+          "value1": "-11846190",
+          "value2": "-3360226",
+          "value3": "-1125701",
+          "value4": "-6054587"
+        },
+        {
+          "itemCode": "3DB",
+          "itemDescTr": "Genel Yönetim Giderleri (-)",
+          "itemDescEng": "General Administrative Expenses (-)",
+          "value1": "-151620469",
+          "value2": "-95825992",
+          "value3": "-35274297",
+          "value4": "-156107670"
+        },
+        {
+          "itemCode": "3DC",
+          "itemDescTr": "Araştırma ve Geliştirme Giderleri (-)",
+          "itemDescEng": "Research & Development Expenses (-)",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3DD",
+          "itemDescTr": "Diğer Faaliyet Gelirleri",
+          "itemDescEng": "Income from Other Operations",
+          "value1": "19543948",
+          "value2": "14970001",
+          "value3": "10141665",
+          "value4": "11578283"
+        },
+        {
+          "itemCode": "3DE",
+          "itemDescTr": "Diğer Faaliyet Giderleri (-)",
+          "itemDescEng": "Expenses from Other Operations (-)",
+          "value1": "-11712079",
+          "value2": "-7454029",
+          "value3": "-1888316",
+          "value4": "-29510454"
+        },
+        {
+          "itemCode": "3DEA",
+          "itemDescTr": "Faaliyet Karı Öncesi Diğer Gelir ve Giderler",
+          "itemDescEng": "Other Income (Expenses) Before Operating Profits",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3DF",
+          "itemDescTr": "FAALİYET KARI (ZARARI)",
+          "itemDescEng": "OPERATING PROFITS",
+          "value1": "673728443",
+          "value2": "445746018",
+          "value3": "308933392",
+          "value4": "853168850"
+        },
+        {
+          "itemCode": "3H",
+          "itemDescTr": "Net Faaliyet Kar/Zararı",
+          "itemDescEng": "Net Operating Profits",
+          "value1": "665896574",
+          "value2": "438230046",
+          "value3": "300680043",
+          "value4": "871101022"
+        },
+        {
+          "itemCode": "3HA",
+          "itemDescTr": "  Yatırım Faaliyetlerinden Gelirler",
+          "itemDescEng": null,
+          "value1": "4563493",
+          "value2": "3743276",
+          "value3": "0",
+          "value4": "1003899512"
+        },
+        {
+          "itemCode": "3HAA",
+          "itemDescTr": "  Yatırım Faaliyetlerinden Giderler (-)",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "-907442801"
+        },
+        {
+          "itemCode": "3HAB",
+          "itemDescTr": "  Diğer Gelir ve Giderler",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "-0"
+        },
+        {
+          "itemCode": "3HAC",
+          "itemDescTr": "Özkaynak Yöntemiyle Değerlenen Yatırımların Kar/Zararlarındaki Paylar",
+          "itemDescEng": "Profit (Loss) from Subsidiaries",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3HACA",
+          "itemDescTr": "Finansman Gideri Öncesi Faaliyet Karı/Zararı",
+          "itemDescEng": null,
+          "value1": "678291936",
+          "value2": "449489294",
+          "value3": "308933392",
+          "value4": "949625562"
+        },
+        {
+          "itemCode": "3HB",
+          "itemDescTr": "(Esas Faaliyet Dışı) Finansal Gelirler",
+          "itemDescEng": "Financial Income (from Other Operations)",
+          "value1": "495960199",
+          "value2": "232185896",
+          "value3": "22092456",
+          "value4": "13741006"
+        },
+        {
+          "itemCode": "3HC",
+          "itemDescTr": "(Esas Faaliyet Dışı) Finansal Giderler (-)",
+          "itemDescEng": "Financial Expenses (from Other Operations) (-)",
+          "value1": "519989991",
+          "value2": "466768862",
+          "value3": "291996602",
+          "value4": "560264494"
+        },
+        {
+          "itemCode": "3HCA",
+          "itemDescTr": "Vergi Öncesi Diğer Gelir ve Giderler",
+          "itemDescEng": "Other Income (Expenses) Before Tax",
+          "value1": "4563493",
+          "value2": "3743276",
+          "value3": "0",
+          "value4": "96456712"
+        },
+        {
+          "itemCode": "3I",
+          "itemDescTr": "SÜRDÜRÜLEN FAALİYETLER VERGİ ÖNCESİ KARI (ZARARI)",
+          "itemDescEng": "PROFIT BEFORE TAX FROM CONTINUING OPERATIONS ",
+          "value1": "1694242126",
+          "value2": "1148444052",
+          "value3": "623022450",
+          "value4": "1523631062"
+        },
+        {
+          "itemCode": "3IA",
+          "itemDescTr": "Sürdürülen Faaliyetler Vergi Geliri (Gideri)",
+          "itemDescEng": "Taxation on Continuing Operations",
+          "value1": "-1200684742",
+          "value2": "-887309029",
+          "value3": "-514675402",
+          "value4": "-1367462251"
+        },
+        {
+          "itemCode": "3IB",
+          "itemDescTr": "  Dönem Vergi Geliri (Gideri)",
+          "itemDescEng": "  Taxation on Income (Expenses)",
+          "value1": "-26785579",
+          "value2": "-26785579",
+          "value3": "-18445348",
+          "value4": "-77509847"
+        },
+        {
+          "itemCode": "3IC",
+          "itemDescTr": "  Ertelenmiş Vergi Geliri (Gideri)",
+          "itemDescEng": "  Income (Expenses) of Deferred Tax",
+          "value1": "-1173899163",
+          "value2": "-860523450",
+          "value3": "-496230054",
+          "value4": "-1289952405"
+        },
+        {
+          "itemCode": "3ID",
+          "itemDescTr": "  Diğer Vergi Geliri (Gideri)",
+          "itemDescEng": "  Other Taxation Income (Expenses)",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3J",
+          "itemDescTr": "SÜRDÜRÜLEN FAALİYETLER DÖNEM KARI/ZARARI",
+          "itemDescEng": "PROFIT FROM CONTINUING OPERATIONS ",
+          "value1": "493557384",
+          "value2": "261135023",
+          "value3": "108347048",
+          "value4": "156168811"
+        },
+        {
+          "itemCode": "3K",
+          "itemDescTr": "DURDURULAN FAALİYETLER",
+          "itemDescEng": "DISCONTINUED OPERATIONS ",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": null
+        },
+        {
+          "itemCode": "3KA",
+          "itemDescTr": "Durdurulan Faaliyetler Vergi Sonrası Dönem Karı (Zararı)",
+          "itemDescEng": "Profit After Taxes from Discontinued Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3L",
+          "itemDescTr": "DÖNEM KARI (ZARARI)",
+          "itemDescEng": "NET PROFIT AFTER TAXES",
+          "value1": "493557384",
+          "value2": "261135023",
+          "value3": "108347048",
+          "value4": "156168811"
+        },
+        {
+          "itemCode": "3LA",
+          "itemDescTr": "Dönem Kar/Zararının Dağılımı",
+          "itemDescEng": "Distrubition of Profit (Loss)",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": null
+        },
+        {
+          "itemCode": "3LB",
+          "itemDescTr": "Azınlık Payları",
+          "itemDescEng": "Minority Interests",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3Z",
+          "itemDescTr": "Ana Ortaklık Payları",
+          "itemDescEng": "Parent Shares",
+          "value1": "493557384",
+          "value2": "261135023",
+          "value3": "108347048",
+          "value4": "156168811"
+        },
+        {
+          "itemCode": "3ZD",
+          "itemDescTr": "Hisse Başına Kazanç",
+          "itemDescEng": "Earnings per Share",
+          "value1": "1",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3ZE",
+          "itemDescTr": "Seyreltilmiş Hisse Başına Kazanç",
+          "itemDescEng": "Diluted Earnings per Share",
+          "value1": "1",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3ZF",
+          "itemDescTr": "Sürdürülen Faaliyetlerden Hisse Başına Kazanç",
+          "itemDescEng": "Earnings per Share from Continuing Operations ",
+          "value1": "1",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3ZG",
+          "itemDescTr": "Sürdürülen Faaliyetlerden Seyreltilmiş Hisse Başına Kazanç",
+          "itemDescEng": "Earnings per Share from Discontinued Operations ",
+          "value1": "1",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4B",
+          "itemDescTr": "Amortisman Giderleri",
+          "itemDescEng": "Depreciation & Amortization",
+          "value1": "3032664",
+          "value2": "1655951",
+          "value3": "592744",
+          "value4": "2676607"
+        },
+        {
+          "itemCode": "4BA",
+          "itemDescTr": "Kıdem Tazminatı",
+          "itemDescEng": "Severance Payments",
+          "value1": "298141",
+          "value2": "278312",
+          "value3": "134035",
+          "value4": "578322"
+        },
+        {
+          "itemCode": "4BB",
+          "itemDescTr": "Finansman Giderleri",
+          "itemDescEng": "Financial Expenses",
+          "value1": "519989991",
+          "value2": "466768862",
+          "value3": "291996602",
+          "value4": "560264494"
+        },
+        {
+          "itemCode": "4BC",
+          "itemDescTr": "Yurtiçi Satışlar",
+          "itemDescEng": "Domestic Sales",
+          "value1": "891115769",
+          "value2": "575326588",
+          "value3": "360797796",
+          "value4": "1710124444"
+        },
+        {
+          "itemCode": "4BD",
+          "itemDescTr": "Yurtdışı Satışlar",
+          "itemDescEng": "Export Sales",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4BE",
+          "itemDescTr": "Net Yabancı Para Pozisyonu",
+          "itemDescEng": "Net Fx Position",
+          "value1": "-326801",
+          "value2": "-2066430",
+          "value3": "-353449514",
+          "value4": "-472489504"
+        },
+        {
+          "itemCode": "4BEA",
+          "itemDescTr": "Parasal net yabancı para varlık/(yükümlülük) pozisyonu",
+          "itemDescEng": "Parasal net yabancı para varlık/(yükümlülük) pozisyonu",
+          "value1": "-326801",
+          "value2": "-2066430",
+          "value3": "-353449514",
+          "value4": "-472489504"
+        },
+        {
+          "itemCode": "4BEB",
+          "itemDescTr": "Net YPP (Hedge Dahil)",
+          "itemDescEng": "Net YPP (Hedge Dahil)",
+          "value1": "-326801",
+          "value2": "-2066430",
+          "value3": "-353449514",
+          "value4": "-472489504"
+        },
+        {
+          "itemCode": "4C",
+          "itemDescTr": " İşletme Faaliyetlerinden Kaynaklanan Net Nakit",
+          "itemDescEng": " Net Cash from Operations",
+          "value1": "535405824",
+          "value2": "466237159",
+          "value3": "416438534",
+          "value4": "28145985"
+        },
+        {
+          "itemCode": "4CA",
+          "itemDescTr": " Düzeltme Öncesi Kar",
+          "itemDescEng": " Earnings Before Adjustments",
+          "value1": "493557384",
+          "value2": "261135023",
+          "value3": "108347048",
+          "value4": "156168811"
+        },
+        {
+          "itemCode": "4CAA",
+          "itemDescTr": " Düzeltmeler:",
+          "itemDescEng": " Adjustments:",
+          "value1": "-30786776",
+          "value2": "109504691",
+          "value3": "79849594",
+          "value4": "52710107"
+        },
+        {
+          "itemCode": "4CAB",
+          "itemDescTr": "  Amortisman & İtfa Payları",
+          "itemDescEng": "  Depreciation & Amortisation",
+          "value1": "3032664",
+          "value2": "1655951",
+          "value3": "592744",
+          "value4": "2676607"
+        },
+        {
+          "itemCode": "4CAC",
+          "itemDescTr": "  Karşılıklardaki Değişim",
+          "itemDescEng": "  Change in Provisions",
+          "value1": "2038563",
+          "value2": "658510",
+          "value3": "-198514",
+          "value4": "-188379"
+        },
+        {
+          "itemCode": "4CAD",
+          "itemDescTr": "  Diğer Gelir/ Gider",
+          "itemDescEng": "  Other Income / Expense",
+          "value1": "724737005",
+          "value2": "669925842",
+          "value3": "492386634",
+          "value4": "898546089"
+        },
+        {
+          "itemCode": "4CAE",
+          "itemDescTr": " İşletme Sermayesinde Değişikler Öncesi Faaliyet Karı (+)",
+          "itemDescEng": " Operating Profit Before Changes in Working Capital (+)",
+          "value1": "462770608",
+          "value2": "370639714",
+          "value3": "188196642",
+          "value4": "208878918"
+        },
+        {
+          "itemCode": "4CAF",
+          "itemDescTr": "  İşletme Sermayesindeki Değişiklikler",
+          "itemDescEng": "  Change in Working Capital",
+          "value1": "180941063",
+          "value2": "160034284",
+          "value3": "244127923",
+          "value4": "-117396735"
+        },
+        {
+          "itemCode": "4CAG",
+          "itemDescTr": " Esas Faaliyet ile İlgili Oluşan Nakit (+)",
+          "itemDescEng": " Cash from Core Operations (+)",
+          "value1": "643711671",
+          "value2": "530673998",
+          "value3": "432324565",
+          "value4": "91482183"
+        },
+        {
+          "itemCode": "4CAH",
+          "itemDescTr": "  Diğer İşletme Faaliyetlerinden Nakit",
+          "itemDescEng": "  Cash from Other Operations",
+          "value1": "-108305847",
+          "value2": "-64436839",
+          "value3": "-15886031",
+          "value4": "-63336198"
+        },
+        {
+          "itemCode": "4CAI",
+          "itemDescTr": "  Sabit Sermaye Yatırımları",
+          "itemDescEng": "  Capital Expenditures (CapEx)",
+          "value1": "-12219168",
+          "value2": "-11454828",
+          "value3": "-20631",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4CAJ",
+          "itemDescTr": "  Diğer Yatırım Faaliyetlerinden Nakit",
+          "itemDescEng": "  Cash from Other Investment Operations",
+          "value1": "-49999998",
+          "value2": "-84999994",
+          "value3": "0",
+          "value4": "497080343"
+        },
+        {
+          "itemCode": "4CAK",
+          "itemDescTr": " Yatırım Faaliyetlerinden Kaynaklanan Nakit",
+          "itemDescEng": " Cash from Investment Operations",
+          "value1": "-62219166",
+          "value2": "-96454822",
+          "value3": "-20631",
+          "value4": "497080343"
+        },
+        {
+          "itemCode": "4CB",
+          "itemDescTr": "Serbest Nakit Akım",
+          "itemDescEng": "Free Cash Flow",
+          "value1": "473186658",
+          "value2": "369782337",
+          "value3": "416417903",
+          "value4": "525226328"
+        },
+        {
+          "itemCode": "4CBA",
+          "itemDescTr": "Finansal Borçlardaki Değişim",
+          "itemDescEng": "Change in Financial Debt",
+          "value1": "-376688591",
+          "value2": "-376688591",
+          "value3": "-25323360",
+          "value4": "-437101639"
+        },
+        {
+          "itemCode": "4CBB",
+          "itemDescTr": "Temettü Ödemeleri",
+          "itemDescEng": "Dividends Paid",
+          "value1": "-372952044",
+          "value2": "-353279717",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4CBC",
+          "itemDescTr": "Sermaye Artırımı",
+          "itemDescEng": "Rights Issue",
+          "value1": "2186032263",
+          "value2": "2070724296",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4CBD",
+          "itemDescTr": "Diğer Finansman Faaliyetlerinden Nakit",
+          "itemDescEng": "Cash from Other Financial Operations",
+          "value1": "586894967",
+          "value2": "323975842",
+          "value3": "16909501",
+          "value4": "-7019577"
+        },
+        {
+          "itemCode": "4CBE",
+          "itemDescTr": "Finansman Faaliyetlerden Kaynaklanan Nakit",
+          "itemDescEng": "Cash from Financial Operations",
+          "value1": "2023286595",
+          "value2": "1664731830",
+          "value3": "-8413859",
+          "value4": "-444121215"
+        },
+        {
+          "itemCode": "4CBF",
+          "itemDescTr": "Yab. Para Çev. Fark. Etk. Önc.Nak.Ve Nak. Benz. Net Artış/Azalış",
+          "itemDescEng": "Cash Net Inc. / Dec. before For.Cur. Trans. Dif.",
+          "value1": "2496473253",
+          "value2": "2034514167",
+          "value3": "408004044",
+          "value4": "81105113"
+        },
+        {
+          "itemCode": "4CBG",
+          "itemDescTr": " Yab.ı Para Çevrim Fark. Nakit Ve Nakit Benz. Üzerindeki Etkisi",
+          "itemDescEng": " Foreign Curr. Trans.Diff.Cash and Cash Benz. Imp.",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4CBH",
+          "itemDescTr": " Diğer Nakit Girişi/Çıkışı",
+          "itemDescEng": " Other Cash Inflow/Outflow",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4CBI",
+          "itemDescTr": "Nakit ve Benzerlerindeki Değişim",
+          "itemDescEng": "Change in Cash & Cash Equivalents",
+          "value1": "2496473253",
+          "value2": "2034514167",
+          "value3": "408004044",
+          "value4": "81105113"
+        },
+        {
+          "itemCode": "4CBJ",
+          "itemDescTr": "Diğer Nakit ve Nakit Benzerlerindeki Artış",
+          "itemDescEng": "Other Cash & Cash Equivalents Change",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4CBK",
+          "itemDescTr": "Dönem Başı Nakit Değerler",
+          "itemDescEng": "Cash at the beginning of the Quarter",
+          "value1": "99383670",
+          "value2": "94141419",
+          "value3": "87971617",
+          "value4": "23941208"
+        },
+        {
+          "itemCode": "4CBL",
+          "itemDescTr": "Dönem Sonu Nakit",
+          "itemDescEng": "Cash at the End of the Quarter",
+          "value1": "2576397173",
+          "value2": "2114443373",
+          "value3": "487939473",
+          "value4": "99383565"
+        }
+      ]
+    },
+    {
+      "ticker": "ACSEL",
+      "periods": [
+        "2026/09",
+        "2026/06",
+        "2026/03",
+        "2025/12",
+        "2025/09",
+        "2025/06",
+        "2025/03",
+        "2024/12",
+        "2024/09",
+        "2024/06",
+        "2024/03",
+        "2023/12"
+      ],
+      "selected_group": "XI_29",
+      "available_groups": [
+        {
+          "value": "XI_29",
+          "text": "Seri XI No:29 Konsolide Olmayan"
+        }
+      ],
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "request_url": "https://www.isyatirim.com.tr/_Layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=ACSEL&exchange=TRY&financialGroup=XI_29&year1=2026&period1=09&year2=2026&period2=06&year3=2026&period3=03&year4=2025&period4=12",
+      "payload_type": "dict",
+      "payload_keys": [
+        "ok",
+        "errorCode",
+        "errorDescription",
+        "transactionId",
+        "value"
+      ],
+      "row_count": 147,
+      "rows": [
+        {
+          "itemCode": "1A",
+          "itemDescTr": "Dönen Varlıklar",
+          "itemDescEng": "CURRENT ASSETS",
+          "value1": "356195095",
+          "value2": "311049204",
+          "value3": "294281295",
+          "value4": "352061325"
+        },
+        {
+          "itemCode": "1AA",
+          "itemDescTr": "  Nakit ve Nakit Benzerleri",
+          "itemDescEng": "Cash and Cash Equivalents",
+          "value1": "11919388",
+          "value2": "9613925",
+          "value3": "16118242",
+          "value4": "32004413"
+        },
+        {
+          "itemCode": "1AB",
+          "itemDescTr": "  Finansal Yatırımlar",
+          "itemDescEng": "Short-Term Financial Investments",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1AC",
+          "itemDescTr": "  Ticari Alacaklar",
+          "itemDescEng": "Short-Term Trade Receivables",
+          "value1": "205768495",
+          "value2": "186938164",
+          "value3": "169186407",
+          "value4": "206979901"
+        },
+        {
+          "itemCode": "1AD",
+          "itemDescTr": "  Finans Sektörü Faaliyetlerinden Alacaklar",
+          "itemDescEng": "Short-Term Receivables from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1AE",
+          "itemDescTr": "  Diğer Alacaklar",
+          "itemDescEng": "Short-Term Other Receivables",
+          "value1": "33253450",
+          "value2": "35745982",
+          "value3": "22630508",
+          "value4": "31353445"
+        },
+        {
+          "itemCode": "1AEA",
+          "itemDescTr": "  Müşteri Sözleşmelerinden Doğan Varlıklar",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1AF",
+          "itemDescTr": "  Stoklar",
+          "itemDescEng": "Inventories",
+          "value1": "99583339",
+          "value2": "76745159",
+          "value3": "74421574",
+          "value4": "74382541"
+        },
+        {
+          "itemCode": "1AG",
+          "itemDescTr": "  Canlı Varlıklar",
+          "itemDescEng": "Short-Term Live Assets",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1AH",
+          "itemDescTr": "  Diğer Dönen Varlıklar",
+          "itemDescEng": "Other Current Assets",
+          "value1": "5670423",
+          "value2": "2005974",
+          "value3": "11924564",
+          "value4": "7341025"
+        },
+        {
+          "itemCode": "1AI",
+          "itemDescTr": "    (Ara Toplam)",
+          "itemDescEng": "  (Subtotal)",
+          "value1": "356195095",
+          "value2": "311049204",
+          "value3": "294281295",
+          "value4": "352061325"
+        },
+        {
+          "itemCode": "1AJ",
+          "itemDescTr": "  Satış Amacıyla Elde Tutulan Duran Varlıklar",
+          "itemDescEng": "Assets to be Sold",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1AK",
+          "itemDescTr": "Duran Varlıklar",
+          "itemDescEng": "LONG TERM ASSETS",
+          "value1": "785298175",
+          "value2": "754567657",
+          "value3": "713255329",
+          "value4": "818143618"
+        },
+        {
+          "itemCode": "1B",
+          "itemDescTr": "  Ticari Alacaklar",
+          "itemDescEng": "Trade Receivables",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BA",
+          "itemDescTr": "  Finans Sektörü Faaliyetlerinden Alacaklar",
+          "itemDescEng": "Long-Term Receivables from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BB",
+          "itemDescTr": "  Diğer Alacaklar",
+          "itemDescEng": "Other Receivables",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BBA",
+          "itemDescTr": "  Müşteri Sözleşmelerinden Doğan Varlıklar",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BC",
+          "itemDescTr": "  Finansal Yatırımlar",
+          "itemDescEng": "Financial Investments",
+          "value1": "1260",
+          "value2": "1260",
+          "value3": "1260",
+          "value4": "1566"
+        },
+        {
+          "itemCode": "1BD",
+          "itemDescTr": "  Özkaynak Yöntemiyle Değerlenen Yatırımlar",
+          "itemDescEng": "Investments with Equity Method",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BE",
+          "itemDescTr": "  Canlı Varlıklar",
+          "itemDescEng": "Long-Term Live Assets",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BF",
+          "itemDescTr": "  Yatırım Amaçlı Gayrimenkuller",
+          "itemDescEng": "Real Estate Investments",
+          "value1": "243164733",
+          "value2": "230338376",
+          "value3": "215242551",
+          "value4": "243164476"
+        },
+        {
+          "itemCode": "1BFA",
+          "itemDescTr": "  Stoklar",
+          "itemDescEng": "Stoklar",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BFAA",
+          "itemDescTr": "  Kullanım Hakkı Varlıkları",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BG",
+          "itemDescTr": "  Maddi Duran Varlıklar",
+          "itemDescEng": "Tangible Fixed Assets",
+          "value1": "540209180",
+          "value2": "522203178",
+          "value3": "495954569",
+          "value4": "572731253"
+        },
+        {
+          "itemCode": "1BGA",
+          "itemDescTr": "  Şerefiye",
+          "itemDescEng": "Goodwill",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BH",
+          "itemDescTr": "  Maddi Olmayan Duran Varlıklar",
+          "itemDescEng": "Intangible Fixed Assets",
+          "value1": "1709072",
+          "value2": "1810913",
+          "value3": "1843019",
+          "value4": "1980370"
+        },
+        {
+          "itemCode": "1BJ",
+          "itemDescTr": "  Ertelenmiş Vergi Varlığı",
+          "itemDescEng": "Long Term Deffered Tax Assets",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "1BK",
+          "itemDescTr": "  Diğer Duran Varlıklar",
+          "itemDescEng": "Other Long-Term Assets",
+          "value1": "213930",
+          "value2": "213930",
+          "value3": "213930",
+          "value4": "265953"
+        },
+        {
+          "itemCode": "1BL",
+          "itemDescTr": "TOPLAM VARLIKLAR",
+          "itemDescEng": "TOTAL ASSETS",
+          "value1": "1141493270",
+          "value2": "1065616861",
+          "value3": "1007536624",
+          "value4": "1170204944"
+        },
+        {
+          "itemCode": "1BM",
+          "itemDescTr": "KAYNAKLAR",
+          "itemDescEng": "LIABILITIES",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2A",
+          "itemDescTr": "Kısa Vadeli Yükümlülükler",
+          "itemDescEng": "SHORT TERM LIABILITIES",
+          "value1": "286557360",
+          "value2": "258066472",
+          "value3": "250860416",
+          "value4": "296736005"
+        },
+        {
+          "itemCode": "2AA",
+          "itemDescTr": "  Finansal Borçlar",
+          "itemDescEng": "Short-Term Financial Loans",
+          "value1": "106450937",
+          "value2": "113230309",
+          "value3": "114804502",
+          "value4": "149192935"
+        },
+        {
+          "itemCode": "2AAG",
+          "itemDescTr": "  Diğer Finansal Yükümlülükler",
+          "itemDescEng": "Other Short-Term Financial Liabilities",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2AAGAA",
+          "itemDescTr": "  Ticari Borçlar",
+          "itemDescEng": "Short-Term Trade Payables",
+          "value1": "79126682",
+          "value2": "74994567",
+          "value3": "74572976",
+          "value4": "74790134"
+        },
+        {
+          "itemCode": "2AAGAB",
+          "itemDescTr": "  Diğer Borçlar",
+          "itemDescEng": "Other Short-Term Loans",
+          "value1": "77712438",
+          "value2": "49627359",
+          "value3": "44392622",
+          "value4": "49376287"
+        },
+        {
+          "itemCode": "2AAGAC",
+          "itemDescTr": "  Müşteri Söz. Doğan Yük.",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2AAGB",
+          "itemDescTr": "  Finans Sektörü Faaliyetlerinden Borçlar",
+          "itemDescEng": "Short-Term Loans from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2AAGC",
+          "itemDescTr": "  Devlet Teşvik ve Yardımları",
+          "itemDescEng": "Short-Term Government Promotions and Aids",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2AAGCA",
+          "itemDescTr": "  Ertelenmiş Gelirler (Müşteri Söz. Doğan Yük. Dış.Kal.)",
+          "itemDescEng": null,
+          "value1": "5582663",
+          "value2": "5584261",
+          "value3": "2534138",
+          "value4": "8454948"
+        },
+        {
+          "itemCode": "2AAGD",
+          "itemDescTr": "  Dönem Karı Vergi Yükümlülüğü",
+          "itemDescEng": "Taxation Liabilities on Income (-)",
+          "value1": "2236922",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2AAGE",
+          "itemDescTr": "  Borç Karşılıkları",
+          "itemDescEng": "Short-Term Provisions",
+          "value1": "7534506",
+          "value2": "7622660",
+          "value3": "7554626",
+          "value4": "7629376"
+        },
+        {
+          "itemCode": "2AAGF",
+          "itemDescTr": "  Diğer Kısa Vadeli Yükümlülükler",
+          "itemDescEng": "Other Short-Term Liabilities",
+          "value1": "7913212",
+          "value2": "7007316",
+          "value3": "7001552",
+          "value4": "7292325"
+        },
+        {
+          "itemCode": "2AAGG",
+          "itemDescTr": "    (Ara Toplam)",
+          "itemDescEng": "  (Subtotal)",
+          "value1": "286557360",
+          "value2": "258066472",
+          "value3": "250860416",
+          "value4": "296736005"
+        },
+        {
+          "itemCode": "2AAGH",
+          "itemDescTr": "  Satış Amaçlı Elde Tutulan Duran Varlıklara İlişkin Yükümlülükler",
+          "itemDescEng": "Liabilities on Assets to be Sold",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2B",
+          "itemDescTr": "Uzun Vadeli Yükümlülükler",
+          "itemDescEng": "LONG TERM LIABILITIES",
+          "value1": "121848520",
+          "value2": "132251937",
+          "value3": "118105319",
+          "value4": "158629922"
+        },
+        {
+          "itemCode": "2BA",
+          "itemDescTr": "  Finansal Borçlar",
+          "itemDescEng": "Long-Term Financial Loans",
+          "value1": "12423529",
+          "value2": "32900252",
+          "value3": "47872238",
+          "value4": "91930215"
+        },
+        {
+          "itemCode": "2BB",
+          "itemDescTr": "  Diğer Finansal Yükümlülükler",
+          "itemDescEng": "Other Short-Term Financial Liabilities",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BBA",
+          "itemDescTr": "  Ticari Borçlar",
+          "itemDescEng": "Long-Term Trade Payables",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BBB",
+          "itemDescTr": "  Diğer Borçlar",
+          "itemDescEng": "Other Long-Term Loans",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BBBA",
+          "itemDescTr": "  Müşteri Söz.Doğan Yük.",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BC",
+          "itemDescTr": "  Finans Sektörü Faaliyetlerinden Borçlar",
+          "itemDescEng": "Long-Term Loans from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BD",
+          "itemDescTr": "  Devlet Teşvik ve Yardımları",
+          "itemDescEng": "Long-Term Government Promotions and Aids",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BDA",
+          "itemDescTr": "  Ertelenmiş Gelirler (Müşteri Söz.Doğan Yük. Dış.Kal.)",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BE",
+          "itemDescTr": "    Uzun vadeli karşılıklar",
+          "itemDescEng": "Long-Term Provisions",
+          "value1": "11337880",
+          "value2": "0",
+          "value3": "9988457",
+          "value4": "11585568"
+        },
+        {
+          "itemCode": "2BF",
+          "itemDescTr": "  Çalışanlara Sağlanan Faydalara İliş.Karş.",
+          "itemDescEng": "Provisions for Retirment Pay",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2BG",
+          "itemDescTr": "  Ertelenmiş Vergi Yükümlülüğü",
+          "itemDescEng": "Deferred Tax Liabilities",
+          "value1": "98087111",
+          "value2": "88177474",
+          "value3": "60244624",
+          "value4": "55114140"
+        },
+        {
+          "itemCode": "2BH",
+          "itemDescTr": "  Diğer Uzun Vadeli Yükümlülükler",
+          "itemDescEng": "Other Long-Term Liabilities",
+          "value1": "0",
+          "value2": "11174211",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2N",
+          "itemDescTr": "Özkaynaklar",
+          "itemDescEng": "SHAREHOLDERS EQUITY",
+          "value1": "733087390",
+          "value2": "675298452",
+          "value3": "638570889",
+          "value4": "714839016"
+        },
+        {
+          "itemCode": "2O",
+          "itemDescTr": "  Ana Ortaklığa Ait Özkaynaklar",
+          "itemDescEng": "Parent Shareholders Capital",
+          "value1": "733087390",
+          "value2": "675298452",
+          "value3": "638570889",
+          "value4": "714839016"
+        },
+        {
+          "itemCode": "2OA",
+          "itemDescTr": "  Ödenmiş Sermaye",
+          "itemDescEng": "Share Capital",
+          "value1": "10721700",
+          "value2": "10721700",
+          "value3": "10721700",
+          "value4": "10721700"
+        },
+        {
+          "itemCode": "2OC",
+          "itemDescTr": "  Karşılıklı İştirak Sermayesi Düzeltmesi (-)",
+          "itemDescEng": "Adjustments to Share Capital",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2OCA",
+          "itemDescTr": "  Hisse Senedi İhraç Primleri",
+          "itemDescEng": "Premium in Excess of Par",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2OCB",
+          "itemDescTr": "  Değer Artış Fonları",
+          "itemDescEng": "Market Value Surpluses",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2OCC",
+          "itemDescTr": "  Yabancı Para Çevrim Farkları",
+          "itemDescEng": "FX Translation Differences ",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2OCD",
+          "itemDescTr": "  Kardan Ayrılan Kısıtlanmış Yedekler",
+          "itemDescEng": "Income Reserves",
+          "value1": "18432735",
+          "value2": "17460451",
+          "value3": "16316136",
+          "value4": "18432715"
+        },
+        {
+          "itemCode": "2OCE",
+          "itemDescTr": "  Geçmiş Yıllar Kar/Zararları",
+          "itemDescEng": "Retained Earnings /(Acc. Losses)",
+          "value1": "487941484",
+          "value2": "462203742",
+          "value3": "431912020",
+          "value4": "571449332"
+        },
+        {
+          "itemCode": "2OCF",
+          "itemDescTr": "  Dönem Net Kar/Zararı",
+          "itemDescEng": "Current Year Income /(Losses)",
+          "value1": "18247620",
+          "value2": "-1835233",
+          "value3": "5814918",
+          "value4": "-83508359"
+        },
+        {
+          "itemCode": "2OD",
+          "itemDescTr": "  Diğer Özsermaye Kalemleri",
+          "itemDescEng": "Other Sholders Equity Items",
+          "value1": "197743851",
+          "value2": "186747792",
+          "value3": "173806115",
+          "value4": "195136409"
+        },
+        {
+          "itemCode": "2ODA",
+          "itemDescTr": "  Azınlık Payları",
+          "itemDescEng": "Minority Interests",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "2ODB",
+          "itemDescTr": "TOPLAM KAYNAKLAR",
+          "itemDescEng": "TOTAL LIABILITIES AND S.HOLDERS EQUITY",
+          "value1": "1141493270",
+          "value2": "1065616861",
+          "value3": "1007536624",
+          "value4": "1170204944"
+        },
+        {
+          "itemCode": "3B",
+          "itemDescTr": "Sürdürülen Faaliyetler",
+          "itemDescEng": "Continuing Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3C",
+          "itemDescTr": "Satış Gelirleri",
+          "itemDescEng": "Net Sales",
+          "value1": "699571940",
+          "value2": "428317882",
+          "value3": "209377788",
+          "value4": "852537391"
+        },
+        {
+          "itemCode": "3CA",
+          "itemDescTr": "Satışların Maliyeti (-)",
+          "itemDescEng": "Cost Of Sales",
+          "value1": "-595069527",
+          "value2": "-375076604",
+          "value3": "-183254525",
+          "value4": "-810798052"
+        },
+        {
+          "itemCode": "3CAA",
+          "itemDescTr": "Ticari Faaliyetlerden Diğer Kar (Zarar)",
+          "itemDescEng": "Other Profit (Loss) from Trade Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3CAB",
+          "itemDescTr": "Ticari Faaliyetlerden Brüt Kar (Zarar)",
+          "itemDescEng": "Gross Profit (Loss) from Trade Operations",
+          "value1": "104502413",
+          "value2": "53241278",
+          "value3": "26123263",
+          "value4": "41739339"
+        },
+        {
+          "itemCode": "3CAC",
+          "itemDescTr": "Faiz, Ücret, Prim, Komisyon ve Diğer Gelirler",
+          "itemDescEng": "Proceeds from Interest, Fee, Premium, Commission and Other",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3CAD",
+          "itemDescTr": "Faiz, Ücret, Prim, Komisyon ve Diğer Giderler (-)",
+          "itemDescEng": "Expenses from Interest, Fee, Premium, Commission and Other",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3CAE",
+          "itemDescTr": "Finans Sektörü Faaliyetlerinden Diğer Kar (Zarar)",
+          "itemDescEng": "Other Profit (Loss) from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3CAF",
+          "itemDescTr": "Finans Sektörü Faaliyetlerinden Brüt Kar (Zarar)",
+          "itemDescEng": "Gross Profit (Loss) from Financial Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3CB",
+          "itemDescTr": "Diğer Gelir ve Giderler",
+          "itemDescEng": "Other Income (Expenses)",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3D",
+          "itemDescTr": "BRÜT KAR (ZARAR)",
+          "itemDescEng": "GROSS PROFIT (LOSS)",
+          "value1": "104502413",
+          "value2": "53241278",
+          "value3": "26123263",
+          "value4": "41739339"
+        },
+        {
+          "itemCode": "3DA",
+          "itemDescTr": "Pazarlama, Satış ve Dağıtım Giderleri (-)",
+          "itemDescEng": "Marketing Selling & Distrib. Expenses (-)",
+          "value1": "-11280851",
+          "value2": "-6460010",
+          "value3": "-3105901",
+          "value4": "-16509503"
+        },
+        {
+          "itemCode": "3DB",
+          "itemDescTr": "Genel Yönetim Giderleri (-)",
+          "itemDescEng": "General Administrative Expenses (-)",
+          "value1": "-25376476",
+          "value2": "-14445379",
+          "value3": "-7408303",
+          "value4": "-43159893"
+        },
+        {
+          "itemCode": "3DC",
+          "itemDescTr": "Araştırma ve Geliştirme Giderleri (-)",
+          "itemDescEng": "Research & Development Expenses (-)",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3DD",
+          "itemDescTr": "Diğer Faaliyet Gelirleri",
+          "itemDescEng": "Income from Other Operations",
+          "value1": "20229835",
+          "value2": "13214225",
+          "value3": "4684815",
+          "value4": "37284353"
+        },
+        {
+          "itemCode": "3DE",
+          "itemDescTr": "Diğer Faaliyet Giderleri (-)",
+          "itemDescEng": "Expenses from Other Operations (-)",
+          "value1": "-22703615",
+          "value2": "-13859877",
+          "value3": "-6646455",
+          "value4": "-38192943"
+        },
+        {
+          "itemCode": "3DEA",
+          "itemDescTr": "Faaliyet Karı Öncesi Diğer Gelir ve Giderler",
+          "itemDescEng": "Other Income (Expenses) Before Operating Profits",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3DF",
+          "itemDescTr": "FAALİYET KARI (ZARARI)",
+          "itemDescEng": "OPERATING PROFITS",
+          "value1": "65371306",
+          "value2": "31690237",
+          "value3": "13647419",
+          "value4": "-18838647"
+        },
+        {
+          "itemCode": "3H",
+          "itemDescTr": "Net Faaliyet Kar/Zararı",
+          "itemDescEng": "Net Operating Profits",
+          "value1": "67845086",
+          "value2": "32335889",
+          "value3": "15609059",
+          "value4": "-17930057"
+        },
+        {
+          "itemCode": "3HA",
+          "itemDescTr": "  Yatırım Faaliyetlerinden Gelirler",
+          "itemDescEng": null,
+          "value1": "15146084",
+          "value2": "9011208",
+          "value3": "4810099",
+          "value4": "17714609"
+        },
+        {
+          "itemCode": "3HAA",
+          "itemDescTr": "  Yatırım Faaliyetlerinden Giderler (-)",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "-1333014"
+        },
+        {
+          "itemCode": "3HAB",
+          "itemDescTr": "  Diğer Gelir ve Giderler",
+          "itemDescEng": null,
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3HAC",
+          "itemDescTr": "Özkaynak Yöntemiyle Değerlenen Yatırımların Kar/Zararlarındaki Paylar",
+          "itemDescEng": "Profit (Loss) from Subsidiaries",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3HACA",
+          "itemDescTr": "Finansman Gideri Öncesi Faaliyet Karı/Zararı",
+          "itemDescEng": null,
+          "value1": "80517390",
+          "value2": "40701445",
+          "value3": "18457518",
+          "value4": "-2457051"
+        },
+        {
+          "itemCode": "3HB",
+          "itemDescTr": "(Esas Faaliyet Dışı) Finansal Gelirler",
+          "itemDescEng": "Financial Income (from Other Operations)",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3HC",
+          "itemDescTr": "(Esas Faaliyet Dışı) Finansal Giderler (-)",
+          "itemDescEng": "Financial Expenses (from Other Operations) (-)",
+          "value1": "-17059935",
+          "value2": "-6566260",
+          "value3": "-1183507",
+          "value4": "-49046334"
+        },
+        {
+          "itemCode": "3HCA",
+          "itemDescTr": "Vergi Öncesi Diğer Gelir ve Giderler",
+          "itemDescEng": "Other Income (Expenses) Before Tax",
+          "value1": "15146084",
+          "value2": "9011208",
+          "value3": "4810099",
+          "value4": "16381595"
+        },
+        {
+          "itemCode": "3I",
+          "itemDescTr": "SÜRDÜRÜLEN FAALİYETLER VERGİ ÖNCESİ KARI (ZARARI)",
+          "itemDescEng": "PROFIT BEFORE TAX FROM CONTINUING OPERATIONS ",
+          "value1": "63457455",
+          "value2": "34135185",
+          "value3": "17274011",
+          "value4": "-51503386"
+        },
+        {
+          "itemCode": "3IA",
+          "itemDescTr": "Sürdürülen Faaliyetler Vergi Geliri (Gideri)",
+          "itemDescEng": "Taxation on Continuing Operations",
+          "value1": "-45209835",
+          "value2": "-35970418",
+          "value3": "-11459093",
+          "value4": "-32004973"
+        },
+        {
+          "itemCode": "3IB",
+          "itemDescTr": "  Dönem Vergi Geliri (Gideri)",
+          "itemDescEng": "  Taxation on Income (Expenses)",
+          "value1": "-2236922",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3IC",
+          "itemDescTr": "  Ertelenmiş Vergi Geliri (Gideri)",
+          "itemDescEng": "  Income (Expenses) of Deferred Tax",
+          "value1": "-42972913",
+          "value2": "-35970418",
+          "value3": "-11459093",
+          "value4": "-32004973"
+        },
+        {
+          "itemCode": "3ID",
+          "itemDescTr": "  Diğer Vergi Geliri (Gideri)",
+          "itemDescEng": "  Other Taxation Income (Expenses)",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3J",
+          "itemDescTr": "SÜRDÜRÜLEN FAALİYETLER DÖNEM KARI/ZARARI",
+          "itemDescEng": "PROFIT FROM CONTINUING OPERATIONS ",
+          "value1": "18247620",
+          "value2": "-1835233",
+          "value3": "5814918",
+          "value4": "-83508359"
+        },
+        {
+          "itemCode": "3K",
+          "itemDescTr": "DURDURULAN FAALİYETLER",
+          "itemDescEng": "DISCONTINUED OPERATIONS ",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": null
+        },
+        {
+          "itemCode": "3KA",
+          "itemDescTr": "Durdurulan Faaliyetler Vergi Sonrası Dönem Karı (Zararı)",
+          "itemDescEng": "Profit After Taxes from Discontinued Operations",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3L",
+          "itemDescTr": "DÖNEM KARI (ZARARI)",
+          "itemDescEng": "NET PROFIT AFTER TAXES",
+          "value1": "18247620",
+          "value2": "-1835233",
+          "value3": "5814918",
+          "value4": "-83508359"
+        },
+        {
+          "itemCode": "3LA",
+          "itemDescTr": "Dönem Kar/Zararının Dağılımı",
+          "itemDescEng": "Distrubition of Profit (Loss)",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": null
+        },
+        {
+          "itemCode": "3LB",
+          "itemDescTr": "Azınlık Payları",
+          "itemDescEng": "Minority Interests",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "3Z",
+          "itemDescTr": "Ana Ortaklık Payları",
+          "itemDescEng": "Parent Shares",
+          "value1": "18247620",
+          "value2": "-1835233",
+          "value3": "5814918",
+          "value4": "-83508359"
+        },
+        {
+          "itemCode": "3ZD",
+          "itemDescTr": "Hisse Başına Kazanç",
+          "itemDescEng": "Earnings per Share",
+          "value1": "2",
+          "value2": "-0",
+          "value3": "1",
+          "value4": "-8"
+        },
+        {
+          "itemCode": "3ZE",
+          "itemDescTr": "Seyreltilmiş Hisse Başına Kazanç",
+          "itemDescEng": "Diluted Earnings per Share",
+          "value1": "0",
+          "value2": "0",
+          "value3": "1",
+          "value4": "-8"
+        },
+        {
+          "itemCode": "3ZF",
+          "itemDescTr": "Sürdürülen Faaliyetlerden Hisse Başına Kazanç",
+          "itemDescEng": "Earnings per Share from Continuing Operations ",
+          "value1": "0",
+          "value2": "0",
+          "value3": "1",
+          "value4": "-8"
+        },
+        {
+          "itemCode": "3ZG",
+          "itemDescTr": "Sürdürülen Faaliyetlerden Seyreltilmiş Hisse Başına Kazanç",
+          "itemDescEng": "Earnings per Share from Discontinued Operations ",
+          "value1": "0",
+          "value2": "0",
+          "value3": "1",
+          "value4": "-8"
+        },
+        {
+          "itemCode": "4B",
+          "itemDescTr": "Amortisman Giderleri",
+          "itemDescEng": "Depreciation & Amortization",
+          "value1": "36038494",
+          "value2": "22862082",
+          "value3": "11835863",
+          "value4": "47652871"
+        },
+        {
+          "itemCode": "4BA",
+          "itemDescTr": "Kıdem Tazminatı",
+          "itemDescEng": "Severance Payments",
+          "value1": "82178",
+          "value2": "82178",
+          "value3": "82178",
+          "value4": "3051296"
+        },
+        {
+          "itemCode": "4BB",
+          "itemDescTr": "Finansman Giderleri",
+          "itemDescEng": "Financial Expenses",
+          "value1": "-17059935",
+          "value2": "-6566260",
+          "value3": "-1183507",
+          "value4": "-49046334"
+        },
+        {
+          "itemCode": "4BC",
+          "itemDescTr": "Yurtiçi Satışlar",
+          "itemDescEng": "Domestic Sales",
+          "value1": "338254403",
+          "value2": "205075608",
+          "value3": "124073576",
+          "value4": "178052959"
+        },
+        {
+          "itemCode": "4BD",
+          "itemDescTr": "Yurtdışı Satışlar",
+          "itemDescEng": "Export Sales",
+          "value1": "364448615",
+          "value2": "223300502",
+          "value3": "85304212",
+          "value4": "682311674"
+        },
+        {
+          "itemCode": "4BE",
+          "itemDescTr": "Net Yabancı Para Pozisyonu",
+          "itemDescEng": "Net Fx Position",
+          "value1": "50542624",
+          "value2": "21300118",
+          "value3": "10299652",
+          "value4": "-12455017"
+        },
+        {
+          "itemCode": "4BEA",
+          "itemDescTr": "Parasal net yabancı para varlık/(yükümlülük) pozisyonu",
+          "itemDescEng": "Parasal net yabancı para varlık/(yükümlülük) pozisyonu",
+          "value1": "50542624",
+          "value2": "21300118",
+          "value3": "9688597",
+          "value4": "-13188135"
+        },
+        {
+          "itemCode": "4BEB",
+          "itemDescTr": "Net YPP (Hedge Dahil)",
+          "itemDescEng": "Net YPP (Hedge Dahil)",
+          "value1": "50542624",
+          "value2": "21300118",
+          "value3": "10299652",
+          "value4": "-12455017"
+        },
+        {
+          "itemCode": "4C",
+          "itemDescTr": " İşletme Faaliyetlerinden Kaynaklanan Net Nakit",
+          "itemDescEng": " Net Cash from Operations",
+          "value1": "84729292",
+          "value2": "43288411",
+          "value3": "22506627",
+          "value4": "112420134"
+        },
+        {
+          "itemCode": "4CA",
+          "itemDescTr": " Düzeltme Öncesi Kar",
+          "itemDescEng": " Earnings Before Adjustments",
+          "value1": "18247620",
+          "value2": "-1835233",
+          "value3": "5814918",
+          "value4": "-83508359"
+        },
+        {
+          "itemCode": "4CAA",
+          "itemDescTr": " Düzeltmeler:",
+          "itemDescEng": " Adjustments:",
+          "value1": "89367164",
+          "value2": "48484974",
+          "value3": "12344640",
+          "value4": "94040904"
+        },
+        {
+          "itemCode": "4CAB",
+          "itemDescTr": "  Amortisman & İtfa Payları",
+          "itemDescEng": "  Depreciation & Amortisation",
+          "value1": "36038494",
+          "value2": "22862082",
+          "value3": "11835863",
+          "value4": "47652871"
+        },
+        {
+          "itemCode": "4CAC",
+          "itemDescTr": "  Karşılıklardaki Değişim",
+          "itemDescEng": "  Change in Provisions",
+          "value1": "804220",
+          "value2": "1094805",
+          "value3": "1470409",
+          "value4": "5553722"
+        },
+        {
+          "itemCode": "4CAD",
+          "itemDescTr": "  Diğer Gelir/ Gider",
+          "itemDescEng": "  Other Income / Expense",
+          "value1": "64946742",
+          "value2": "49276620",
+          "value3": "13458754",
+          "value4": "88619860"
+        },
+        {
+          "itemCode": "4CAE",
+          "itemDescTr": " İşletme Sermayesinde Değişikler Öncesi Faaliyet Karı (+)",
+          "itemDescEng": " Operating Profit Before Changes in Working Capital (+)",
+          "value1": "107614784",
+          "value2": "46649741",
+          "value3": "18159558",
+          "value4": "10532545"
+        },
+        {
+          "itemCode": "4CAF",
+          "itemDescTr": "  İşletme Sermayesindeki Değişiklikler",
+          "itemDescEng": "  Change in Working Capital",
+          "value1": "-22678267",
+          "value2": "-3361330",
+          "value3": "4581655",
+          "value4": "102390497"
+        },
+        {
+          "itemCode": "4CAG",
+          "itemDescTr": " Esas Faaliyet ile İlgili Oluşan Nakit (+)",
+          "itemDescEng": " Cash from Core Operations (+)",
+          "value1": "84936517",
+          "value2": "43288411",
+          "value3": "22741213",
+          "value4": "112923042"
+        },
+        {
+          "itemCode": "4CAH",
+          "itemDescTr": "  Diğer İşletme Faaliyetlerinden Nakit",
+          "itemDescEng": "  Cash from Other Operations",
+          "value1": "-207225",
+          "value2": "0",
+          "value3": "-234586",
+          "value4": "-502908"
+        },
+        {
+          "itemCode": "4CAI",
+          "itemDescTr": "  Sabit Sermaye Yatırımları",
+          "itemDescEng": "  Capital Expenditures (CapEx)",
+          "value1": "-3244515",
+          "value2": "-2478636",
+          "value3": "-914422",
+          "value4": "-12930789"
+        },
+        {
+          "itemCode": "4CAJ",
+          "itemDescTr": "  Diğer Yatırım Faaliyetlerinden Nakit",
+          "itemDescEng": "  Cash from Other Investment Operations",
+          "value1": "15146084",
+          "value2": "9011208",
+          "value3": "4810099",
+          "value4": "55194062"
+        },
+        {
+          "itemCode": "4CAK",
+          "itemDescTr": " Yatırım Faaliyetlerinden Kaynaklanan Nakit",
+          "itemDescEng": " Cash from Investment Operations",
+          "value1": "11901569",
+          "value2": "6532572",
+          "value3": "3895677",
+          "value4": "42263273"
+        },
+        {
+          "itemCode": "4CB",
+          "itemDescTr": "Serbest Nakit Akım",
+          "itemDescEng": "Free Cash Flow",
+          "value1": "96630861",
+          "value2": "49820983",
+          "value3": "26402304",
+          "value4": "154683406"
+        },
+        {
+          "itemCode": "4CBA",
+          "itemDescTr": "Finansal Borçlardaki Değişim",
+          "itemDescEng": "Change in Financial Debt",
+          "value1": "-92983002",
+          "value2": "-48172640",
+          "value3": "-31626461",
+          "value4": "-96105876"
+        },
+        {
+          "itemCode": "4CBB",
+          "itemDescTr": "Temettü Ödemeleri",
+          "itemDescEng": "Dividends Paid",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4CBC",
+          "itemDescTr": "Sermaye Artırımı",
+          "itemDescEng": "Rights Issue",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4CBD",
+          "itemDescTr": "Diğer Finansman Faaliyetlerinden Nakit",
+          "itemDescEng": "Cash from Other Financial Operations",
+          "value1": "-19197126",
+          "value2": "-22173434",
+          "value3": "-6809760",
+          "value4": "-33597367"
+        },
+        {
+          "itemCode": "4CBE",
+          "itemDescTr": "Finansman Faaliyetlerden Kaynaklanan Nakit",
+          "itemDescEng": "Cash from Financial Operations",
+          "value1": "-112180128",
+          "value2": "-70346074",
+          "value3": "-38436221",
+          "value4": "-129703243"
+        },
+        {
+          "itemCode": "4CBF",
+          "itemDescTr": "Yab. Para Çev. Fark. Etk. Önc.Nak.Ve Nak. Benz. Net Artış/Azalış",
+          "itemDescEng": "Cash Net Inc. / Dec. before For.Cur. Trans. Dif.",
+          "value1": "-15549267",
+          "value2": "-20525091",
+          "value3": "-12033917",
+          "value4": "24980164"
+        },
+        {
+          "itemCode": "4CBG",
+          "itemDescTr": " Yab.ı Para Çevrim Fark. Nakit Ve Nakit Benz. Üzerindeki Etkisi",
+          "itemDescEng": " Foreign Curr. Trans.Diff.Cash and Cash Benz. Imp.",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4CBH",
+          "itemDescTr": " Diğer Nakit Girişi/Çıkışı",
+          "itemDescEng": " Other Cash Inflow/Outflow",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4CBI",
+          "itemDescTr": "Nakit ve Benzerlerindeki Değişim",
+          "itemDescEng": "Change in Cash & Cash Equivalents",
+          "value1": "-15549267",
+          "value2": "-20525091",
+          "value3": "-12033917",
+          "value4": "24980164"
+        },
+        {
+          "itemCode": "4CBJ",
+          "itemDescTr": "Diğer Nakit ve Nakit Benzerlerindeki Artış",
+          "itemDescEng": "Other Cash & Cash Equivalents Change",
+          "value1": "0",
+          "value2": "0",
+          "value3": "0",
+          "value4": "0"
+        },
+        {
+          "itemCode": "4CBK",
+          "itemDescTr": "Dönem Başı Nakit Değerler",
+          "itemDescEng": "Cash at the beginning of the Quarter",
+          "value1": "32004447",
+          "value2": "30316289",
+          "value3": "28329432",
+          "value4": "9730976"
+        },
+        {
+          "itemCode": "4CBL",
+          "itemDescTr": "Dönem Sonu Nakit",
+          "itemDescEng": "Cash at the End of the Quarter",
+          "value1": "11919388",
+          "value2": "9613925",
+          "value3": "16118242",
+          "value4": "32004413"
+        }
+      ]
+    }
+  ]
+}
