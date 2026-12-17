@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="tr">
 <head>
@@ -41,12 +42,12 @@ th{color:#a9c5e4}
 .result{line-height:1.7;font-size:13px}
 .stock-row{cursor:pointer}
 .stock-row:hover,.stock-row:active{background:#1b3049}
-.stock-row td:first-child{color:#8ecbff}
 .detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
 .detail-item{background:var(--p2);border:1px solid var(--line);padding:11px;border-radius:9px;min-width:0}
 .detail-item small{display:block;color:var(--muted);font-size:11px}
 .detail-item strong{display:block;margin-top:5px;font-size:16px;overflow-wrap:anywhere}
 #stockDetail{display:none;margin-top:12px;scroll-margin-top:12px}
+#analysisStatus{padding:8px;color:var(--muted)}
 footer{color:var(--muted);font-size:11px;padding:22px 4px}
 @media(max-width:700px){
 .stats{grid-template-columns:repeat(2,1fr)}
@@ -64,6 +65,7 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 
 <main>
 <div class="notice" id="status">Veri dosyası yükleniyor…</div>
+<p id="analysisStatus">Analiz dosyaları bekleniyor…</p>
 
 <div class="stats">
 <div class="stat"><small>Verisi alınan hisse</small><strong id="nStocks">—</strong></div>
@@ -93,9 +95,9 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <div class="result">
 • Fiyat ve teknik göstergeler Yahoo Finance kaynaklıdır.<br>
 • Veriler gecikmeli veya gün sonudur; canlı değildir.<br>
-• Temel bilanço, nakit akışı ve temettü henüz bağlı değildir.<br>
+• Temel bilanço verileri finansal veri dosyasından okunur.<br>
 • AKD, takas ve kademe verisi henüz bağlı değildir.<br>
-• Eksik veriyle kalite veya gerçek değer sonucu üretilmez.
+• Eksik veriler sonuçlarda ayrıca belirtilir.
 </div>
 </div>
 </div>
@@ -106,12 +108,10 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <input id="search" placeholder="Hisse kodu ara…">
 <div class="tablewrap">
 <table>
-<thead>
-<tr>
+<thead><tr>
 <th>Kod</th><th>Fiyat</th><th>Günlük %</th><th>Hacim</th>
 <th>RSI</th><th>MACD</th><th>MA20</th><th>MA50</th><th>MA200</th><th>Tarih</th>
-</tr>
-</thead>
+</tr></thead>
 <tbody id="stockRows"><tr><td colspan="10">Veri yükleniyor…</td></tr></tbody>
 </table>
 </div>
@@ -129,15 +129,16 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <section id="quality">
 <div class="panel">
 <h2>1 · Kaliteli hisse bulma motoru</h2>
-<div class="notice">Temel bilanço verileri henüz bağlı değil. Bu nedenle kalite puanı veya hisse sıralaması üretilmiyor.</div>
-<p class="muted small">Gerekli alanlar: ROE, ROIC, net borç, faiz karşılama, faaliyet nakit akışı, serbest nakit akışı, özsermaye büyümesi ve kâr kalitesi.</p>
+<div class="notice">Kalite puanı finansal verisi bulunan hisseler için hesaplanır. Eksik veriler ayrıca değerlendirilmelidir.</div>
+<div id="qualityBody"></div>
 </div>
 </section>
 
 <section id="value">
 <div class="panel">
 <h2>2 · Gerçek değer hesaplama</h2>
-<div class="notice">Serbest nakit akışı, net borç, pay sayısı ve güncel finansal dönem verileri olmadan adil değer hesaplanmaz.</div>
+<div class="notice">Değerleme, HBK × referans F/K tahminidir; kesin hedef fiyat değildir.</div>
+<div id="valueBody"></div>
 </div>
 </section>
 
@@ -145,64 +146,34 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <div class="panel">
 <h2>3 · Teknik zamanlama motoru</h2>
 <p class="muted small">Göstergeler otomatik veri dosyasından okunur. Teknik görünüm tek başına alım veya satım tavsiyesi değildir.</p>
-
 <h3>Trend ve momentum göstergeleri</h3>
-<div class="tablewrap">
-<table>
-<thead>
-<tr>
-<th>Hisse</th><th>RSI</th><th>MACD</th><th>MACD sinyal</th><th>Histogram</th>
-<th>MA20</th><th>MA50</th><th>MA100</th><th>MA200</th><th>Teknik görünüm</th>
-</tr>
-</thead>
+<div class="tablewrap"><table>
+<thead><tr><th>Hisse</th><th>RSI</th><th>MACD</th><th>MACD sinyal</th><th>Histogram</th><th>MA20</th><th>MA50</th><th>MA100</th><th>MA200</th><th>Teknik görünüm</th></tr></thead>
 <tbody id="timingRows"></tbody>
-</table>
-</div>
-
+</table></div>
 <h3 style="margin-top:20px">Volatilite ve Bollinger göstergeleri</h3>
-<div class="tablewrap">
-<table>
-<thead>
-<tr>
-<th>Hisse</th><th>ATR14</th><th>ATR %</th><th>Bollinger alt</th>
-<th>Bollinger orta</th><th>Bollinger üst</th><th>20g oynaklık yıllık %</th>
-</tr>
-</thead>
+<div class="tablewrap"><table>
+<thead><tr><th>Hisse</th><th>ATR14</th><th>ATR %</th><th>Bollinger alt</th><th>Bollinger orta</th><th>Bollinger üst</th><th>20g oynaklık yıllık %</th></tr></thead>
 <tbody id="volatilityRows"></tbody>
-</table>
-</div>
-
+</table></div>
 <h3 style="margin-top:20px">Getiri ve fiyat aralığı</h3>
-<div class="tablewrap">
-<table>
-<thead>
-<tr>
-<th>Hisse</th><th>20g getiri %</th><th>60g getiri %</th>
-<th>120g getiri %</th><th>252g en yüksek</th>
-<th>252g en düşük</th><th>Zirveden düşüş %</th>
-</tr>
-</thead>
+<div class="tablewrap"><table>
+<thead><tr><th>Hisse</th><th>20g getiri %</th><th>60g getiri %</th><th>120g getiri %</th><th>252g en yüksek</th><th>252g en düşük</th><th>Zirveden düşüş %</th></tr></thead>
 <tbody id="performanceRows"></tbody>
-</table>
-</div>
-
+</table></div>
 <h3 style="margin-top:20px">Hacim analizi</h3>
-<div class="tablewrap">
-<table>
-<thead>
-<tr><th>Hisse</th><th>Günlük hacim</th><th>20g ortalama hacim</th><th>Hacim / ortalama</th></tr>
-</thead>
+<div class="tablewrap"><table>
+<thead><tr><th>Hisse</th><th>Günlük hacim</th><th>20g ortalama hacim</th><th>Hacim / ortalama</th></tr></thead>
 <tbody id="volumeRows"></tbody>
-</table>
-</div>
+</table></div>
 </div>
 </section>
 
 <section id="risk">
 <div class="panel">
 <h2>4 · Risk kontrol motoru</h2>
-<div class="notice">Temel borç, likidite, nakit akışı ve bilanço kalemleri henüz bağlı değil. Finansal risk puanı üretilmiyor.</div>
-<p class="muted small">Fiyat verisi tek başına şirketin finansal riskini ölçmeye yetmez. ATR ve volatilite göstergeleri teknik fiyat riskini incelemek için kullanılabilir.</p>
+<div class="notice">Modelin hesapladığı risk puanı ve gerekçeler gösterilir. Bu puan tek başına yatırım kararı değildir.</div>
+<div id="riskBody"></div>
 </div>
 </section>
 
@@ -217,20 +188,16 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <div class="panel">
 <h2>Veri Merkezi</h2>
 <p id="dataInfo" class="result muted">Otomatik veri dosyası kontrol ediliyor.</p>
-<div class="actions">
-<button class="btn primary" id="refreshData">Veriyi şimdi yenile</button>
-</div>
+<div class="actions"><button class="btn primary" id="refreshData">Veriyi şimdi yenile</button></div>
 <p class="small muted">Kaynak: data/market.json • Yahoo Finance / yfinance • KAP şirket evreni. Güncelleme GitHub Actions tarafından yapılır.</p>
 </div>
 </section>
 
-<footer>
-Otomatik veri bağlantılı sürüm • Veriler GitHub'daki market.json dosyasından okunur. Yatırım tavsiyesi değildir.
-</footer>
+<footer>Otomatik veri bağlantılı sürüm • Veriler GitHub'daki JSON dosyalarından okunur. Yatırım tavsiyesi değildir.</footer>
 </main>
 
 <script>
-let stocks=[],meta={};
+let stocks=[],meta={},motorData=[];
 
 const fmt=v=>{
 if(v===null||v===undefined||v==="")return "—";
@@ -243,6 +210,10 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
 }[c]));
 
 const valid=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v));
+
+function setAnalysisStatus(mesaj){
+document.getElementById("analysisStatus").textContent=mesaj;
+}
 
 document.querySelectorAll("nav button").forEach(b=>{
 b.onclick=()=>{
@@ -259,25 +230,19 @@ document.getElementById("stockDetail").style.display="none";
 });
 document.getElementById("refreshData").addEventListener("click",loadMarket);
 
-/* Hisse satırına dokunulduğunda ayrıntıyı aç */
 document.getElementById("stockRows").addEventListener("click",e=>{
 const row=e.target.closest("tr[data-ticker]");
-if(!row)return;
-openStock(row.dataset.ticker);
+if(row)openStock(row.dataset.ticker);
 });
 
 function openStock(ticker){
 const s=stocks.find(x=>String(x.ticker)===String(ticker));
 if(!s)return;
-
 const box=document.getElementById("stockDetail");
 document.getElementById("detailTitle").textContent=s.ticker+" · Hisse ayrıntısı";
 
 const item=(label,value,suffix="")=>`
-<div class="detail-item">
-<small>${label}</small>
-<strong>${fmt(value)}${suffix}</strong>
-</div>`;
+<div class="detail-item"><small>${label}</small><strong>${fmt(value)}${suffix}</strong></div>`;
 
 document.getElementById("detailBody").innerHTML=`
 <div class="detail-grid">
@@ -309,9 +274,24 @@ ${item("Yıllıklandırılmış oynaklık",s.volatility20_annualized_pct,"%")}
 <p class="muted small" style="margin-top:14px">
 Veri tarihi: ${esc(s.as_of||"—")}<br>
 Kaynak: ${esc(meta.price_source||"Yahoo Finance")}<br>
-Bu ayrıntı ekranı mevcut fiyat ve teknik verileri gösterir. Temel bilanço, adil değer, AKD ve takas verileri henüz bağlı değildir.
+Fiyat ve teknik veriler gösterilir. Temel analiz sonuçları aşağıda ayrıca yer alır.
 </p>`;
 
+const x=motorData.find(z=>z.ticker===ticker);
+if(x){
+const m=x.motors||{};
+document.getElementById("detailBody").insertAdjacentHTML("beforeend",`
+<h3>Motor sonuçları</h3>
+<div class="detail-grid">
+<div class="detail-item"><small>Kalite</small><strong>${fmt(m.quality?.score)}/100</strong></div>
+<div class="detail-item"><small>Tahmini değer</small><strong>${fmt(m.valuation?.fair_value)} TL</strong></div>
+<div class="detail-item"><small>Potansiyel</small><strong>${fmt(m.valuation?.upside_pct)}%</strong></div>
+<div class="detail-item"><small>Zamanlama</small><strong>${fmt(m.timing?.score)}/100</strong></div>
+<div class="detail-item"><small>Risk</small><strong>${fmt(m.risk?.score)}/100</strong></div>
+<div class="detail-item"><small>Kurum akışı</small><strong>VERİ YOK</strong></div>
+</div>
+<p class="small muted">Analiz kararı: ${esc(x.decision)} · ${esc((x.blockers||[]).join(" · "))}</p>`);
+}
 box.style.display="block";
 box.scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -319,24 +299,18 @@ box.scrollIntoView({behavior:"smooth",block:"start"});
 async function loadMarket(){
 const box=document.getElementById("status");
 box.textContent="Piyasa verisi alınıyor…";
-
 try{
 const r=await fetch("./data/market.json?ts="+Date.now(),{cache:"no-store"});
 if(!r.ok)throw Error("market.json HTTP "+r.status);
-
 const j=await r.json();
 if(!Array.isArray(j.records))throw Error("Veri dosyasının records alanı bulunamadı.");
-
 stocks=j.records;
 meta=j;
 render();
-
 const d=(j.generated_at||"").replace("T"," ").replace("+00:00"," UTC");
 box.innerHTML='<b class="good">Otomatik veri bağlantısı başarılı.</b> Veriler gecikmeli/gün sonudur; canlı değildir. Son üretim: '+esc(d);
-
 document.getElementById("dataInfo").textContent=
 `${stocks.length} kayıt okundu. Evren ${j.universe_count??"—"}; veri alınamayan ${j.missing_count??"—"}. Kaynak: ${j.price_source||"—"}. Şema: ${j.schema_version??"—"}.`;
-
 }catch(e){
 box.innerHTML='<b class="bad">Veri okunamadı:</b> '+esc(e.message);
 document.getElementById("dataInfo").textContent=e.message;
@@ -348,7 +322,6 @@ document.getElementById("nStocks").textContent=stocks.length;
 document.getElementById("universe").textContent=meta.universe_count??"—";
 document.getElementById("missing").textContent=meta.missing_count??"—";
 document.getElementById("dataDate").textContent=stocks[0]?.as_of||"—";
-
 document.getElementById("summary").innerHTML=
 `<b>${stocks.length}</b> hisse için fiyat ve teknik veri yüklendi.<br>
 Şirket evreni: <b>${meta.universe_count??"—"}</b><br>
@@ -356,213 +329,103 @@ Veri alınamayan: <b>${meta.missing_count??"—"}</b><br>
 Veri üretim zamanı: <b>${esc(meta.generated_at||"—")}</b><br>
 Geçmiş dönem: ${esc(meta.history_period||"—")}<br>
 Kaynak: ${esc(meta.price_source||"—")}.`;
-
 renderTable();
 
 document.getElementById("timingRows").innerHTML=stocks.map(s=>{
-const r=Number(s.rsi);
-const p=Number(s.price);
-const m20=Number(s.ma20);
-const m50=Number(s.ma50);
-const m200=Number(s.ma200);
-const macd=Number(s.macd);
-const sig=Number(s.macd_signal);
-
+const r=Number(s.rsi),p=Number(s.price),m20=Number(s.ma20),m50=Number(s.ma50),m200=Number(s.ma200),macd=Number(s.macd),sig=Number(s.macd_signal);
 let parts=[];
 if(valid(s.rsi))parts.push(r>=70?"RSI yüksek":r<=30?"RSI düşük":"RSI orta");
-if(valid(s.price)&&valid(s.ma20)&&valid(s.ma50)){
-parts.push(p>m20&&m20>m50?"Kısa trend pozitif":p<m20&&m20<m50?"Kısa trend negatif":"Ortalamalar karışık");
-}
-if(valid(s.price)&&valid(s.ma200)){
-parts.push(p>m200?"MA200 üzerinde":"MA200 altında");
-}
-if(valid(s.macd)&&valid(s.macd_signal)){
-parts.push(macd>sig?"MACD sinyal üzerinde":"MACD sinyal altında");
-}
-const view=parts.length?parts.join(" · "):"Yetersiz veri";
-
-return `<tr>
-<td><b>${esc(s.ticker)}</b></td>
-<td>${fmt(s.rsi)}</td><td>${fmt(s.macd)}</td>
-<td>${fmt(s.macd_signal)}</td><td>${fmt(s.macd_histogram)}</td>
-<td>${fmt(s.ma20)}</td><td>${fmt(s.ma50)}</td>
-<td>${fmt(s.ma100)}</td><td>${fmt(s.ma200)}</td>
-<td>${view}</td>
-</tr>`;
+if(valid(s.price)&&valid(s.ma20)&&valid(s.ma50))parts.push(p>m20&&m20>m50?"Kısa trend pozitif":p<m20&&m20<m50?"Kısa trend negatif":"Ortalamalar karışık");
+if(valid(s.price)&&valid(s.ma200))parts.push(p>m200?"MA200 üzerinde":"MA200 altında");
+if(valid(s.macd)&&valid(s.macd_signal))parts.push(macd>sig?"MACD sinyal üzerinde":"MACD sinyal altında");
+return `<tr><td><b>${esc(s.ticker)}</b></td><td>${fmt(s.rsi)}</td><td>${fmt(s.macd)}</td><td>${fmt(s.macd_signal)}</td><td>${fmt(s.macd_histogram)}</td><td>${fmt(s.ma20)}</td><td>${fmt(s.ma50)}</td><td>${fmt(s.ma100)}</td><td>${fmt(s.ma200)}</td><td>${parts.length?parts.join(" · "):"Yetersiz veri"}</td></tr>`;
 }).join("");
 
 document.getElementById("volatilityRows").innerHTML=stocks.map(s=>`
-<tr>
-<td><b>${esc(s.ticker)}</b></td>
-<td>${fmt(s.atr14)}</td>
-<td>${fmt(s.atr_pct)}</td>
-<td>${fmt(s.bb_lower)}</td>
-<td>${fmt(s.bb_middle)}</td>
-<td>${fmt(s.bb_upper)}</td>
-<td>${fmt(s.volatility20_annualized_pct)}</td>
-</tr>`).join("");
+<tr><td><b>${esc(s.ticker)}</b></td><td>${fmt(s.atr14)}</td><td>${fmt(s.atr_pct)}</td><td>${fmt(s.bb_lower)}</td><td>${fmt(s.bb_middle)}</td><td>${fmt(s.bb_upper)}</td><td>${fmt(s.volatility20_annualized_pct)}</td></tr>`).join("");
 
 document.getElementById("performanceRows").innerHTML=stocks.map(s=>`
-<tr>
-<td><b>${esc(s.ticker)}</b></td>
-<td>${fmt(s.return_20d_pct)}</td>
-<td>${fmt(s.return_60d_pct)}</td>
-<td>${fmt(s.return_120d_pct)}</td>
-<td>${fmt(s.high252)}</td>
-<td>${fmt(s.low252)}</td>
-<td>${fmt(s.drawdown252_pct)}</td>
-</tr>`).join("");
+<tr><td><b>${esc(s.ticker)}</b></td><td>${fmt(s.return_20d_pct)}</td><td>${fmt(s.return_60d_pct)}</td><td>${fmt(s.return_120d_pct)}</td><td>${fmt(s.high252)}</td><td>${fmt(s.low252)}</td><td>${fmt(s.drawdown252_pct)}</td></tr>`).join("");
 
 document.getElementById("volumeRows").innerHTML=stocks.map(s=>{
-let ratio=valid(s.volume)&&valid(s.avg_volume20)&&Number(s.avg_volume20)>0
-?Number(s.volume)/Number(s.avg_volume20):null;
-return `<tr>
-<td><b>${esc(s.ticker)}</b></td>
-<td>${fmt(s.volume)}</td>
-<td>${fmt(s.avg_volume20)}</td>
-<td>${ratio===null?"—":fmt(ratio)+" kat"}</td>
-</tr>`;
+let ratio=valid(s.volume)&&valid(s.avg_volume20)&&Number(s.avg_volume20)>0?Number(s.volume)/Number(s.avg_volume20):null;
+return `<tr><td><b>${esc(s.ticker)}</b></td><td>${fmt(s.volume)}</td><td>${fmt(s.avg_volume20)}</td><td>${ratio===null?"—":fmt(ratio)+" kat"}</td></tr>`;
 }).join("");
 }
 
 function renderTable(){
 const term=(document.getElementById("search")?.value||"").toUpperCase();
 const arr=stocks.filter(s=>String(s.ticker).toUpperCase().includes(term));
-
 document.getElementById("stockRows").innerHTML=arr.map(s=>`
 <tr class="stock-row" data-ticker="${esc(s.ticker)}">
-<td><b>${esc(s.ticker)}</b></td>
-<td>${fmt(s.price)}</td>
+<td><b>${esc(s.ticker)}</b></td><td>${fmt(s.price)}</td>
 <td class="${Number(s.change_pct)>=0?"good":"bad"}">${fmt(s.change_pct)}%</td>
-<td>${fmt(s.volume)}</td>
-<td>${fmt(s.rsi)}</td>
-<td>${fmt(s.macd)}</td>
-<td>${fmt(s.ma20)}</td>
-<td>${fmt(s.ma50)}</td>
-<td>${fmt(s.ma200)}</td>
-<td>${esc(s.as_of||"—")}</td>
+<td>${fmt(s.volume)}</td><td>${fmt(s.rsi)}</td><td>${fmt(s.macd)}</td>
+<td>${fmt(s.ma20)}</td><td>${fmt(s.ma50)}</td><td>${fmt(s.ma200)}</td><td>${esc(s.as_of||"—")}</td>
 </tr>`).join("")||'<tr><td colspan="10">Eşleşme yok</td></tr>';
 }
 
+/* ANALİZ MOTORLARINI EKRANA BAĞLA */
+async function motorlariYukle(){
+setAnalysisStatus("Analiz dosyaları yükleniyor…");
+try{
+const [a,f]=await Promise.all([
+fetch("./data/analysis.json?x="+Date.now(),{cache:"no-store"}),
+fetch("./data/fundamentals.json?x="+Date.now(),{cache:"no-store"})
+]);
+if(!a.ok)throw Error("analysis.json HTTP "+a.status);
+if(!f.ok)throw Error("fundamentals.json HTTP "+f.status);
+const analiz=await a.json();
+const temel=await f.json();
+motorData=analiz.records||[];
+if(!motorData.length)throw Error("Analiz kaydı bulunamadı.");
+
+function tablo(id,baslik,aciklama,basliklar,satirlar){
+document.getElementById(id).innerHTML=`
+<div class="panel"><h2>${baslik}</h2>
+<p class="muted small">${aciklama}</p>
+<p class="small">Analiz edilen hisse: ${motorData.length} · Finansal dönem: ${temel.as_of||"—"}</p>
+<div class="tablewrap"><table>
+<thead><tr>${basliklar.map(x=>`<th>${x}</th>`).join("")}</tr></thead>
+<tbody>${satirlar}</tbody></table></div></div>`;
+}
+
+function satir(x,hucreler){
+return `<tr class="stock-row" data-motor-ticker="${esc(x.ticker)}">${hucreler.map(v=>`<td>${v??"—"}</td>`).join("")}</tr>`;
+}
+
+const kalite=motorData.filter(x=>x.motors?.quality?.score!=null).sort((a,b)=>b.motors.quality.score-a.motors.quality.score);
+tablo("qualityBody","Kalite motoru","ROE, ROA, serbest nakit akışı ve net borç göstergeleri.",
+["Hisse","Puan","ROE %","ROA %","Serbest nakit akışı","Net borç","Gerekçe"],
+kalite.map(x=>satir(x,[x.ticker,x.motors.quality.score+"/100",fmt(x.motors.quality.roe_pct),fmt(x.motors.quality.roa_pct),fmt(x.motors.quality.free_cash_flow),fmt(x.motors.quality.net_debt),esc((x.motors.quality.reasons||[]).join(" · "))])).join(""));
+
+const deger=motorData.filter(x=>x.motors?.valuation?.fair_value!=null).sort((a,b)=>(b.motors.valuation.upside_pct??-999)-(a.motors.valuation.upside_pct??-999));
+tablo("valueBody","Gerçek değer motoru","HBK × referans F/K tahminidir; kesin hedef fiyat değildir.",
+["Hisse","Fiyat","Tahmini değer","Alt senaryo","Üst senaryo","Potansiyel %"],
+deger.map(x=>satir(x,[x.ticker,fmt(x.price),fmt(x.motors.valuation.fair_value),fmt(x.motors.valuation.range_low),fmt(x.motors.valuation.range_high),fmt(x.motors.valuation.upside_pct)])).join(""));
+
+const risk=motorData.filter(x=>x.motors?.risk?.score!=null).sort((a,b)=>b.motors.risk.score-a.motors.risk.score);
+tablo("riskBody","Risk kontrol motoru","Modelin hesapladığı risk puanı ve gerekçeler.",
+["Hisse","Risk puanı","Durum","Gerekçeler"],
+risk.map(x=>satir(x,[x.ticker,x.motors.risk.score+"/100",esc(x.motors.risk.status),esc((x.motors.risk.reasons||[]).join(" · "))])).join(""));
+
+document.querySelectorAll("[data-motor-ticker]").forEach(row=>{
+row.addEventListener("click",()=>openStock(row.dataset.motorTicker));
+});
+setAnalysisStatus("Analiz bağlantısı başarılı · "+motorData.length+" hisse.");
+}catch(e){
+setAnalysisStatus("Analiz bağlantı hatası: "+e.message);
+}
+}
+
 loadMarket();
+motorlariYukle();
 
 if("serviceWorker"in navigator){
 window.addEventListener("load",()=>{
 navigator.serviceWorker.register("./sw.js").catch(()=>{});
 });
-} // ANALİZ MOTORLARINI EKRANA BAĞLA
-let motorData = [];
-
-async function motorlariYukle() {
-  try {
-    const [a, f] = await Promise.all([
-      fetch("./data/analysis.json?x=" + Date.now()),
-      fetch("./data/fundamentals.json?x=" + Date.now())
-    ]);
-    if (!a.ok || !f.ok) throw Error("Analiz dosyaları okunamadı");
-
-    const analiz = await a.json();
-    const temel = await f.json();
-    motorData = analiz.records || [];
-
-    const tablo = (id, baslik, aciklama, basliklar, satirlar) => {
-      document.getElementById(id).innerHTML =
-        `<div class="panel">
-          <h2>${baslik}</h2>
-          <p class="muted small">${aciklama}</p>
-          <p class="small">Analiz edilen hisse: ${motorData.length} · Finansal dönem: ${temel.as_of || "—"}</p>
-          <div class="tablewrap"><table>
-          <thead><tr>${basliklar.map(x=>`<th>${x}</th>`).join("")}</tr></thead>
-          <tbody>${satirlar}</tbody>
-          </table></div></div>`;
-    };
-
-    const satir = (x, hucreler) =>
-      `<tr class="stock-row" data-motor-ticker="${esc(x.ticker)}">
-        ${hucreler.map(v=>`<td>${v ?? "—"}</td>`).join("")}
-      </tr>`;
-
-    const kalite = motorData
-      .filter(x=>x.motors?.quality?.score!=null)
-      .sort((a,b)=>b.motors.quality.score-a.motors.quality.score);
-
-    tablo("quality","Kalite motoru",
-      "ROE, ROA, serbest nakit akışı ve net borç göstergeleri.",
-      ["Hisse","Puan","ROE %","ROA %","Serbest nakit akışı","Net borç","Gerekçe"],
-      kalite.map(x=>satir(x,[
-        x.ticker,x.motors.quality.score+"/100",
-        fmt(x.motors.quality.roe_pct),fmt(x.motors.quality.roa_pct),
-        fmt(x.motors.quality.free_cash_flow),
-        fmt(x.motors.quality.net_debt),
-        esc((x.motors.quality.reasons||[]).join(" · "))
-      ])).join(""));
-
-    const deger = motorData
-      .filter(x=>x.motors?.valuation?.fair_value!=null)
-      .sort((a,b)=>(b.motors.valuation.upside_pct??-999)-(a.motors.valuation.upside_pct??-999));
-
-    tablo("value","Gerçek değer motoru",
-      "HBK × referans F/K tahminidir; kesin hedef fiyat değildir.",
-      ["Hisse","Fiyat","Tahmini değer","Alt senaryo","Üst senaryo","Potansiyel %"],
-      deger.map(x=>satir(x,[
-        x.ticker,fmt(x.price),fmt(x.motors.valuation.fair_value),
-        fmt(x.motors.valuation.range_low),fmt(x.motors.valuation.range_high),
-        fmt(x.motors.valuation.upside_pct)
-      ])).join(""));
-
-    const risk = motorData
-      .filter(x=>x.motors?.risk?.score!=null)
-      .sort((a,b)=>b.motors.risk.score-a.motors.risk.score);
-
-    tablo("risk","Risk kontrol motoru",
-      "Yüksek puan, bu modelin ölçtüğü fiyat/borç riskinin görece düşük olduğunu gösterir.",
-      ["Hisse","Risk puanı","Durum","Gerekçeler"],
-      risk.map(x=>satir(x,[
-        x.ticker,x.motors.risk.score+"/100",
-        esc(x.motors.risk.status),
-        esc((x.motors.risk.reasons||[]).join(" · "))
-      ])).join(""));
-
-    document.getElementById("flow").innerHTML =
-      `<div class="panel"><h2>Kurum/Piyasa akışı</h2>
-      <div class="notice">AKD, takas ve 20/25 kademe verisi bağlı değil. Bu motor henüz çalışmıyor.</div></div>`;
-
-    document.querySelectorAll("[data-motor-ticker]").forEach(row=>{
-      row.addEventListener("click",()=>{
-        openStock(row.dataset.motorTicker);
-      });
-    });
-
-    const eskiOpenStock = window.openStock;
-    window.openStock = function(ticker) {
-      eskiOpenStock(ticker);
-      const x = motorData.find(z=>z.ticker===ticker);
-      if (!x) return;
-      const m=x.motors||{};
-      const alan=document.getElementById("detailBody");
-      alan.insertAdjacentHTML("beforeend",`
-        <h3>Motor sonuçları</h3>
-        <div class="detail-grid">
-          <div class="detail-item"><small>Kalite</small><strong>${fmt(m.quality?.score)}/100</strong></div>
-          <div class="detail-item"><small>Tahmini değer</small><strong>${fmt(m.valuation?.fair_value)} TL</strong></div>
-          <div class="detail-item"><small>Potansiyel</small><strong>${fmt(m.valuation?.upside_pct)}%</strong></div>
-          <div class="detail-item"><small>Zamanlama</small><strong>${fmt(m.timing?.score)}/100</strong></div>
-          <div class="detail-item"><small>Risk</small><strong>${fmt(m.risk?.score)}/100</strong></div>
-          <div class="detail-item"><small>Kurum akışı</small><strong>VERİ YOK</strong></div>
-        </div>
-        <p class="small muted">Analiz kararı: ${esc(x.decision)} · ${esc((x.blockers||[]).join(" · "))}</p>
-      `);
-    };
-
-    document.getElementById("analysisStatus").textContent =
-      "Analiz dosyası bağlandı · " + motorData.length + " hisse.";
-  } catch(e) {
-    document.getElementById("analysisStatus").textContent =
-      "Analiz bağlantı hatası: " + e.message;
-  }
 }
-
-motorlariYukle();
 </script>
 </body>
 </html>
