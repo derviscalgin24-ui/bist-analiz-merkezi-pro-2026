@@ -3,6 +3,12 @@ name: BIST Daily Market Data and PRO Analysis
 
 on:
   workflow_dispatch:
+    inputs:
+      test_limit:
+        description: "Test için hisse sayısı. 10 = test, 0 = tüm hisseler"
+        required: true
+        default: "10"
+        type: string
   schedule:
     - cron: "30 16 * * 1-5"
 
@@ -35,16 +41,27 @@ jobs:
       - name: Collect market data
         run: python ingest/update_market.py
 
+      - name: Test financial collector (limited)
+        if: github.event_name == 'workflow_dispatch' && inputs.test_limit != '0'
+        run: |
+          python ingest/update_fundamentals.py \
+            --market data/market.json \
+            --output data/fundamentals-test.json \
+            --limit "${{ inputs.test_limit }}"
+
       - name: Collect historical candles
+        if: github.event_name != 'workflow_dispatch' || inputs.test_limit == '0'
         run: python ingest/update_history.py
 
       - name: Collect ALL financial data
+        if: github.event_name != 'workflow_dispatch' || inputs.test_limit == '0'
         run: |
           python ingest/update_fundamentals.py \
             --market data/market.json \
             --output data/fundamentals.json
 
       - name: Run five-motor analysis
+        if: github.event_name != 'workflow_dispatch' || inputs.test_limit == '0'
         run: |
           python engine.py \
             --market data/market.json \
@@ -52,7 +69,7 @@ jobs:
             --output data/analysis.json
 
       - name: Save generated data
-        if: always()
+        if: (github.event_name != 'workflow_dispatch' || inputs.test_limit == '0') && success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
