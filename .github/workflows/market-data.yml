@@ -7,7 +7,7 @@ on:
       test_limit:
         description: "Test için hisse sayısı. 10 = test, 0 = tüm hisseler"
         required: true
-        default: "10"
+        default: "0"
         type: string
   schedule:
     - cron: "30 16 * * 1-5"
