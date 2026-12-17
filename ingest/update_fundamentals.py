@@ -1,6 +1,6 @@
 
 #!/usr/bin/env python3
-"""KAP ve Is Yatirim finansal kaynak erisim testi."""
+"""BIST finansal veri toplayici - Is Yatirim public MaliTablo API."""
 from __future__ import annotations
 
 import argparse
@@ -11,386 +11,442 @@ import time
 import unicodedata
 from datetime import date
 from pathlib import Path
-from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 
-KAP = "https://www.kap.org.tr"
-KAP_LIST = f"{KAP}/tr/bist-sirketler"
-KAP_SUMMARY = "/sirket-bilgileri/ozet/"
-KAP_FINANCIAL = "/sirket-finansal-bilgileri/"
-
-ISY_URL = (
+CARD_URL = (
+    "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/"
+    "Sayfalar/sirket-karti.aspx"
+)
+API_URL = (
     "https://www.isyatirim.com.tr/_Layouts/15/"
     "IsYatirim.Website/Common/Data.aspx/MaliTablo"
 )
 
 HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
-    ),
-    "Accept": "text/html,application/json,text/plain,*/*",
-    "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                  "AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
+    "Accept": "application/json,text/plain,*/*",
+    "Referer": "https://www.isyatirim.com.tr/",
 }
 
 
 def norm(value):
-    value = str(value or "").replace("ı", "i").replace("İ", "i").lower()
-    value = unicodedata.normalize("NFKD", value)
+    value = str(value or "").replace("İ", "i").replace("ı", "i")
+    value = unicodedata.normalize("NFKD", value).lower()
     value = "".join(c for c in value if not unicodedata.combining(c))
     return re.sub(r"\s+", " ", value).strip()
 
 
-def kap_directory(html):
-    soup = BeautifulSoup(html, "html.parser")
+def number(value):
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+
+    s = str(value).strip()
+    if not s or s in ("-", "--", "—", "None", "null"):
+        return None
+
+    negative = s.startswith("(") and s.endswith(")")
+    s = s.strip("()").replace(" ", "").replace("%", "")
+
+    if "," in s and "." in s:
+        if s.rfind(",") > s.rfind("."):
+            s = s.replace(".", "").replace(",", ".")
+        else:
+            s = s.replace(",", "")
+    elif "," in s:
+        s = s.replace(",", ".")
+
+    try:
+        result = float(s)
+        return -result if negative else result
+    except ValueError:
+        return None
+
+
+def period_key(value):
+    match = re.search(r"(20\d{2})\s*[/.-]\s*(\d{1,2})", str(value))
+    if not match:
+        return None
+    year, month = int(match.group(1)), int(match.group(2))
+    if month not in (3, 6, 9, 12):
+        return None
+    return f"{year}/{month:02d}"
+
+
+def company_periods(session, ticker):
+    response = session.get(
+        CARD_URL,
+        params={"hisse": ticker},
+        timeout=(10, 30),
+    )
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+
+    period_select = soup.find("select", id="ddlMaliTabloFirst")
+    group_select = soup.find("select", id="ddlMaliTabloGroup")
+
+    if period_select is None:
+        raise RuntimeError("Mali tablo dönem listesi bulunamadı")
+    if group_select is None:
+        raise RuntimeError("Finansal tablo grup bilgisi bulunamadı")
+
+    periods = []
+    for option in period_select.find_all("option"):
+        key = period_key(option.get("value")) or period_key(
+            option.get_text(" ", strip=True)
+        )
+        if key and key not in periods:
+            periods.append(key)
+
+    selected = group_select.find("option", selected=True)
+    if selected is None:
+        selected = group_select.find("option")
+
+    group = selected.get("value") if selected else None
+    if not group:
+        raise RuntimeError("Finansal tablo grubu okunamadı")
+
+    if not periods:
+        raise RuntimeError("Finansal tablo dönemleri okunamadı")
+
+    return periods, group
+
+
+def fetch_period_chunk(session, ticker, group, periods):
+    params = {
+        "companyCode": ticker,
+        "exchange": "TRY",
+        "financialGroup": group,
+    }
+
+    for i, period in enumerate(periods, 1):
+        year, month = period.split("/")
+        params[f"year{i}"] = int(year)
+        params[f"period{i}"] = int(month)
+
+    response = session.get(
+        API_URL,
+        params=params,
+        timeout=(10, 40),
+    )
+    response.raise_for_status()
+
+    payload = response.json()
+    rows = payload.get("value") if isinstance(payload, dict) else None
+
+    if not isinstance(rows, list):
+        raise RuntimeError("Mali tablo API yanıtı beklenen biçimde değil")
+
     result = {}
-
-    for row in soup.find_all("tr"):
-        cells = row.find_all("td", recursive=False)
-        if not cells:
+    for row in rows:
+        if not isinstance(row, dict):
             continue
 
-        anchor = cells[0].find("a", href=True)
-        if anchor is None:
+        code = str(row.get("itemCode") or "").strip()
+        label = str(
+            row.get("itemDescTr") or row.get("itemDescEng") or ""
+        ).strip()
+
+        if not label:
             continue
 
-        href = str(anchor.get("href") or "")
-        if KAP_SUMMARY not in href:
-            continue
+        key = code or norm(label)
+        item = result.setdefault(
+            key,
+            {"code": code, "label": label, "values": {}},
+        )
 
-        parts = [
-            div.get_text(" ", strip=True)
-            for div in anchor.find_all("div")
-        ]
-        if not parts:
-            parts = [anchor.get_text(" ", strip=True)]
-
-        entry = {
-            "url": urljoin(
-                KAP,
-                href.replace(KAP_SUMMARY, KAP_FINANCIAL),
-            ),
-            "title": (
-                cells[1].get_text(" ", strip=True)
-                if len(cells) > 1 else ""
-            ),
-        }
-
-        for part in parts:
-            for code in re.split(r"[\s,;/]+", part.upper()):
-                if re.fullmatch(r"[A-Z0-9]{2,8}", code):
-                    result.setdefault(code, entry)
+        for i, period in enumerate(periods, 1):
+            item["values"][period] = number(row.get(f"value{i}"))
 
     return result
 
 
-def kap_financial_check(html):
-    soup = BeautifulSoup(html, "html.parser")
-    rows = [
-        [c.get_text(" ", strip=True) for c in tr.find_all(["th", "td"])]
-        for table in soup.find_all("table")
-        for tr in table.find_all("tr")
+def fetch_all_rows(session, ticker, group, periods):
+    combined = {}
+
+    # API tek çağrıda en fazla dört dönem alır.
+    for start in range(0, min(len(periods), 12), 4):
+        chunk = periods[start:start + 4]
+        if not chunk:
+            continue
+
+        rows = fetch_period_chunk(session, ticker, group, chunk)
+
+        for key, item in rows.items():
+            target = combined.setdefault(
+                key,
+                {"code": item["code"], "label": item["label"], "values": {}},
+            )
+            target["values"].update(item["values"])
+
+        time.sleep(0.25)
+
+    return combined
+
+
+def find_item(rows, patterns):
+    normalized = [norm(p) for p in patterns]
+
+    for item in rows.values():
+        label = norm(item["label"])
+        if label in normalized:
+            return item
+
+    for item in rows.values():
+        label = norm(item["label"])
+        if any(label.startswith(p) for p in normalized):
+            return item
+
+    return None
+
+
+def period_value(item, period):
+    if not item:
+        return None
+    return number(item.get("values", {}).get(period))
+
+
+def ttm_value(item, periods):
+    """Kümülatif finansal tablo değerlerinden son 12 ayı hesaplar."""
+    if not item or not periods:
+        return None
+
+    available = sorted(
+        (p for p in periods if period_value(item, p) is not None),
+        key=lambda p: (int(p[:4]), int(p[-2:])),
+    )
+    if not available:
+        return None
+
+    latest = available[-1]
+    year, month = int(latest[:4]), int(latest[-2:])
+    current = period_value(item, latest)
+
+    if month == 12:
+        return current
+
+    previous_full = f"{year - 1}/12"
+    previous_same = f"{year - 1}/{month:02d}"
+
+    old_year = period_value(item, previous_full)
+    old_same = period_value(item, previous_same)
+
+    if old_year is None or old_same is None:
+        return None
+
+    return current + old_year - old_same
+
+
+def extract_company(ticker, rows, periods, group):
+    latest = sorted(
+        periods,
+        key=lambda p: (int(p[:4]), int(p[-2:])),
+    )[-1]
+
+    assets = find_item(rows, [
+        "TOPLAM VARLIKLAR",
+        "TOPLAM AKTİFLER",
+    ])
+    equity = find_item(rows, [
+        "TOPLAM ÖZKAYNAKLAR",
+        "ÖZKAYNAKLAR",
+    ])
+    cash = find_item(rows, [
+        "NAKİT VE NAKİT BENZERLERİ",
+        "NAKİT VE NAKİT BENZERLERİ (NET)",
+    ])
+    short_debt = find_item(rows, [
+        "KISA VADELİ BORÇLANMALAR",
+        "KISA VADELİ FİNANSAL BORÇLAR",
+    ])
+    long_debt = find_item(rows, [
+        "UZUN VADELİ BORÇLANMALAR",
+        "UZUN VADELİ FİNANSAL BORÇLAR",
+    ])
+    net_income = find_item(rows, [
+        "DÖNEM NET KARI (ZARARI)",
+        "NET DÖNEM KARI (ZARARI)",
+        "DÖNEM NET KÂRI (ZARARI)",
+    ])
+    operating_cash = find_item(rows, [
+        "İŞLETME FAALİYETLERİNDEN NAKİT AKIŞLARI",
+    ])
+    capex_items = [
+        find_item(rows, ["MADDİ DURAN VARLIK ALIMLARI"]),
+        find_item(rows, ["MADDİ OLMAYAN DURAN VARLIK ALIMLARI"]),
     ]
+    capital = find_item(rows, [
+        "ÖDENMİŞ SERMAYE",
+        "SERMAYE",
+    ])
+    eps_item = find_item(rows, [
+        "HİSSE BAŞINA KAZANÇ",
+        "HİSSE BAŞINA KÂR",
+    ])
 
-    labels = [norm(row[0]) if row else "" for row in rows]
+    capex_values = [
+        period_value(item, latest)
+        for item in capex_items if item is not None
+    ]
+    capex = sum(capex_values) if capex_values else None
 
-    balance_i = next(
-        (i for i, x in enumerate(labels)
-         if x == "finansal durum tablosu"),
-        None,
+    ni_ttm = ttm_value(net_income, periods)
+    ocf_ttm = ttm_value(operating_cash, periods)
+
+    paid_capital = period_value(capital, latest)
+    eps = ttm_value(eps_item, periods)
+
+    # Doğrudan HBK yoksa sermaye üzerinden yaklaşık hesap.
+    # Bu hesap ayrı yöntem etiketiyle işaretlenir.
+    eps_method = "KAP_TABLOSU"
+    if eps is None and ni_ttm is not None and paid_capital:
+        eps = ni_ttm / paid_capital
+        eps_method = "NET_KAR / ODENMIS_SERMAYE_TAHMINI"
+
+    equity_value = period_value(equity, latest)
+    book_value_per_share = (
+        equity_value / paid_capital
+        if equity_value is not None and paid_capital
+        else None
     )
-    income_i = next(
-        (i for i, x in enumerate(labels)
-         if x.startswith(
-             "kar veya zarar ve diger kapsamli gelir tablosu"
-         )),
-        None,
-    )
 
-    if balance_i is None or income_i is None:
-        raise ValueError("KAP finansal tablo basliklari bulunamadi")
-
-    def read_section(start, end):
-        block = rows[start:end]
-        header = block[0] if block else []
-
-        periods = [
-            x.strip() for x in header[1:]
-            if re.fullmatch(r"20\d{2}/\d{2}", x.strip())
-        ]
-
-        items = []
-        for row in block[1:]:
-            if not row or not row[0].strip():
-                continue
-            if norm(row[0]) in (
-                "sunum para birimi",
-                "finansal tablo niteligi",
-            ):
-                continue
-            items.append(row[0].strip())
-
-        return {
-            "periods": periods,
-            "item_count": len(items),
-            "sample_items": items[:8],
-        }
-
-    if balance_i < income_i:
-        balance = read_section(balance_i, income_i)
-        income = read_section(income_i, len(rows))
-    else:
-        income = read_section(income_i, balance_i)
-        balance = read_section(balance_i, len(rows))
-
-    if not balance["periods"] or not income["periods"]:
-        raise ValueError("KAP donem bilgileri okunamadi")
-
-    return {
-        "balance_sheet": balance,
-        "income_statement": income,
+    result = {
+        "ticker": ticker,
+        "period": latest,
+        "source": "Is Yatirim public MaliTablo API",
+        "source_url": API_URL,
+        "currency": "TRY",
+        "financial_group": group,
+        "net_income": ni_ttm,
+        "equity": equity_value,
+        "total_assets": period_value(assets, latest),
+        "operating_cash_flow": ocf_ttm,
+        "capex": capex,
+        "short_term_debt": period_value(short_debt, latest),
+        "long_term_debt": period_value(long_debt, latest),
+        "cash": period_value(cash, latest),
+        "eps": eps,
+        "eps_method": eps_method if eps is not None else None,
+        "book_value_per_share": book_value_per_share,
+        "paid_in_capital": paid_capital,
+        "raw_item_count": len(rows),
     }
 
-
-def isyatirim_check(session, ticker):
-    today = date.today()
-    periods = [
-        (today.year, 9),
-        (today.year, 6),
-        (today.year, 3),
-        (today.year - 1, 12),
+    required = [
+        "net_income", "equity", "total_assets",
+        "operating_cash_flow", "capex",
+        "short_term_debt", "long_term_debt", "cash",
     ]
+    result["missing_fields"] = [
+        key for key in required if result[key] is None
+    ]
+    result["data_status"] = (
+        "COMPLETE" if not result["missing_fields"] else "PARTIAL"
+    )
 
-    last_error = None
-
-    for group in ("XI_29", "UFRS"):
-        params = {
-            "companyCode": ticker,
-            "exchange": "TRY",
-            "financialGroup": group,
-        }
-
-        for i, (year, month) in enumerate(periods, 1):
-            params[f"year{i}"] = year
-            params[f"period{i}"] = month
-
-        try:
-            response = session.get(
-                ISY_URL,
-                params=params,
-                headers={
-                    "Accept": "application/json, text/plain, */*",
-                    "Referer": "https://www.isyatirim.com.tr/",
-                },
-                timeout=(8, 25),
-            )
-            response.raise_for_status()
-
-            payload = response.json()
-            items = payload.get("value") if isinstance(payload, dict) else None
-
-            if not isinstance(items, list):
-                raise ValueError("JSON value listesi bulunamadi")
-
-            if not items:
-                last_error = f"{group}: bos veri"
-                continue
-
-            samples = [
-                str(x.get("itemDescTr") or x.get("itemDescEng") or "")
-                for x in items[:8] if isinstance(x, dict)
-            ]
-
-            return {
-                "status": "OK",
-                "http": response.status_code,
-                "group": group,
-                "periods_requested": [
-                    f"{y}/{m:02d}" for y, m in periods
-                ],
-                "item_count": len(items),
-                "sample_items": samples,
-                "url": response.url,
-            }
-
-        except Exception as exc:
-            last_error = f"{group}: {type(exc).__name__}: {exc}"
-
-    raise RuntimeError(last_error or "Is Yatirim verisi alinamadi")
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--market", default="data/market.json")
-    parser.add_argument(
-        "--output", default="data/fundamentals.json"
-    )
-    parser.add_argument("--limit", type=int, default=3)
+    parser.add_argument("--output", default="data/fundamentals.json")
+    parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--diagnose", action="store_true")
     args = parser.parse_args()
 
-    if not args.diagnose:
-        print("Kaynak testi icin --diagnose kullanin.")
-        return 2
-
     market_path = ROOT / args.market
+    output_path = ROOT / args.output
+
     if not market_path.exists():
-        print("HATA: market.json bulunamadi")
+        print("HATA: market.json bulunamadı")
         return 1
 
     market = json.loads(market_path.read_text(encoding="utf-8"))
-
     tickers = list(dict.fromkeys(
         str(row.get("ticker", "")).strip().upper()
         for row in market.get("records", [])
         if isinstance(row, dict) and row.get("ticker")
-    ))[:max(1, args.limit)]
+    ))
 
-    if not tickers:
-        print("HATA: Hisse kodu bulunamadi")
-        return 1
+    if args.limit > 0:
+        tickers = tickers[:args.limit]
 
     session = requests.Session()
     session.headers.update(HEADERS)
 
-    report = {
-        "checked_at": date.today().isoformat(),
-        "mode": "SOURCE_DIAGNOSTICS_ONLY",
-        "financial_data_written": False,
-        "kap_directory": {},
+    output = {
+        "as_of": date.today().isoformat(),
+        "source": "IS_YATIRIM_PUBLIC_MALITABLO_API",
         "companies": {},
+        "summary": {
+            "requested": len(tickers),
+            "success": 0,
+            "partial": 0,
+            "failed": 0,
+        },
     }
 
-    print("KAP sirket listesi test ediliyor...")
-
-    try:
-        response = session.get(KAP_LIST, timeout=(10, 35))
-        response.raise_for_status()
-        directory = kap_directory(response.text)
-
-        if len(directory) < 100:
-            raise ValueError(
-                f"Sirket listesi eksik: {len(directory)} kod"
-            )
-
-        report["kap_directory"] = {
-            "status": "OK",
-            "http": response.status_code,
-            "company_count": len(directory),
-        }
-        print("KAP sirket listesi OK:", len(directory))
-
-    except Exception as exc:
-        directory = {}
-        report["kap_directory"] = {
-            "status": "ERROR",
-            "error": f"{type(exc).__name__}: {exc}",
-        }
-        print("KAP liste HATA:", type(exc).__name__, str(exc))
-
-    kap_ok = 0
-    isy_ok = 0
-
-    for ticker in tickers:
-        print(f"\n--- {ticker} ---")
-        company = {}
-
-        entry = directory.get(ticker)
-
-        if entry:
-            try:
-                time.sleep(1.5)
-                response = session.get(
-                    entry["url"],
-                    headers={"Referer": KAP_LIST},
-                    timeout=(10, 35),
-                )
-                response.raise_for_status()
-
-                parsed = kap_financial_check(response.text)
-
-                company["kap_financials"] = {
-                    "status": "OK",
-                    "http": response.status_code,
-                    "title": entry["title"],
-                    "url": entry["url"],
-                    **parsed,
-                }
-                kap_ok += 1
-                print(
-                    "KAP finansal tablo OK:",
-                    parsed["balance_sheet"]["periods"],
-                    parsed["income_statement"]["periods"],
-                )
-
-            except Exception as exc:
-                company["kap_financials"] = {
-                    "status": "ERROR",
-                    "error": f"{type(exc).__name__}: {exc}",
-                }
-                print("KAP finansal HATA:", type(exc).__name__, str(exc))
-
-        else:
-            company["kap_financials"] = {
-                "status": "NOT_FOUND",
-                "error": "KAP sirket eslesmesi bulunamadi",
-            }
-            print("KAP sirket eslesmesi yok")
+    for index, ticker in enumerate(tickers, 1):
+        print(f"[{index}/{len(tickers)}] {ticker}", flush=True)
 
         try:
-            data = isyatirim_check(session, ticker)
-            company["isyatirim_malitablo"] = data
-            isy_ok += 1
+            periods, group = company_periods(session, ticker)
+            rows = fetch_all_rows(session, ticker, group, periods)
+
+            if not rows:
+                raise RuntimeError("Finansal tablo satırı gelmedi")
+
+            company = extract_company(ticker, rows, periods, group)
+            output["companies"][ticker] = company
+
+            if company["data_status"] == "COMPLETE":
+                output["summary"]["success"] += 1
+            else:
+                output["summary"]["partial"] += 1
+
             print(
-                "Is Yatirim OK:",
-                data["group"],
-                "kalem:",
-                data["item_count"],
+                company["data_status"],
+                "dönem:", company["period"],
+                "eksik:", company["missing_fields"],
+                flush=True,
             )
 
         except Exception as exc:
-            company["isyatirim_malitablo"] = {
-                "status": "ERROR",
+            output["companies"][ticker] = {
+                "ticker": ticker,
+                "data_status": "ERROR",
                 "error": f"{type(exc).__name__}: {exc}",
             }
-            print("Is Yatirim HATA:", type(exc).__name__, str(exc))
+            output["summary"]["failed"] += 1
+            print("HATA:", ticker, str(exc), flush=True)
 
-        report["companies"][ticker] = company
+        time.sleep(0.35)
 
-    report["summary"] = {
-        "tested": len(tickers),
-        "kap_success": kap_ok,
-        "isyatirim_success": isy_ok,
-        "financial_data_written": False,
-    }
+        # Her 25 hissede bir ara kayıt: işlem kesilirse veri kaybolmasın.
+        if index % 25 == 0:
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            output_path.write_text(
+                json.dumps(output, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
 
-    output = ROOT / "data/source_diagnostics.json"
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(
-        json.dumps(report, ensure_ascii=False, indent=2),
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
+        json.dumps(output, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
 
-    # Eski motorun eksik veriyle yanlis karar vermesini engelle.
-    fundamentals = {
-        "as_of": None,
-        "source": "NOT_CONNECTED_YET",
-        "companies": {},
-    }
-    fundamentals_path = ROOT / args.output
-    fundamentals_path.parent.mkdir(parents=True, exist_ok=True)
-    fundamentals_path.write_text(
-        json.dumps(fundamentals, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-
-    print("\nTEST SONUCU")
-    print(json.dumps(report["summary"], ensure_ascii=False))
-    print("Rapor:", output)
+    print("\nTOPLAM SONUÇ")
+    print(json.dumps(output["summary"], ensure_ascii=False, indent=2))
+    print("Dosya:", output_path)
     return 0
 
 
