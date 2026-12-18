@@ -78,6 +78,7 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <nav>
 <button class="active" data-tab="overview">Genel Bakış</button>
 <button data-tab="proscan">PRO Tarama Masası</button>
+<button data-tab="techscan">Yapay Zekâ Teknik Tarama</button>
 <button data-tab="quality">1 · Kalite</button>
 <button data-tab="value">2 · Gerçek Değer</button>
 <button data-tab="timing">3 · Zamanlama</button>
@@ -140,6 +141,19 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <input id="proSearch" placeholder="Tarama içinde hisse ara…" style="max-width:240px"></div>
 <div class="notice">Bileşik puan: kalite %35 + zamanlama %30 + risk dayanıklılığı %35. Eksik motor puanı olan hisseye puan verilmez. AKD/takas henüz bağlı değil ve puana katılmaz.</div>
 <div class="tablewrap"><table><thead><tr><th>Hisse</th><th>PRO puan</th><th>Kalite</th><th>Zamanlama</th><th>Risk dayanıklılığı</th><th>Adil değer iskonto %</th><th>Motor kararı</th><th>Veri durumu</th></tr></thead><tbody id="proRows"><tr><td colspan="8">Analiz bekleniyor…</td></tr></tbody></table></div>
+</div></section>
+
+<section id="techscan"><div class="panel">
+<h2>Yapay Zekâ Destekli Teknik Değerlendirme</h2>
+<p class="muted small">Otomatik formasyon ve teknik sinyal tarayıcısı · 2 yıllık günlük OHLCV mumları üzerinde kural tabanlı tarama. Bu sürüm harici bir üretken yapay zekâ modeli kullanmaz; tespit edilen koşulları ve hesaplama gerekçelerini açıklar.</p>
+<div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="stat"><small>Taranan hisse</small><strong id="techScanned">—</strong></div><div class="stat"><small>Yükseliş adayı</small><strong id="techBull" class="good">—</strong></div><div class="stat"><small>Düşüş uyarısı</small><strong id="techBear" class="bad">—</strong></div><div class="stat"><small>Formasyon bulunan</small><strong id="techPattern">—</strong></div></div>
+<div class="actions"><button class="btn primary" id="runTechScan">Tüm evreni tara</button>
+<select id="techFilter" style="max-width:210px"><option value="ALL">Tüm sinyaller</option><option value="BULL">Yükseliş sinyalleri</option><option value="BEAR">Düşüş sinyalleri</option><option value="PATTERN">Mum formasyonu olanlar</option><option value="BREAKOUT">Kırılım olanlar</option></select>
+<select id="techSort" style="max-width:190px"><option value="strength">Sinyal gücü</option><option value="rsi">RSI düşükten yükseğe</option><option value="volume">Hacim oranı</option></select></div>
+<p id="techScanStatus" class="muted small">Tarama henüz çalıştırılmadı. Butona bastığında kayıtlı günlük mumlar analiz edilir.</p>
+<div class="tablewrap"><table><thead><tr><th>Hisse</th><th>Son mum</th><th>Teknik puan</th><th>Sinyal</th><th>Mum formasyonu</th><th>Trend / kırılım</th><th>RSI 14</th><th>MACD hist.</th><th>Hacim / 20g</th><th>Gerekçe</th></tr></thead><tbody id="techScanRows"><tr><td colspan="10">Tarama bekleniyor.</td></tr></tbody></table></div>
+<p class="muted small">Not: Sinyaller günlük mum kapanışına dayanır. Gün içi canlı sinyal değildir. Formasyonlar olasılıksal teknik işaretlerdir; tek başına alım-satım kararı oluşturmaz. Yeterli geçmiş mumu olmayan hisseler puanlanmaz.</p>
 </div></section>
 <section id="quality">
 <div class="panel">
@@ -460,6 +474,84 @@ function renderProScan(){
 document.getElementById("proFilter").addEventListener("change",renderProScan);
 document.getElementById("proSort").addEventListener("change",renderProScan);
 document.getElementById("proSearch").addEventListener("input",renderProScan);
+
+
+let techScanResults=[];
+function scanTechOne(ticker,raw){
+ if(!Array.isArray(raw)||raw.length<55)return null;
+ const a=raw.filter(x=>Array.isArray(x)&&x.length>=6&&x.slice(0,5).every(v=>Number.isFinite(Number(v)))).map(x=>({ts:Number(x[0]),o:Number(x[1]),h:Number(x[2]),l:Number(x[3]),c:Number(x[4]),v:Number(x[5])||0}));
+ if(a.length<55)return null;
+ const n=a.length,last=a[n-1],prev=a[n-2],cl=a.map(x=>x.c),vol=a.map(x=>x.v);
+ const avg=(arr)=>arr.reduce((s,v)=>s+v,0)/arr.length;
+ const ema=(vals,p)=>{let z=vals[0],k=2/(p+1);for(let i=1;i<vals.length;i++)z=vals[i]*k+z*(1-k);return z;};
+ const e20=ema(cl.slice(-Math.min(120,n)),20),e50=ema(cl.slice(-Math.min(180,n)),50);
+ const e20prev=ema(cl.slice(-Math.min(121,n-1),-1),20),e50prev=ema(cl.slice(-Math.min(181,n-1),-1),50);
+ const changes=cl.slice(1).map((v,i)=>v-cl[i]),g=changes.slice(-14).reduce((s,v)=>s+Math.max(v,0),0)/14,l=changes.slice(-14).reduce((s,v)=>s+Math.max(-v,0),0)/14;
+ const rsi=l===0?100:100-100/(1+g/l);
+ const e12=ema(cl.slice(-100),12),e26=ema(cl.slice(-100),26),macd=e12-e26;
+ const macdLine=cl.slice(-40).map((_,i)=>ema(cl.slice(-40,i-40||undefined),12)-ema(cl.slice(-40,i-40||undefined),26));
+ // Calculate a stable MACD histogram from the full close series.
+ const emaSeries=(v,p)=>{const out=[],k=2/(p+1);let z=v[0];out.push(z);for(let i=1;i<v.length;i++){z=v[i]*k+z*(1-k);out.push(z);}return out;};
+ const fast=emaSeries(cl,12),slow=emaSeries(cl,26),ml=cl.map((_,i)=>fast[i]-slow[i]),ms=emaSeries(ml,9),hist=ml[n-1]-ms[n-1],prevHist=ml[n-2]-ms[n-2];
+ const body=Math.abs(last.c-last.o),range=Math.max(last.h-last.l,1e-9),upper=last.h-Math.max(last.o,last.c),lower=Math.min(last.o,last.c)-last.l;
+ const prevBody=Math.abs(prev.c-prev.o);
+ let patterns=[];
+ if(last.c>last.o&&prev.c<prev.o&&last.o<=prev.c&&last.c>=prev.o&&body>prevBody*.8)patterns.push("Boğa yutan");
+ if(last.c<last.o&&prev.c>prev.o&&last.o>=prev.c&&last.c<=prev.o&&body>prevBody*.8)patterns.push("Ayı yutan");
+ if(body/range<.12)patterns.push("Doji");
+ if(lower>=body*2&&upper<=body*.8&&body/range<.4)patterns.push("Çekiç");
+ if(upper>=body*2&&lower<=body*.8&&body/range<.4)patterns.push("Asılan adam / yıldız");
+ const prev2=a[n-3],p2body=Math.abs(prev2.c-prev2.o);
+ if(prev2.c<prev2.o&&prev.c<prev2.c&&last.c>last.o&&last.c>(prev2.o+prev2.c)/2)patterns.push("Sabah yıldızı benzeri");
+ if(prev2.c>prev2.o&&prev.c>prev2.c&&last.c<last.o&&last.c<(prev2.o+prev2.c)/2)patterns.push("Akşam yıldızı benzeri");
+ const prior=a.slice(-21,-1),res=Math.max(...prior.map(x=>x.h)),sup=Math.min(...prior.map(x=>x.l));
+ const breakout=last.c>res,breakdown=last.c<sup;
+ const volAvg=avg(vol.slice(-21,-1)),volRatio=volAvg>0?last.v/volAvg:null;
+ let score=0,reasons=[];
+ if(last.c>e20){score++;reasons.push("Kapanış EMA20 üzerinde");}else{score--;reasons.push("Kapanış EMA20 altında");}
+ if(e20>e50){score++;reasons.push("EMA20 > EMA50");}else{score--;reasons.push("EMA20 < EMA50");}
+ if(hist>0){score++;reasons.push("MACD histogram pozitif");}else{score--;reasons.push("MACD histogram negatif");}
+ if(hist>prevHist){score++;reasons.push("MACD momentumu artıyor");}else if(hist<prevHist){score--;reasons.push("MACD momentumu zayıflıyor");}
+ if(rsi>=50&&rsi<=68){score++;reasons.push("RSI pozitif bölgede");}else if(rsi<35){score++;reasons.push("RSI aşırı satıma yakın");}else if(rsi>75){score-=2;reasons.push("RSI aşırı alım riski");}else if(rsi<45){score--;reasons.push("RSI zayıf");}
+ if(breakout){score+=2;reasons.push("20 günlük tepe yukarı kırıldı");}
+ if(breakdown){score-=2;reasons.push("20 günlük dip aşağı kırıldı");}
+ if(volRatio!==null&&volRatio>=1.5&&(breakout||breakdown)){score+=breakout?1:-1;reasons.push("Kırılımda yüksek hacim");}
+ if(patterns.some(x=>["Boğa yutan","Çekiç","Sabah yıldızı benzeri"].includes(x)))score++;
+ if(patterns.some(x=>["Ayı yutan","Asılan adam / yıldız","Akşam yıldızı benzeri"].includes(x)))score--;
+ const signal=score>=4?"GÜÇLÜ YÜKSELİŞ":score>=2?"YÜKSELİŞ ADAYI":score<=-4?"GÜÇLÜ DÜŞÜŞ":score<=-2?"DÜŞÜŞ UYARISI":"NÖTR / KARMA";
+ const direction=score>=2?"BULL":score<=-2?"BEAR":"NEUTRAL";
+ return {ticker,date:new Date(last.ts*1000).toISOString().slice(0,10),price:last.c,score,signal,direction,patterns,trend:last.c>e20&&e20>e50?"Yükselen EMA trendi":last.c<e20&&e20<e50?"Düşen EMA trendi":"Karışık trend",breakout,breakdown,rsi,hist,volRatio,reasons};
+}
+async function runTechnicalScan(){
+ const status=document.getElementById("techScanStatus"),body=document.getElementById("techScanRows");
+ status.textContent="Tarihsel mum verileri yükleniyor…";body.innerHTML='<tr><td colspan="10">Veri yükleniyor…</td></tr>';
+ try{
+  if(!historyCache){if(!historyPromise)historyPromise=fetch("./data/history.json?ts="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("history.json HTTP "+r.status);return r.json();});historyCache=await historyPromise;}
+  const source=historyCache.records||{},keys=Object.keys(source);
+  techScanResults=keys.map(k=>scanTechOne(k,source[k])).filter(Boolean);
+  document.getElementById("techScanned").textContent=techScanResults.length;
+  document.getElementById("techBull").textContent=techScanResults.filter(x=>x.direction==="BULL").length;
+  document.getElementById("techBear").textContent=techScanResults.filter(x=>x.direction==="BEAR").length;
+  document.getElementById("techPattern").textContent=techScanResults.filter(x=>x.patterns.length).length;
+  status.textContent=techScanResults.length+" hisse tarandı · Mum verisi: "+(historyCache.generated_at||"—")+" · Kaynak: "+(historyCache.source||"—")+" · Günlük kapanış verisi.";
+  renderTechnicalScan();
+ }catch(e){status.textContent="Tarama hatası: "+e.message;body.innerHTML='<tr><td colspan="10">Tarihsel veri okunamadı.</td></tr>';}
+}
+function renderTechnicalScan(){
+ const f=document.getElementById("techFilter").value,s=document.getElementById("techSort").value;
+ let rows=techScanResults.filter(x=>f==="ALL"||(f==="BULL"&&x.direction==="BULL")||(f==="BEAR"&&x.direction==="BEAR")||(f==="PATTERN"&&x.patterns.length)||(f==="BREAKOUT"&&(x.breakout||x.breakdown)));
+ rows.sort((a,b)=>s==="rsi"?a.rsi-b.rsi:s==="volume"?(b.volRatio??0)-(a.volRatio??0):b.score-a.score);
+ document.getElementById("techScanRows").innerHTML=rows.map(x=>{
+ const cls=x.direction==="BULL"?"good":x.direction==="BEAR"?"bad":"";
+ const pat=x.patterns.join(", ")||"Belirgin formasyon yok";
+ const trend=x.breakout?"20g direnç kırılımı":x.breakdown?"20g destek kırılımı":x.trend;
+ return '<tr class="stock-row" data-tech-ticker="'+esc(x.ticker)+'"><td><b>'+esc(x.ticker)+'</b></td><td>'+esc(x.date)+'</td><td>'+x.score+'/8</td><td class="'+cls+'"><b>'+esc(x.signal)+'</b></td><td>'+esc(pat)+'</td><td>'+esc(trend)+'</td><td>'+fmt(x.rsi)+'</td><td>'+fmt(x.hist)+'</td><td>'+(x.volRatio===null?"—":fmt(x.volRatio)+"x")+'</td><td title="'+esc(x.reasons.join(" · "))+'">'+esc(x.reasons.join(" · "))+'</td></tr>';
+ }).join("")||'<tr><td colspan="10">Bu filtrede sonuç yok.</td></tr>';
+}
+document.getElementById("runTechScan").addEventListener("click",runTechnicalScan);
+document.getElementById("techFilter").addEventListener("change",renderTechnicalScan);
+document.getElementById("techSort").addEventListener("change",renderTechnicalScan);
+document.getElementById("techScanRows").addEventListener("click",e=>{const row=e.target.closest("tr[data-tech-ticker]");if(row)openStock(row.dataset.techTicker);});
 
 /* ANALİZ MOTORLARINI EKRANA BAĞLA */
 async function motorlariYukle(){
