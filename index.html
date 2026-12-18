@@ -485,11 +485,8 @@ function scanTechOne(ticker,raw){
  const avg=(arr)=>arr.reduce((s,v)=>s+v,0)/arr.length;
  const ema=(vals,p)=>{let z=vals[0],k=2/(p+1);for(let i=1;i<vals.length;i++)z=vals[i]*k+z*(1-k);return z;};
  const e20=ema(cl.slice(-Math.min(120,n)),20),e50=ema(cl.slice(-Math.min(180,n)),50);
- const e20prev=ema(cl.slice(-Math.min(121,n-1),-1),20),e50prev=ema(cl.slice(-Math.min(181,n-1),-1),50);
  const changes=cl.slice(1).map((v,i)=>v-cl[i]),g=changes.slice(-14).reduce((s,v)=>s+Math.max(v,0),0)/14,l=changes.slice(-14).reduce((s,v)=>s+Math.max(-v,0),0)/14;
  const rsi=l===0?100:100-100/(1+g/l);
- const e12=ema(cl.slice(-100),12),e26=ema(cl.slice(-100),26),macd=e12-e26;
- const macdLine=cl.slice(-40).map((_,i)=>ema(cl.slice(-40,i-40||undefined),12)-ema(cl.slice(-40,i-40||undefined),26));
  // Calculate a stable MACD histogram from the full close series.
  const emaSeries=(v,p)=>{const out=[],k=2/(p+1);let z=v[0];out.push(z);for(let i=1;i<v.length;i++){z=v[i]*k+z*(1-k);out.push(z);}return out;};
  const fast=emaSeries(cl,12),slow=emaSeries(cl,26),ml=cl.map((_,i)=>fast[i]-slow[i]),ms=emaSeries(ml,9),hist=ml[n-1]-ms[n-1],prevHist=ml[n-2]-ms[n-2];
@@ -501,7 +498,7 @@ function scanTechOne(ticker,raw){
  if(body/range<.12)patterns.push("Doji");
  if(lower>=body*2&&upper<=body*.8&&body/range<.4)patterns.push("Çekiç");
  if(upper>=body*2&&lower<=body*.8&&body/range<.4)patterns.push("Asılan adam / yıldız");
- const prev2=a[n-3],p2body=Math.abs(prev2.c-prev2.o);
+ const prev2=a[n-3];
  if(prev2.c<prev2.o&&prev.c<prev2.c&&last.c>last.o&&last.c>(prev2.o+prev2.c)/2)patterns.push("Sabah yıldızı benzeri");
  if(prev2.c>prev2.o&&prev.c>prev2.c&&last.c<last.o&&last.c<(prev2.o+prev2.c)/2)patterns.push("Akşam yıldızı benzeri");
  const prior=a.slice(-21,-1),res=Math.max(...prior.map(x=>x.h)),sup=Math.min(...prior.map(x=>x.l));
@@ -545,7 +542,7 @@ function renderTechnicalScan(){
  const cls=x.direction==="BULL"?"good":x.direction==="BEAR"?"bad":"";
  const pat=x.patterns.join(", ")||"Belirgin formasyon yok";
  const trend=x.breakout?"20g direnç kırılımı":x.breakdown?"20g destek kırılımı":x.trend;
- return '<tr class="stock-row" data-tech-ticker="'+esc(x.ticker)+'"><td><b>'+esc(x.ticker)+'</b></td><td>'+esc(x.date)+'</td><td>'+x.score+'/8</td><td class="'+cls+'"><b>'+esc(x.signal)+'</b></td><td>'+esc(pat)+'</td><td>'+esc(trend)+'</td><td>'+fmt(x.rsi)+'</td><td>'+fmt(x.hist)+'</td><td>'+(x.volRatio===null?"—":fmt(x.volRatio)+"x")+'</td><td title="'+esc(x.reasons.join(" · "))+'">'+esc(x.reasons.join(" · "))+'</td></tr>';
+ return '<tr class="stock-row" data-tech-ticker="'+esc(x.ticker)+'"><td><b>'+esc(x.ticker)+'</b></td><td>'+esc(x.date)+'</td><td>'+x.score+'</td><td class="'+cls+'"><b>'+esc(x.signal)+'</b></td><td>'+esc(pat)+'</td><td>'+esc(trend)+'</td><td>'+fmt(x.rsi)+'</td><td>'+fmt(x.hist)+'</td><td>'+(x.volRatio===null?"—":fmt(x.volRatio)+"x")+'</td><td title="'+esc(x.reasons.join(" · "))+'">'+esc(x.reasons.join(" · "))+'</td></tr>';
  }).join("")||'<tr><td colspan="10">Bu filtrede sonuç yok.</td></tr>';
 }
 document.getElementById("runTechScan").addEventListener("click",runTechnicalScan);
