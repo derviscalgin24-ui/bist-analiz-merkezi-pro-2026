@@ -121,7 +121,6 @@ def main():
 
     now = datetime.now(timezone.utc)
     payload.update({
-        "generated_at": now.isoformat(),
         "quote_generated_at": now.isoformat(),
         "quote_interval": "15m",
         "quote_source": "Yahoo Finance / yfinance intraday",
