@@ -12,6 +12,8 @@ source, interval, timestamp, age and fallback status.
 """
 import csv, io, json, sys, time
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 import requests
 import pandas as pd
@@ -93,7 +95,7 @@ def yahoo_chart_fallback(ticker,record,now):
     # Same Yahoo upstream, alternate HTTP route: transport redundancy, not
     # independent market-data provenance.
     url=f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}.IS"
-    r=SESSION.get(url,params={"range":"5d","interval":"15m","events":"div,splits"},timeout=20)
+    r=SESSION.get(url,params={"range":"5d","interval":"15m","events":"div,splits"},timeout=8)
     r.raise_for_status(); payload=r.json()
     result=payload.get("chart",{}).get("result") or []
     if not result:return False
@@ -168,18 +170,23 @@ def main():
     # Second route for only missing symbols. This is transport fallback within
     # the same Yahoo provider; explicitly labelled as such.
     missing=[t for t in tickers if not by[t].get("_quote_refreshed")]
-    for ticker in missing:
-        try:
-            if yahoo_chart_fallback(ticker,by[ticker],now):counts["yahoo_http_15m"]+=1
-        except Exception as exc: print("Yahoo HTTP fallback",ticker,str(exc)[:120])
-        time.sleep(.12)
+    def run_fallback(fn,ticker,label):
+        try: return ticker, bool(fn(ticker,by[ticker],now)), None
+        except Exception as exc: return ticker, False, str(exc)[:120]
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        futures=[pool.submit(run_fallback,yahoo_chart_fallback,t,"Yahoo HTTP") for t in missing]
+        for future in as_completed(futures):
+            ticker,ok,error=future.result()
+            if ok: counts["yahoo_http_15m"]+=1
+            elif error: print("Yahoo HTTP fallback",ticker,error)
     # Independent provider fallback: end-of-day quotes where available.
     missing=[t for t in tickers if not by[t].get("_quote_refreshed")]
-    for ticker in missing:
-        try:
-            if stooq_daily_fallback(ticker,by[ticker],now):counts["stooq_1d"]+=1
-        except Exception as exc: print("Stooq fallback",ticker,str(exc)[:120])
-        time.sleep(.12)
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        futures=[pool.submit(run_fallback,stooq_daily_fallback,t,"Stooq") for t in missing]
+        for future in as_completed(futures):
+            ticker,ok,error=future.result()
+            if ok: counts["stooq_1d"]+=1
+            elif error: print("Stooq fallback",ticker,error)
     for ticker in tickers:
         rec=by[ticker]
         if rec.get("_quote_refreshed"): continue
