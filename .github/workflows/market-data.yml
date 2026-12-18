@@ -1,45 +1,52 @@
-
-name: BIST Daily Market Data and PRO Analysis
+name: BIST Günlük Piyasa Verileri ve PRO Analizi
 
 on:
   workflow_dispatch:
     inputs:
       test_limit:
-        description: "Test için hisse sayısı. 10 = test, 0 = tüm hisseler"
+        description: "Test için hisse sayısı (10 = test, 0 = tüm hisseler)"
         required: true
         default: "0"
         type: string
+
   schedule:
     - cron: "30 16 * * 1-5"
 
 permissions:
   contents: write
 
+concurrency:
+  group: bist-daily-market-analysis
+  cancel-in-progress: false
+
 jobs:
   update-and-analyze:
+    name: Güncelle ve analiz et
     runs-on: ubuntu-latest
     timeout-minutes: 90
 
     steps:
-      - name: Repository checkout
+      - name: Depodan çıkış
         uses: actions/checkout@v4
 
-      - name: Python setup
+      - name: Python kurulumu
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
+      - name: Bağımlılıkları yükle
         run: |
           python -m pip install --upgrade pip
           pip install -r ingest/requirements-playwright.txt
           pip install pytest
 
+      - name: PRO motor testleri
+        run: pytest -q
 
-      - name: Collect market data
+      - name: Piyasa verilerini topla
         run: python ingest/update_market.py
 
-      - name: Test financial collector (limited)
+      - name: Sınırlı finansal veri testi
         if: github.event_name == 'workflow_dispatch' && inputs.test_limit != '0'
         run: |
           python ingest/update_fundamentals.py \
@@ -47,18 +54,18 @@ jobs:
             --output data/fundamentals-test.json \
             --limit "${{ inputs.test_limit }}"
 
-      - name: Collect historical candles
+      - name: Tarihi mum koleksiyonu
         if: github.event_name != 'workflow_dispatch' || inputs.test_limit == '0'
         run: python ingest/update_history.py
 
-      - name: Collect ALL financial data
+      - name: TÜM finansal verileri topla
         if: github.event_name != 'workflow_dispatch' || inputs.test_limit == '0'
         run: |
           python ingest/update_fundamentals.py \
             --market data/market.json \
             --output data/fundamentals.json
 
-            - name: Run five-motor analysis
+      - name: Beş motor analizini çalıştır
         if: github.event_name != 'workflow_dispatch' || inputs.test_limit == '0'
         run: |
           python engine.py \
@@ -66,11 +73,48 @@ jobs:
             --fundamentals data/fundamentals.json \
             --output data/analysis.json
 
-      - name: Save generated data
+      - name: Analiz sonuçlarını kontrol et
+        if: github.event_name != 'workflow_dispatch' || inputs.test_limit == '0'
+        run: |
+          python - <<'PY'
+          import json
+          from collections import Counter
+
+          with open("data/analysis.json", encoding="utf-8") as f:
+              data = json.load(f)
+
+          records = data.get("records", [])
+          decisions = Counter(
+              r.get("decision", "KARAR_YOK") for r in records
+          )
+
+          print("TOPLAM HISSE:", len(records))
+          print("KARAR DAGILIMI:")
+          for decision, count in sorted(decisions.items()):
+              print(f"{decision}: {count}")
+
+          print("ILK 10 KAYIT:")
+          for r in records[:10]:
+              print(
+                  r.get("ticker"),
+                  r.get("decision"),
+                  r.get("blockers"),
+                  r.get("quote_freshness")
+              )
+          PY
+
+      - name: Oluşturulan verileri kaydet
         if: (github.event_name != 'workflow_dispatch' || inputs.test_limit == '0') && success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market.json data/history.json data/fundamentals.json data/analysis.json
+
+          git add data/market.json
+          git add data/history.json
+          git add data/fundamentals.json
+          git add data/analysis.json
+
           git diff --cached --quiet || git commit -m "Update all BIST analysis data"
-          git push
+
+          git pull --rebase origin main
+          git push origin HEAD:main
