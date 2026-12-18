@@ -75,6 +75,11 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <div class="stat"><small>Eksik hisse</small><strong id="missing">—</strong></div>
 </div>
 
+<div class="panel" style="margin:12px 0;border:1px solid #347fb2;background:linear-gradient(120deg,#142d45,#121e30)">
+<div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+<div><h2 style="margin:0 0 5px">Yapay Zekâ Destekli Teknik Değerlendirme</h2><p class="muted small" style="margin:0">Otomatik Formasyon &amp; Teknik Sinyal Tarayıcısı · Günlük mumlarla tüm evren taraması</p></div>
+<button class="btn primary" id="launchTechScanner" style="font-weight:700">FORMASYON TARAMASINI AÇ →</button>
+</div></div>
 <nav>
 <button class="active" data-tab="overview">Genel Bakış</button>
 <button data-tab="proscan">PRO Tarama Masası</button>
@@ -546,6 +551,12 @@ function renderTechnicalScan(){
  }).join("")||'<tr><td colspan="10">Bu filtrede sonuç yok.</td></tr>';
 }
 document.getElementById("runTechScan").addEventListener("click",runTechnicalScan);
+document.getElementById("launchTechScanner").addEventListener("click",()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab==="techscan"));
+ document.querySelectorAll("section").forEach(x=>x.classList.toggle("active",x.id==="techscan"));
+ runTechnicalScan();
+ document.getElementById("techscan").scrollIntoView({behavior:"smooth",block:"start"});
+});
 document.getElementById("techFilter").addEventListener("change",renderTechnicalScan);
 document.getElementById("techSort").addEventListener("change",renderTechnicalScan);
 document.getElementById("techScanRows").addEventListener("click",e=>{const row=e.target.closest("tr[data-tech-ticker]");if(row)openStock(row.dataset.techTicker);});
