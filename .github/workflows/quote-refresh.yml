@@ -51,4 +51,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/market.json data/analysis.json
           git diff --cached --quiet || git commit -m "Refresh quotes and synchronize PRO analysis"
-          git push
+          # UI/code commits may land while the 600+ ticker refresh is running.
+          # Rebase the generated data commit onto the latest main before pushing.
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
