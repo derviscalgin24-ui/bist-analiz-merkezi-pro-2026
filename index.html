@@ -87,6 +87,7 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <button data-tab="techscan">Yapay Zekâ Teknik Tarama</button>
 <button data-tab="quality">1 · Kalite</button>
 <button data-tab="value">2 · Gerçek Değer</button>
+<button data-tab="owners">Fonlar · Analist · Yabancı</button>
 <button data-tab="timing">3 · Zamanlama</button>
 <button data-tab="risk">4 · Risk</button>
 <button data-tab="flow">5 · Kurum/Piyasa</button>
@@ -194,6 +195,18 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 </div>
 </section>
 
+<section id="owners"><div class="panel">
+<h2>Fon sahipliği · Analist hedefleri · Yabancı saklama</h2>
+<p class="muted small">Bu ekran üç farklı veriyi birbirinden ayırır: fonların açıklanan portföy pozisyonları, aracı kurumların yayımladığı hedef fiyatlar ve MKK yerli/yabancı saklama oranları. Rapor tarihi ile gösterilir; açıklanmamış yatırımcı isimleri tahmin edilmez.</p>
+<div class="notice">Şu an bu üç veri akışı uygulamaya bağlanmış değil. Boş veri dosyaları oluşturuldu; hisse veya fon ismi uydurulmayacak. MKK saklama verisi aracı kurum adıyla aynı şey değildir: yabancı saklamacı kuruluş üzerinden nihai fon/beneficial owner her zaman belirlenemez.</div>
+<div class="grid">
+<div class="panel"><h3>Analist hedef fiyatı</h3><p>Ortalama, en düşük/en yüksek hedef, kurum sayısı, AL/TUT/SAT dağılımı ve rapor tarihi.</p><p><a href="https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/Takip-Listesi.aspx" target="_blank" rel="noopener">İş Yatırım takip listesi ↗</a></p><p><a href="https://borsahedef.app/hisseler" target="_blank" rel="noopener">Borsa Hedef konsensüs ↗</a></p></div>
+<div class="panel"><h3>Hangi fonda var?</h3><p>Fon kodu/adı, hisse adedi veya portföy değeri, fon içindeki ağırlığı ve son rapor tarihi.</p><p><a href="https://www.tefas.gov.tr/" target="_blank" rel="noopener">TEFAS ↗</a></p><p><a href="https://www.kap.org.tr/" target="_blank" rel="noopener">KAP portföy raporları ↗</a></p></div>
+<div class="panel"><h3>Yabancı saklama</h3><p>Toplam yabancı oranı, dönemsel değişim ve açıklanmış saklamacı dağılımı. Saklamacı ismi nihai yatırımcı olarak etiketlenmez.</p><p><a href="https://www.mkk.com.tr/" target="_blank" rel="noopener">MKK ↗</a></p><p><a href="https://borsaistanbul.com/veriler/veri-yayini/veri-yayin-urunleri" target="_blank" rel="noopener">Borsa İstanbul veri ürünleri ↗</a></p></div>
+</div>
+<p id="ownerDataStatus" class="muted small">Veri dosyaları kontrol ediliyor…</p>
+<div class="tablewrap"><table><thead><tr><th>Hisse</th><th>Analist ort. hedef</th><th>Kurum sayısı</th><th>Fon sayısı</th><th>Fon pozisyon değeri</th><th>Yabancı saklama %</th><th>Rapor tarihi</th><th>Durum</th></tr></thead><tbody id="ownerRows"><tr><td colspan="8">Veri yükleniyor…</td></tr></tbody></table></div>
+</div></section>
 <section id="timing">
 <div class="panel">
 <h2>3 · Teknik zamanlama motoru</h2>
@@ -335,6 +348,35 @@ Fiyat ve teknik veriler gösterilir. Temel analiz sonuçları aşağıda ayrıca
 </p>`;
 
 const x=motorData.find(z=>z.ticker===ticker);
+const fundamental=window.fundamentalData?.companies?.[ticker]||{};
+const ownership=window.ownershipData?.records?.[ticker]||{};
+const targets=window.analystTargetData?.records?.[ticker]||{};
+const bvps=Number(fundamental.book_value_per_share);
+const pb=Number.isFinite(bvps)&&bvps>0?Number(s.price)/bvps:null;
+const fair=Number.isFinite(Number(targets.fair_value))?Number(targets.fair_value):null;
+const discount=fair!==null&&fair>0?(fair-Number(s.price))/fair*100:null;
+document.getElementById("detailBody").insertAdjacentHTML("beforeend",`
+<div class="panel" style="margin-top:12px"><h3>Gerçek değer ve ucuzluk / pahalılık kontrolü</h3>
+<div class="detail-grid">
+<div class="detail-item"><small>Defter değeri / pay</small><strong>${fmt(bvps)} TL</strong></div>
+<div class="detail-item"><small>Fiyat / defter değeri</small><strong>${pb===null?"—":fmt(pb)+"x"}</strong></div>
+<div class="detail-item"><small>Defter değerine göre prim/iskonto</small><strong>${pb===null?"—":fmt((Number(s.price)/bvps-1)*100)+"%"}</strong></div>
+<div class="detail-item"><small>Analist hedef fiyat ortalaması</small><strong>${fair===null?"Veri bağlı değil":fmt(fair)+" TL"}</strong></div>
+<div class="detail-item"><small>Analist hedefe göre potansiyel</small><strong>${discount===null?"—":fmt((fair/Number(s.price)-1)*100)+"%"}</strong></div>
+<div class="detail-item"><small>Adil değer iskontosu</small><strong>${discount===null?"Hesaplanamadı":fmt(discount)+"%"}</strong></div>
+</div>
+<p class="muted small">Defter değeri İş Yatırım 2026/09 finansal tablosundan alınmıştır. PD/DD yalnızca defter değerine göre çarpandır; tek başına gerçek eder veya ucuzluk hükmü değildir. Sektör medyanı, normalize edilmiş HBK/FCF ve doğrulanmış hedef fiyat verisi olmadan adil değer üretilmez.</p>
+<h3>Fonlar ve yabancı sahiplik</h3>
+<div class="detail-grid">
+<div class="detail-item"><small>Hisseyi taşıyan fon sayısı</small><strong>${ownership.fund_count??"Veri bağlı değil"}</strong></div>
+<div class="detail-item"><small>Fon toplam pozisyonu</small><strong>${ownership.total_position_value?fmt(ownership.total_position_value)+" TL":"—"}</strong></div>
+<div class="detail-item"><small>Yabancı saklama oranı</small><strong>${ownership.foreign_custody_pct!=null?fmt(ownership.foreign_custody_pct)+"%":"Veri bağlı değil"}</strong></div>
+<div class="detail-item"><small>Açıklanmış saklamacı</small><strong>${Array.isArray(ownership.custodians)&&ownership.custodians.length?esc(ownership.custodians.join(", ")):"Veri bağlı değil"}</strong></div>
+<div class="detail-item"><small>Analist kurum sayısı</small><strong>${targets.analyst_count??"Veri bağlı değil"}</strong></div>
+<div class="detail-item"><small>Son rapor tarihi</small><strong>${esc(targets.as_of||ownership.as_of||"—")}</strong></div>
+</div>
+<p class="muted small">Fon portföy raporları açıklama tarihine aittir; gün içi pozisyon değildir. MKK yabancı saklama oranı, nihai yabancı fon veya yatırımcı isimlerini her zaman göstermez.</p></div>`);
+
 if(x){
 const m=x.motors||{};
 document.getElementById("detailBody").insertAdjacentHTML("beforeend",`
@@ -612,17 +654,31 @@ document.getElementById("techSort").addEventListener("change",renderTechnicalSca
 document.getElementById("techScanRows").addEventListener("click",e=>{const row=e.target.closest("tr[data-tech-ticker]");if(row)openStock(row.dataset.techTicker);});
 
 /* ANALİZ MOTORLARINI EKRANA BAĞLA */
+async function loadOwnershipTable(){
+ const body=document.getElementById("ownerRows"),status=document.getElementById("ownerDataStatus");
+ try{
+ const [a,o]=await Promise.all([fetch("./data/analyst_targets.json?x="+Date.now()),fetch("./data/ownership.json?x="+Date.now())]);
+ const at=a.ok?await a.json():{records:{}},ow=o.ok?await o.json():{records:{}};
+ const tickers=new Set([...Object.keys(at.records||{}),...Object.keys(ow.records||{})]);
+ const rows=[...tickers].map(t=>({t,a:at.records?.[t]||{},o:ow.records?.[t]||{}}));
+ body.innerHTML=rows.map(x=>'<tr><td><b>'+esc(x.t)+'</b></td><td>'+(valid(x.a.average_target)?fmt(x.a.average_target):"—")+'</td><td>'+(x.a.analyst_count??"—")+'</td><td>'+(x.o.fund_count??"—")+'</td><td>'+(valid(x.o.total_position_value)?fmt(x.o.total_position_value):"—")+'</td><td>'+(valid(x.o.foreign_custody_pct)?fmt(x.o.foreign_custody_pct)+"%":"—")+'</td><td>'+esc(x.a.as_of||x.o.as_of||"—")+'</td><td>Kaynaklı kayıt</td></tr>').join("")||'<tr><td colspan="8">Henüz doğrulanmış kayıt yok; veri uydurulmadı.</td></tr>';
+ status.textContent="Analist veri tarihi: "+(at.as_of||"bağlı değil")+" · Fon/yabancı veri tarihi: "+(ow.as_of||"bağlı değil")+" · Kaynaklar bağlandıkça tablo otomatik dolar.";
+ }catch(e){status.textContent="Sahiplik/analist dosyaları okunamadı: "+e.message;body.innerHTML='<tr><td colspan="8">Veri yüklenemedi.</td></tr>';}
+}
 async function motorlariYukle(){
 setAnalysisStatus("Analiz dosyaları yükleniyor…");
 try{
-const [a,f]=await Promise.all([
+const [a,f,at,ow]=await Promise.all([
 fetch("./data/analysis.json?x="+Date.now(),{cache:"no-store"}),
-fetch("./data/fundamentals.json?x="+Date.now(),{cache:"no-store"})
+fetch("./data/fundamentals.json?x="+Date.now(),{cache:"no-store"}),
+fetch("./data/analyst_targets.json?x="+Date.now(),{cache:"no-store"}),
+fetch("./data/ownership.json?x="+Date.now(),{cache:"no-store"})
 ]);
 if(!a.ok)throw Error("analysis.json HTTP "+a.status);
 if(!f.ok)throw Error("fundamentals.json HTTP "+f.status);
 const analiz=await a.json();
 const temel=await f.json();
+window.fundamentalData=temel;window.analystTargetData=at.ok?await at.json():{records:{}};window.ownershipData=ow.ok?await ow.json():{records:{}};
 motorData=analiz.records||[];
 if(!motorData.length)throw Error("Analiz kaydı bulunamadı.");
 
@@ -659,6 +715,7 @@ document.querySelectorAll("[data-motor-ticker]").forEach(row=>{
 row.addEventListener("click",()=>openStock(row.dataset.motorTicker));
 });
 renderProScan();renderSignalCenter();
+loadOwnershipTable();
 setAnalysisStatus("Analiz bağlantısı başarılı · "+motorData.length+" hisse · PRO Tarama ve Sinyal Merkezi hazır.");
 }catch(e){
 setAnalysisStatus("Analiz bağlantı hatası: "+e.message);
