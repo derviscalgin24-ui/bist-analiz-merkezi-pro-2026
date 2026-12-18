@@ -56,6 +56,7 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 .detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
+<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"><\/script>
 </head>
 <body>
 <header>
@@ -245,7 +246,10 @@ const item=(label,value,suffix="")=>`
 <div class="detail-item"><small>${label}</small><strong>${fmt(value)}${suffix}</strong></div>`;
 
 document.getElementById("detailBody").innerHTML=`
-<div class="panel" style="margin:12px 0"><h3>Fiyat grafiği · Günlük mum</h3><p class="muted small">Kaynak: data/history.json · 2 yıllık günlük OHLCV. EMA20/EMA50 ve son 60 günlük aralık gösterilir.</p><div id="chartStatus" class="muted small">Grafik verisi yükleniyor…</div><div id="priceChart" style="width:100%;overflow:hidden"></div></div>
+<div class="panel" style="margin:12px 0"><h3>Fiyat grafiği · Günlük mum</h3><p class="muted small">Kaynak: data/history.json · 2 yıllık günlük OHLCV. EMA20/EMA50 ve son 60 günlük aralık gösterilir.</p><div class="actions chart-controls">
+<button class="btn" data-range="63">3 Ay</button><button class="btn" data-range="126">6 Ay</button><button class="btn primary" data-range="252">1 Yıl</button><button class="btn" data-range="504">2 Yıl</button>
+<button class="btn" id="toggleEma">EMA 20/50</button><button class="btn" id="toggleBB">Bollinger</button><button class="btn" id="toggleVolume">Hacim</button>
+</div><div id="chartStatus" class="muted small">Grafik verisi yükleniyor…</div><div id="priceChart" style="width:100%;height:430px;overflow:hidden"></div><h3>RSI 14</h3><div id="rsiChart" style="width:100%;height:150px"></div><h3>MACD 12/26/9</h3><div id="macdChart" style="width:100%;height:170px"></div><div id="signalSummary" class="result muted"></div></div>
 <div class="detail-grid">
 ${item("Son fiyat",s.price," TL")}
 ${item("Günlük değişim",s.change_pct,"%")}
@@ -306,33 +310,49 @@ function ema(values,period){
  values.forEach(v=>{prev=prev===null?v:v*k+prev*(1-k);out.push(prev);});
  return out;
 }
+let activeTicker=null,chartRange=252,showEma=true,showBB=true,showVolume=true,chartObjects=[];
+function sma(values,period){return values.map((_,i)=>i+1<period?null:values.slice(i+1-period,i+1).reduce((a,b)=>a+b,0)/period);}
+function stddev(values,period,means){return values.map((_,i)=>{if(i+1<period)return null;const a=values.slice(i+1-period,i+1),m=means[i];return Math.sqrt(a.reduce((z,v)=>z+(v-m)**2,0)/period);});}
+function rsiSeries(values,period=14){let out=Array(values.length).fill(null),gain=0,loss=0;if(values.length<=period)return out;for(let i=1;i<=period;i++){const d=values[i]-values[i-1];gain+=Math.max(0,d);loss+=Math.max(0,-d);}let ag=gain/period,al=loss/period;out[period]=al===0?100:100-100/(1+ag/al);for(let i=period+1;i<values.length;i++){const d=values[i]-values[i-1];ag=(ag*(period-1)+Math.max(0,d))/period;al=(al*(period-1)+Math.max(0,-d))/period;out[i]=al===0?100:100-100/(1+ag/al);}return out;}
+function macdSeries(values){const a=ema(values,12),b=ema(values,26),line=values.map((_,i)=>a[i]-b[i]),sig=ema(line,9);return {line,signal:sig,hist:line.map((v,i)=>v-sig[i])};}
+function chartBase(el,height){return LightweightCharts.createChart(el,{width:el.clientWidth,height,layout:{background:{color:"#0b1524"},textColor:"#9eb0c7"},grid:{vertLines:{color:"#1b2a3d"},horzLines:{color:"#1b2a3d"}},rightPriceScale:{borderColor:"#263951"},timeScale:{borderColor:"#263951",timeVisible:false},crosshair:{mode:LightweightCharts.CrosshairMode.Normal}});}
+function clearCharts(){chartObjects.forEach(c=>{try{c.remove();}catch(e){}});chartObjects=[];["priceChart","rsiChart","macdChart"].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML="";});}
+function drawIndicatorSvg(host,values,dates,color,min,max,referenceLines=[]){const w=900,h=130,p=8,lo=min??Math.min(...values.filter(Number.isFinite)),hi=max??Math.max(...values.filter(Number.isFinite)),span=(hi-lo)||1;let d="";values.forEach((v,i)=>{if(!Number.isFinite(v))return;const x=p+i*(w-2*p)/Math.max(1,values.length-1),y=h-p-(v-lo)/span*(h-2*p);d+=(d?" L":"M")+x.toFixed(1)+" "+y.toFixed(1);});let svg='<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:130px;background:#0b1524;border-radius:8px">';referenceLines.forEach(v=>{const y=h-p-(v-lo)/span*(h-2*p);svg+='<line x1="0" y1="'+y+'" x2="'+w+'" y2="'+y+'" stroke="#56677c" stroke-dasharray="4 4"/>';});svg+='<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2"/></svg>';host.innerHTML=svg;}
 async function loadAndDrawChart(ticker){
- const status=document.getElementById("chartStatus"),host=document.getElementById("priceChart");
- if(!status||!host)return;
+ const status=document.getElementById("chartStatus"),host=document.getElementById("priceChart");if(!status||!host)return;activeTicker=ticker;
  try{
-  if(!historyCache){
-   if(!historyPromise)historyPromise=fetch("./data/history.json?ts="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("history.json HTTP "+r.status);return r.json();});
-   historyCache=await historyPromise;
-  }
-  const raw=historyCache.records?.[ticker];
-  if(!Array.isArray(raw)||raw.length<20)throw Error("Bu hisse için yeterli günlük mum verisi yok.");
-  const candles=raw.slice(-100),closes=candles.map(x=>Number(x[4])),highs=candles.map(x=>Number(x[2])),lows=candles.map(x=>Number(x[3]));
-  const e20=ema(closes,20),e50=ema(closes,50);
-  const min=Math.min(...lows),max=Math.max(...highs),span=(max-min)||1;
-  const W=920,H=370,L=54,R=18,T=18,B=270,V=330;
-  const y=p=>T+(max-p)/span*(B-T),step=(W-L-R)/candles.length,body=Math.max(2,step*.58);
-  const maxVol=Math.max(1,...candles.map(x=>Number(x[5])||0));
-  let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+ticker+' günlük mum ve hacim grafiği" style="width:100%;height:auto;background:#0b1524;border-radius:10px">';
-  for(let i=0;i<5;i++){const yy=T+i*(B-T)/4,price=max-i*span/4;svg+='<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="#263951"/><text x="4" y="'+(yy+4)+'" fill="#9eb0c7" font-size="11">'+price.toFixed(2)+'</text>';}
-  const support=Math.min(...lows.slice(-60)),resistance=Math.max(...highs.slice(-60));
-  svg+='<line x1="'+L+'" y1="'+y(support)+'" x2="'+(W-R)+'" y2="'+y(support)+'" stroke="#27c28a" stroke-dasharray="5 4"/><text x="'+(W-R-4)+'" y="'+(y(support)-5)+'" text-anchor="end" fill="#27c28a" font-size="11">60g dip '+support.toFixed(2)+'</text>';
-  svg+='<line x1="'+L+'" y1="'+y(resistance)+'" x2="'+(W-R)+'" y2="'+y(resistance)+'" stroke="#ff6677" stroke-dasharray="5 4"/><text x="'+(W-R-4)+'" y="'+(y(resistance)-5)+'" text-anchor="end" fill="#ff6677" font-size="11">60g tepe '+resistance.toFixed(2)+'</text>';
-  candles.forEach((c,i)=>{const x=L+i*step+step/2,o=Number(c[1]),h=Number(c[2]),l=Number(c[3]),cl=Number(c[4]),up=cl>=o,col=up?"#27c28a":"#ff6677";svg+='<line x1="'+x+'" y1="'+y(h)+'" x2="'+x+'" y2="'+y(l)+'" stroke="'+col+'" stroke-width="1.3"/><rect x="'+(x-body/2)+'" y="'+Math.min(y(o),y(cl))+'" width="'+body+'" height="'+Math.max(1,Math.abs(y(o)-y(cl)))+'" fill="'+col+'"/><rect x="'+(x-body/2)+'" y="'+(V-(Number(c[5]||0)/maxVol)*42)+'" width="'+body+'" height="'+((Number(c[5]||0)/maxVol)*42)+'" fill="'+col+'" opacity=".45"/>';});
-  const path=arr=>arr.map((v,i)=>(i?"L":"M")+(L+i*step+step/2).toFixed(1)+","+y(v).toFixed(1)).join(" ");
-  svg+='<path d="'+path(e20)+'" fill="none" stroke="#f3c969" stroke-width="2"/><path d="'+path(e50)+'" fill="none" stroke="#72b7ff" stroke-width="2"/>';
-  svg+='<text x="'+L+'" y="355" fill="#f3c969" font-size="12">EMA20</text><text x="'+(L+65)+'" y="355" fill="#72b7ff" font-size="12">EMA50</text><text x="'+(L+130)+'" y="355" fill="#27c28a" font-size="12">Hacim</text></svg>';
-  host.innerHTML=svg;
-  status.textContent=candles.length+' günlük mum · '+new Date(candles[0][0]*1000).toLocaleDateString("tr-TR")+' – '+new Date(candles[candles.length-1][0]*1000).toLocaleDateString("tr-TR")+' · 60 günlük gözlenen dip/tepe';
+  if(!window.LightweightCharts)throw Error("Grafik kütüphanesi yüklenemedi; internet bağlantısını kontrol et.");
+  if(!historyCache){if(!historyPromise)historyPromise=fetch("./data/history.json?ts="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("history.json HTTP "+r.status);return r.json();});historyCache=await historyPromise;}
+  const raw=historyCache.records?.[ticker];if(!Array.isArray(raw)||raw.length<35)throw Error("Bu hisse için en az 35 günlük mum verisi yok.");
+  const all=raw.filter(x=>x.length>=6&&Number.isFinite(Number(x[0]))).map(x=>({time:Number(x[0]),open:+x[1],high:+x[2],low:+x[3],close:+x[4],volume:+x[5]||0}));
+  const candles=all.slice(-chartRange),closes=all.map(x=>x.close),e20=ema(closes,20),e50=ema(closes,50),mid=sma(closes,20),sd=stddev(closes,20,mid),rsi=rsiSeries(closes),mc=macdSeries(closes);
+  const from=all.length-candles.length,cut=a=>a.slice(from),fmtLine=(arr)=>candles.map((c,i)=>({time:c.time,value:arr[from+i]})).filter(x=>Number.isFinite(x.value));
+  clearCharts();
+  const pc=chartBase(host,430),cs=pc.addCandlestickSeries({upColor:"#27c28a",downColor:"#ff6677",borderUpColor:"#27c28a",borderDownColor:"#ff6677",wickUpColor:"#27c28a",wickDownColor:"#ff6677"});
+  cs.setData(candles.map(c=>({time:c.time,open:c.open,high:c.high,low:c.low,close:c.close})));
+  const vol=pc.addHistogramSeries({priceFormat:{type:"volume"},priceScaleId:"",scaleMargins:{top:.82,bottom:0}});vol.setData(candles.map(c=>({time:c.time,value:c.volume,color:c.close>=c.open?"rgba(39,194,138,.42)":"rgba(255,102,119,.42)"})));vol.applyOptions({visible:showVolume});
+  const ema20=pc.addLineSeries({color:"#f3c969",lineWidth:2,priceLineVisible:false,lastValueVisible:true});ema20.setData(fmtLine(e20));ema20.applyOptions({visible:showEma});
+  const ema50=pc.addLineSeries({color:"#72b7ff",lineWidth:2,priceLineVisible:false,lastValueVisible:true});ema50.setData(fmtLine(e50));ema50.applyOptions({visible:showEma});
+  const bbU=pc.addLineSeries({color:"rgba(168,140,255,.9)",lineWidth:1,priceLineVisible:false,lastValueVisible:false});bbU.setData(fmtLine(mid.map((v,i)=>v===null||sd[i]===null?null:v+2*sd[i])));bbU.applyOptions({visible:showBB});
+  const bbL=pc.addLineSeries({color:"rgba(168,140,255,.9)",lineWidth:1,priceLineVisible:false,lastValueVisible:false});bbL.setData(fmtLine(mid.map((v,i)=>v===null||sd[i]===null?null:v-2*sd[i])));bbL.applyOptions({visible:showBB});
+  const bbM=pc.addLineSeries({color:"rgba(168,140,255,.45)",lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false});bbM.setData(fmtLine(mid));bbM.applyOptions({visible:showBB});
+  const support=Math.min(...candles.slice(-60).map(c=>c.low)),resistance=Math.max(...candles.slice(-60).map(c=>c.high));
+  cs.createPriceLine({price:support,color:"#27c28a",lineWidth:1,lineStyle:2,axisLabelVisible:true,title:"Destek"});
+  cs.createPriceLine({price:resistance,color:"#ff6677",lineWidth:1,lineStyle:2,axisLabelVisible:true,title:"Direnç"});
+  const markers=[];for(let i=Math.max(26,from);i<all.length;i++){const crossUp=e20[i]>e50[i]&&e20[i-1]<=e50[i-1],crossDown=e20[i]<e50[i]&&e20[i-1]>=e50[i-1],buy=crossUp&&mc.hist[i]>0&&rsi[i]<70,sell=crossDown&&(mc.hist[i]<0||rsi[i]>70);if(buy)markers.push({time:all[i].time,position:"belowBar",color:"#27c28a",shape:"arrowUp",text:"AL"});if(sell)markers.push({time:all[i].time,position:"aboveBar",color:"#ff6677",shape:"arrowDown",text:"SAT"});}
+  cs.setMarkers(markers);
+  const rh=document.getElementById("rsiChart"),rc=chartBase(rh,150),rs=rc.addLineSeries({color:"#d6a7ff",lineWidth:2,priceLineVisible:false});rs.setData(fmtLine(rsi));rc.applyOptions({rightPriceScale:{scaleMargins:{top:.12,bottom:.12}}});rs.createPriceLine({price:70,color:"#ff6677",lineStyle:2,title:"70"});rs.createPriceLine({price:30,color:"#27c28a",lineStyle:2,title:"30"});
+  const mh=document.getElementById("macdChart"),mcChart=chartBase(mh,170),ml=mcChart.addLineSeries({color:"#72b7ff",lineWidth:2,priceLineVisible:false}),ms=mcChart.addLineSeries({color:"#f3c969",lineWidth:2,priceLineVisible:false}),mhist=mcChart.addHistogramSeries({priceLineVisible:false});ml.setData(fmtLine(mc.line));ms.setData(fmtLine(mc.signal));mhist.setData(candles.map((c,i)=>({time:c.time,value:mc.hist[from+i],color:mc.hist[from+i]>=0?"rgba(39,194,138,.65)":"rgba(255,102,119,.65)"})));
+  const charts=[pc,rc,mcChart];chartObjects=charts;let syncing=false;charts.forEach(a=>a.timeScale().subscribeVisibleLogicalRangeChange(range=>{if(!range||syncing)return;syncing=true;charts.forEach(b=>{if(b!==a)try{b.timeScale().setVisibleLogicalRange(range);}catch(e){}});syncing=false;}));pc.timeScale().fitContent();const visible=pc.timeScale().getVisibleLogicalRange();if(visible){rc.timeScale().setVisibleLogicalRange(visible);mcChart.timeScale().setVisibleLogicalRange(visible);}
+  status.textContent=candles.length+" günlük mum · "+new Date(candles[0].time*1000).toLocaleDateString("tr-TR")+" – "+new Date(candles[candles.length-1].time*1000).toLocaleDateString("tr-TR")+" · Grafiği parmakla sürükle, yakınlaştırmak için sıkıştır.";
+  const last=all.length-1,atr=all.slice(-15).reduce((a,c,i,arr)=>{const prev=arr[i-1]||all[all.length-16];return a+Math.max(c.high-c.low,Math.abs(c.high-prev.close),Math.abs(c.low-prev.close));},0)/14;
+  const sig=markers.filter(x=>x.time>=candles[0].time);document.getElementById("signalSummary").innerHTML="<b>Son teknik durum:</b> RSI "+(Number.isFinite(rsi[last])?rsi[last].toFixed(1):"—")+" · MACD "+mc.line[last].toFixed(3)+" · ATR14 "+atr.toFixed(2)+" TL · Destek "+support.toFixed(2)+" TL · Direnç "+resistance.toFixed(2)+" TL<br><b>Grafikte görünen sinyaller:</b> "+sig.length+" (EMA20/50 kesişimi + MACD histogram ve RSI filtresi). Son sinyal: "+(sig.length?(sig[sig.length-1].text+" · "+new Date(sig[sig.length-1].time*1000).toLocaleDateString("tr-TR")):"Seçilen aralıkta yok")+".";
+  document.querySelectorAll("[data-range]").forEach(b=>{b.classList.toggle("primary",Number(b.dataset.range)===chartRange);b.onclick=()=>{chartRange=Number(b.dataset.range);loadAndDrawChart(activeTicker);};});
+  document.getElementById("toggleEma").onclick=()=>{showEma=!showEma;loadAndDrawChart(activeTicker);};
+  document.getElementById("toggleBB").onclick=()=>{showBB=!showBB;loadAndDrawChart(activeTicker);};
+  document.getElementById("toggleVolume").onclick=()=>{showVolume=!showVolume;loadAndDrawChart(activeTicker);};
+  document.getElementById("toggleEma").classList.toggle("primary",showEma);document.getElementById("toggleBB").classList.toggle("primary",showBB);document.getElementById("toggleVolume").classList.toggle("primary",showVolume);
+  window.addEventListener("resize",()=>{chartObjects.forEach((c,i)=>{const el=document.getElementById(["priceChart","rsiChart","macdChart"][i]);if(el)c.applyOptions({width:el.clientWidth});});},{once:true});
  }catch(e){status.textContent="Grafik yüklenemedi: "+e.message;}
 }
 
