@@ -197,7 +197,7 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 </main>
 
 <script>
-let stocks=[],meta={},motorData=[];
+let stocks=[],meta={},motorData=[],historyCache=null,historyPromise=null;
 
 const fmt=v=>{
 if(v===null||v===undefined||v==="")return "—";
@@ -245,6 +245,7 @@ const item=(label,value,suffix="")=>`
 <div class="detail-item"><small>${label}</small><strong>${fmt(value)}${suffix}</strong></div>`;
 
 document.getElementById("detailBody").innerHTML=`
+<div class="panel" style="margin:12px 0"><h3>Fiyat grafiği · Günlük mum</h3><p class="muted small">Kaynak: data/history.json · 2 yıllık günlük OHLCV. EMA20/EMA50 ve son 60 günlük aralık gösterilir.</p><div id="chartStatus" class="muted small">Grafik verisi yükleniyor…</div><div id="priceChart" style="width:100%;overflow:hidden"></div></div>
 <div class="detail-grid">
 ${item("Son fiyat",s.price," TL")}
 ${item("Günlük değişim",s.change_pct,"%")}
@@ -284,17 +285,57 @@ document.getElementById("detailBody").insertAdjacentHTML("beforeend",`
 <h3>Motor sonuçları</h3>
 <div class="detail-grid">
 <div class="detail-item"><small>Kalite</small><strong>${fmt(m.quality?.score)}/100</strong></div>
-<div class="detail-item"><small>Tahmini değer</small><strong>${fmt(m.valuation?.fair_value)} TL</strong></div>
+<div class="detail-item"><small>Adil değer tahmini</small><strong>${fmt(m.valuation?.fair_value)} TL</strong></div>
+<div class="detail-item"><small>Alt / üst senaryo</small><strong>${fmt(m.valuation?.range_low)} / ${fmt(m.valuation?.range_high)} TL</strong></div>
+<div class="detail-item"><small>İskonto / potansiyel</small><strong>${fmt(m.valuation?.discount_pct)}% / ${fmt(m.valuation?.upside_pct)}%</strong></div>
 <div class="detail-item"><small>Potansiyel</small><strong>${fmt(m.valuation?.upside_pct)}%</strong></div>
 <div class="detail-item"><small>Zamanlama</small><strong>${fmt(m.timing?.score)}/100</strong></div>
 <div class="detail-item"><small>Risk</small><strong>${fmt(m.risk?.score)}/100</strong></div>
 <div class="detail-item"><small>Kurum akışı</small><strong>VERİ YOK</strong></div>
 </div>
-<p class="small muted">Analiz kararı: ${esc(x.decision)} · ${esc((x.blockers||[]).join(" · "))}</p>`);
+<p class="small muted">Analiz kararı: ${esc(x.decision)} · ${esc((x.blockers||[]).join(" · "))}</p><p class="small muted">Değerleme yöntemi: ${esc(m.valuation?.method||"Hesaplanamadı")} · HBK kaynağı: ${esc(m.valuation?.eps_source||"Doğrulanmış HBK yok")} · Referans F/K kaynağı: ${esc(m.valuation?.reference_pe_source||"Kaynaklı referans F/K yok")}</p><p class="small muted">Kalite gerekçeleri: ${esc((m.quality?.reasons||[]).join(" · "))}<br>Risk gerekçeleri: ${esc((m.risk?.reasons||[]).join(" · "))}</p>`);
 }
 box.style.display="block";
 box.scrollIntoView({behavior:"smooth",block:"start"});
+loadAndDrawChart(ticker);
 }
+
+
+function ema(values,period){
+ const out=[]; const k=2/(period+1); let prev=null;
+ values.forEach(v=>{prev=prev===null?v:v*k+prev*(1-k);out.push(prev);});
+ return out;
+}
+async function loadAndDrawChart(ticker){
+ const status=document.getElementById("chartStatus"),host=document.getElementById("priceChart");
+ if(!status||!host)return;
+ try{
+  if(!historyCache){
+   if(!historyPromise)historyPromise=fetch("./data/history.json?ts="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("history.json HTTP "+r.status);return r.json();});
+   historyCache=await historyPromise;
+  }
+  const raw=historyCache.records?.[ticker];
+  if(!Array.isArray(raw)||raw.length<20)throw Error("Bu hisse için yeterli günlük mum verisi yok.");
+  const candles=raw.slice(-100),closes=candles.map(x=>Number(x[4])),highs=candles.map(x=>Number(x[2])),lows=candles.map(x=>Number(x[3]));
+  const e20=ema(closes,20),e50=ema(closes,50);
+  const min=Math.min(...lows),max=Math.max(...highs),span=(max-min)||1;
+  const W=920,H=370,L=54,R=18,T=18,B=270,V=330;
+  const y=p=>T+(max-p)/span*(B-T),step=(W-L-R)/candles.length,body=Math.max(2,step*.58);
+  const maxVol=Math.max(1,...candles.map(x=>Number(x[5])||0));
+  let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+ticker+' günlük mum ve hacim grafiği" style="width:100%;height:auto;background:#0b1524;border-radius:10px">';
+  for(let i=0;i<5;i++){const yy=T+i*(B-T)/4,price=max-i*span/4;svg+='<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="#263951"/><text x="4" y="'+(yy+4)+'" fill="#9eb0c7" font-size="11">'+price.toFixed(2)+'</text>';}
+  const support=Math.min(...lows.slice(-60)),resistance=Math.max(...highs.slice(-60));
+  svg+='<line x1="'+L+'" y1="'+y(support)+'" x2="'+(W-R)+'" y2="'+y(support)+'" stroke="#27c28a" stroke-dasharray="5 4"/><text x="'+(W-R-4)+'" y="'+(y(support)-5)+'" text-anchor="end" fill="#27c28a" font-size="11">60g dip '+support.toFixed(2)+'</text>';
+  svg+='<line x1="'+L+'" y1="'+y(resistance)+'" x2="'+(W-R)+'" y2="'+y(resistance)+'" stroke="#ff6677" stroke-dasharray="5 4"/><text x="'+(W-R-4)+'" y="'+(y(resistance)-5)+'" text-anchor="end" fill="#ff6677" font-size="11">60g tepe '+resistance.toFixed(2)+'</text>';
+  candles.forEach((c,i)=>{const x=L+i*step+step/2,o=Number(c[1]),h=Number(c[2]),l=Number(c[3]),cl=Number(c[4]),up=cl>=o,col=up?"#27c28a":"#ff6677";svg+='<line x1="'+x+'" y1="'+y(h)+'" x2="'+x+'" y2="'+y(l)+'" stroke="'+col+'" stroke-width="1.3"/><rect x="'+(x-body/2)+'" y="'+Math.min(y(o),y(cl))+'" width="'+body+'" height="'+Math.max(1,Math.abs(y(o)-y(cl)))+'" fill="'+col+'"/><rect x="'+(x-body/2)+'" y="'+(V-(Number(c[5]||0)/maxVol)*42)+'" width="'+body+'" height="'+((Number(c[5]||0)/maxVol)*42)+'" fill="'+col+'" opacity=".45"/>';});
+  const path=arr=>arr.map((v,i)=>(i?"L":"M")+(L+i*step+step/2).toFixed(1)+","+y(v).toFixed(1)).join(" ");
+  svg+='<path d="'+path(e20)+'" fill="none" stroke="#f3c969" stroke-width="2"/><path d="'+path(e50)+'" fill="none" stroke="#72b7ff" stroke-width="2"/>';
+  svg+='<text x="'+L+'" y="355" fill="#f3c969" font-size="12">EMA20</text><text x="'+(L+65)+'" y="355" fill="#72b7ff" font-size="12">EMA50</text><text x="'+(L+130)+'" y="355" fill="#27c28a" font-size="12">Hacim</text></svg>';
+  host.innerHTML=svg;
+  status.textContent=candles.length+' günlük mum · '+new Date(candles[0][0]*1000).toLocaleDateString("tr-TR")+' – '+new Date(candles[candles.length-1][0]*1000).toLocaleDateString("tr-TR")+' · 60 günlük gözlenen dip/tepe';
+ }catch(e){status.textContent="Grafik yüklenemedi: "+e.message;}
+}
+
 
 async function loadMarket(){
 const box=document.getElementById("status");
