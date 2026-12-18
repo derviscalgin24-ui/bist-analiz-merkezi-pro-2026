@@ -191,7 +191,7 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <section id="value">
 <div class="panel">
 <h2>2 · Gerçek değer hesaplama</h2>
-<div class="notice">Değerleme, HBK × referans F/K tahminidir; kesin hedef fiyat değildir.</div>
+<div class="notice">Model; doğrulanmış HBK varsa kaynaklı referans F/K kullanır. Aksi durumda pozitif kârlı BIST şirketlerinin aynı 9 aylık dönemden hesaplanan medyan F/K çarpanını ve açıkça tahmini olarak işaretlenen yıllıklandırılmış HBK vekilini kullanır. Düşük güvenli tahminler sektör farkı, mevsimsellik ve tek seferlik kâr nedeniyle kesin hedef fiyat değildir; zarar eden veya yetersiz verili şirkete değer uydurulmaz.</div>
 <div id="valueBody"></div>
 </div>
 </section>
@@ -815,8 +815,8 @@ kalite.map(x=>satir(x,[x.ticker,x.motors.quality.score+"/100",fmt(x.motors.quali
 
 const deger=motorData.filter(x=>x.motors?.valuation?.fair_value!=null).sort((a,b)=>(b.motors.valuation.upside_pct??-999)-(a.motors.valuation.upside_pct??-999));
 tablo("valueBody","Gerçek değer motoru","HBK × referans F/K tahminidir; kesin hedef fiyat değildir.",
-["Hisse","Fiyat","Tahmini değer","Alt senaryo","Üst senaryo","Potansiyel %"],
-deger.map(x=>satir(x,[x.ticker,fmt(x.price),fmt(x.motors.valuation.fair_value),fmt(x.motors.valuation.range_low),fmt(x.motors.valuation.range_high),fmt(x.motors.valuation.upside_pct)])).join(""));
+["Hisse","Fiyat","Model değeri","Alt senaryo","Üst senaryo","Potansiyel %","Güven","Yöntem"],
+deger.map(x=>satir(x,[x.ticker,fmt(x.price),fmt(x.motors.valuation.fair_value),fmt(x.motors.valuation.range_low),fmt(x.motors.valuation.range_high),fmt(x.motors.valuation.upside_pct),esc(x.motors.valuation.confidence||"—"),esc(x.motors.valuation.method||"—")])).join(""));
 
 const risk=motorData.filter(x=>x.motors?.risk?.score!=null).sort((a,b)=>b.motors.risk.score-a.motors.risk.score);
 tablo("riskBody","Risk kontrol motoru","Modelin hesapladığı risk puanı ve gerekçeler.",
