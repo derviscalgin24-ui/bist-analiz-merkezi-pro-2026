@@ -6,7 +6,8 @@ from __future__ import annotations
 import argparse
 import json
 import math
-from datetime import date, datetime, timezone
+from datetime import date, datetime, time, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 
@@ -296,7 +297,16 @@ def risk_motor(record, fundamentals):
     }
 
 
-def analyze(market, fundamentals):
+def bist_session_open(now_utc=None):
+    """Approximate BIST equity continuous session; official holidays are not modeled."""
+    now_utc = now_utc or datetime.now(timezone.utc)
+    if now_utc.tzinfo is None:
+        now_utc = now_utc.replace(tzinfo=timezone.utc)
+    local = now_utc.astimezone(ZoneInfo("Europe/Istanbul"))
+    return local.weekday() < 5 and time(10, 0) <= local.time().replace(tzinfo=None) <= time(18, 10)
+
+
+def analyze(market, fundamentals, now_utc=None):
     companies = fundamentals.get("companies", {})
     if not isinstance(companies, dict):
         companies = {}
@@ -344,12 +354,25 @@ def analyze(market, fundamentals):
             blockers.append("Fiyat verisinin kaynağı/gecikme durumu doğrulanamadı")
 
         quote_age = num(record.get("quote_age_minutes"))
-        if record.get("quote_interval") == "15m" and quote_age is not None and quote_age > 240:
-            blockers.append("15 dakikalık fiyat akışı 4 saatten eski")
+        quote_is_stale = (
+            record.get("quote_interval") == "15m"
+            and quote_age is not None
+            and quote_age > 240
+        )
+        session_open = bist_session_open(now_utc)
+        quote_freshness = (
+            "GECIKMIS_SEANS_ICI" if quote_is_stale and session_open
+            else "SEANS_DISI_SON_FIYAT" if quote_is_stale
+            else "GUNCEL"
+        )
+        if quote_is_stale and session_open:
+            blockers.append("Seans açıkken 15 dakikalık fiyat akışı 4 saatten eski")
 
         try:
-            price_date = date.fromisoformat(str(record.get("as_of"))[:10])
-            age = (date.today() - price_date).days
+            reference_now = now_utc or datetime.now(timezone.utc)
+            if reference_now.tzinfo is None:
+                reference_now = reference_now.replace(tzinfo=timezone.utc)
+            age = (reference_now.date() - date.fromisoformat(str(record.get("as_of"))[:10])).days
             if age < 0 or age > 5:
                 blockers.append("Fiyat verisi 5 takvim gününden eski veya tarih hatalı")
         except (TypeError, ValueError):
@@ -359,6 +382,9 @@ def analyze(market, fundamentals):
             decision = "VERI_BEKLE"
         elif quality["score"] < 45 or risk["score"] < 30:
             decision = "UZAK_DUR"
+        elif quote_is_stale:
+            # Outside the session, stale quotes cannot trigger an actionable signal.
+            decision = "IZLE_BEKLE"
         elif (
             valuation.get("discount_pct") is not None
             and valuation["discount_pct"] >= 30
@@ -380,6 +406,7 @@ def analyze(market, fundamentals):
             "as_of": record.get("as_of"),
             "decision": decision,
             "blockers": blockers,
+            "quote_freshness": quote_freshness,
             "motors": {
                 "quality": quality,
                 "valuation": valuation,
