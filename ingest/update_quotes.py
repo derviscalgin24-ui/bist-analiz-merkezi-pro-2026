@@ -32,6 +32,22 @@ def to_utc(value):
 def quote_age(stamp,now):
     return max(0,round((now-stamp).total_seconds()/60,1))
 
+def bist_session_open(now):
+    local=now.astimezone(ZoneInfo("Europe/Istanbul"))
+    return local.weekday()<5 and (local.hour,local.minute)>=(10,0) and (local.hour,local.minute)<(18,10)
+
+def intraday_bar_is_usable(stamp,now):
+    age=quote_age(stamp,now)
+    if age>45:
+        return False
+    if bist_session_open(now):
+        local_now=now.astimezone(ZoneInfo("Europe/Istanbul")).date()
+        local_stamp=stamp.astimezone(ZoneInfo("Europe/Istanbul")).date()
+        if local_stamp!=local_now:
+            return False
+    return True
+
+
 def valid_price(value):
     try:
         v=float(value)
@@ -55,7 +71,7 @@ def accept_intraday(record,frame,now):
     if frame is None or len(frame)<2:return False
     stamp=to_utc(frame.index[-1]); age=quote_age(stamp,now)
     price=float(frame["Close"].iloc[-1])
-    if not valid_price(price) or age>24*60:return False
+    if not valid_price(price) or not intraday_bar_is_usable(stamp,now):return False
     last_day=frame.index[-1].date()
     today=frame[frame.index.date==last_day]
     prev=frame[frame.index.date<last_day]
@@ -88,7 +104,7 @@ def yahoo_chart_fallback(ticker,record,now):
     if len(valid)<2:return False
     ix=valid[-1]; stamp=datetime.fromtimestamp(stamps[ix],timezone.utc)
     age=quote_age(stamp,now)
-    if age>24*60:return False
+    if not intraday_bar_is_usable(stamp,now):return False
     prior=[i for i in valid if datetime.fromtimestamp(stamps[i],timezone.utc).date()<stamp.date()]
     if not prior:return False
     prev=float(closes[prior[-1]]); price=float(closes[ix])
