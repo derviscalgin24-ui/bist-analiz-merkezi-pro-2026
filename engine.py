@@ -330,8 +330,9 @@ def analyze(market, fundamentals, now_utc=None):
         )
         if quote_is_stale and session_open:
             blockers.append("Seans açıkken 15 dakikalık fiyat akışı 4 saatten eski")
-        elif quote_is_stale:
-            blockers.append("Fiyat 15 dakikalık akıştan değil; yalnızca gün sonu/yedek veya eski veri var")
+        # Outside the BIST session, a previous-session close is valid context
+        # for analysis but cannot trigger a buy/sell signal. Keep it as a
+        # freshness label, not a hard data blocker.
 
         try:
             reference_now = now_utc or datetime.now(timezone.utc)
