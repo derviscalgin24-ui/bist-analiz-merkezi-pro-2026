@@ -62,6 +62,7 @@ def accept_intraday(record,frame,now):
     if prev.empty:return False
     prev_close=float(prev["Close"].iloc[-1])
     if not valid_price(prev_close):return False
+    record["_quote_refreshed"]=True
     record.update({"price":round(price,4),"previous_close":round(prev_close,4),
       "change_pct":round((price/prev_close-1)*100,3),
       "volume":int(pd.to_numeric(today.get("Volume",0),errors="coerce").fillna(0).sum()),
@@ -93,6 +94,7 @@ def yahoo_chart_fallback(ticker,record,now):
     prev=float(closes[prior[-1]]); price=float(closes[ix])
     if not valid_price(prev):return False
     dayvol=sum(int(v or 0) for i,v in enumerate(volumes) if i<len(stamps) and datetime.fromtimestamp(stamps[i],timezone.utc).date()==stamp.date())
+    record["_quote_refreshed"]=True
     record.update({"price":round(price,4),"previous_close":round(prev,4),
       "change_pct":round((price/prev-1)*100,3),"volume":dayvol,
       "as_of":stamp.date().isoformat(),"quote_time":stamp.isoformat(),
@@ -116,6 +118,7 @@ def stooq_daily_fallback(ticker,record,now):
     stamp=datetime.strptime(row["Date"],"%Y-%m-%d").replace(tzinfo=timezone.utc)
     price=float(row["Close"]); previous=float(prev["Close"])
     if not valid_price(previous):return False
+    record["_quote_refreshed"]=True
     record.update({"price":round(price,4),"previous_close":round(previous,4),
       "change_pct":round((price/previous-1)*100,3),"volume":int(float(row.get("Volume") or 0)),
       "as_of":row["Date"],"quote_time":stamp.isoformat(),"quote_age_minutes":quote_age(stamp,now),
@@ -129,6 +132,7 @@ def main():
     records=payload.get("records",[])
     if len(records)<200:raise RuntimeError(f"Market evreni eksik: {len(records)}")
     by={x["ticker"]:x for x in records if x.get("ticker")}
+    for rec in by.values(): rec["_quote_refreshed"]=False
     tickers=sorted(by); now=datetime.now(timezone.utc)
     counts={"yfinance_15m":0,"yahoo_http_15m":0,"stooq_1d":0,"stale_preserved":0}
     errors=[]
@@ -147,14 +151,14 @@ def main():
         time.sleep(.7)
     # Second route for only missing symbols. This is transport fallback within
     # the same Yahoo provider; explicitly labelled as such.
-    missing=[t for t in tickers if by[t].get("quote_status")!="DELAYED_INTRADAY"]
+    missing=[t for t in tickers if not by[t].get("_quote_refreshed")]
     for ticker in missing:
         try:
             if yahoo_chart_fallback(ticker,by[ticker],now):counts["yahoo_http_15m"]+=1
         except Exception as exc: print("Yahoo HTTP fallback",ticker,str(exc)[:120])
         time.sleep(.12)
     # Independent provider fallback: end-of-day quotes where available.
-    missing=[t for t in tickers if by[t].get("quote_status") not in ("DELAYED_INTRADAY","DELAYED_EOD_FALLBACK")]
+    missing=[t for t in tickers if not by[t].get("_quote_refreshed")]
     for ticker in missing:
         try:
             if stooq_daily_fallback(ticker,by[ticker],now):counts["stooq_1d"]+=1
@@ -162,14 +166,14 @@ def main():
         time.sleep(.12)
     for ticker in tickers:
         rec=by[ticker]
-        if rec.get("quote_status")=="DELAYED_INTRADAY":continue
-        if rec.get("quote_status")=="DELAYED_EOD_FALLBACK":continue
+        if rec.get("_quote_refreshed"): continue
         counts["stale_preserved"]+=1
         rec["quote_status"]="STALE_LAST_KNOWN"
         rec["quote_source"]=rec.get("quote_source") or "Önceki kayıt (yenilenemedi)"
         rec["quote_age_minutes"]=quote_age(to_utc(rec["quote_time"]),now) if rec.get("quote_time") else None
         errors.append(ticker)
     updated=counts["yfinance_15m"]+counts["yahoo_http_15m"]+counts["stooq_1d"]
+    for rec in records: rec.pop("_quote_refreshed",None)
     payload.update({"quote_generated_at":now.isoformat(),"quote_interval":"mixed",
       "quote_source":"Multi-provider: Yahoo Finance 15m + Stooq daily fallback",
       "quote_provider_counts":counts,"quote_updated_count":updated,
