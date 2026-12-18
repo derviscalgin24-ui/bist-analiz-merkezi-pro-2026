@@ -163,94 +163,54 @@ def quality_motor(fundamentals):
     }
 
 
-def valuation_motor(record, fundamentals):
-    price = num(record.get("price"))
+def market_valuation_multiples(market, companies):
+    multiples = []
+    for record in market.get('records', []):
+        f = companies.get(record.get('ticker')) or {}
+        price, income, capital = num(record.get('price')), num(f.get('net_income')), num(f.get('paid_in_capital'))
+        if not all(v is not None and v > 0 for v in (price, income, capital)):
+            continue
+        if not str(f.get('period') or '').endswith('-09-30'):
+            continue
+        eps_proxy = income / capital * (4 / 3)
+        pe = price / eps_proxy if eps_proxy > 0 else None
+        if pe is not None and 1.0 <= pe <= 50.0:
+            multiples.append(pe)
+    if len(multiples) < 30:
+        return {'status':'REFERENCE_SAMPLE_TOO_SMALL','sample_count':len(multiples)}
+    multiples.sort()
+    def q(p):
+        pos=(len(multiples)-1)*p; lo=int(math.floor(pos)); hi=int(math.ceil(pos))
+        return multiples[lo] if lo==hi else multiples[lo]*(hi-pos)+multiples[hi]*(pos-lo)
+    return {'status':'CALCULATED_BIST_WIDE','sample_count':len(multiples),'p25':round(q(.25),3),'median':round(q(.5),3),'p75':round(q(.75),3),'period':'2026/09'}
 
-    if price is None or price <= 0:
-        return {
-            "status": "VERI_YETERSIZ",
-            "fair_value": None,
-            "discount_pct": None,
-            "valuation_label": "Veri yetersiz",
-            "reasons": ["Geçerli fiyat yok"],
-        }
-
-    # Collector's eps is net_income / paid_in_capital.
-    # It is NOT verified earnings per share.
-    eps = num(fundamentals.get("reported_eps"))
-    eps_source = fundamentals.get("reported_eps_source")
-
-    if eps is None and fundamentals.get("eps_is_verified") is True:
-        eps = num(fundamentals.get("eps"))
-        eps_source = fundamentals.get("eps_source")
-
-    reference_pe = num(fundamentals.get("reference_pe"))
-    pe_source = fundamentals.get("reference_pe_source")
-
-    if eps is None or eps <= 0:
-        return {
-            "status": "VERI_YETERSIZ",
-            "fair_value": None,
-            "discount_pct": None,
-            "upside_pct": None,
-            "valuation_label": "Veri yetersiz",
-            "reasons": [
-                "Doğrulanmış gerçek HBK bulunamadı.",
-                "Net kâr / ödenmiş sermaye değeri HBK olarak kullanılmadı.",
-            ],
-        }
-
-    if reference_pe is None or reference_pe <= 0 or not pe_source:
-        return {
-            "status": "VERI_YETERSIZ",
-            "fair_value": None,
-            "discount_pct": None,
-            "upside_pct": None,
-            "valuation_label": "Veri yetersiz",
-            "reasons": [
-                "Tarihi ve kaynağı doğrulanmış sektör/referans F/K bulunamadı.",
-                "Varsayılan F/K değeri kullanılmadı.",
-            ],
-        }
-
-    low = eps * reference_pe * 0.75
-    base = eps * reference_pe
-    high = eps * reference_pe * 1.25
-    fair_value = (low + base + high) / 3
-
-    discount = (fair_value - price) / fair_value * 100
-    upside = (fair_value / price - 1) * 100
-
-    if discount >= 30:
-        label = "Çok ucuz"
-    elif discount >= 15:
-        label = "İskontolu"
-    elif discount >= 5:
-        label = "Makul altı"
-    elif discount > -5:
-        label = "Ederinde"
-    elif discount > -15:
-        label = "Pahalı"
-    else:
-        label = "Çok pahalı"
-
-    return {
-        "status": "HESAPLANDI_TAHMIN",
-        "fair_value": round(fair_value, 2),
-        "range_low": round(low, 2),
-        "range_high": round(high, 2),
-        "discount_pct": round(discount, 2),
-        "upside_pct": round(upside, 2),
-        "valuation_label": label,
-        "method": "Doğrulanmış HBK × kaynaklı referans F/K",
-        "eps_source": eps_source,
-        "reference_pe": reference_pe,
-        "reference_pe_source": pe_source,
-        "reasons": [
-            "Adil değer varsayıma dayalı tahmindir; kesin hedef fiyat değildir."
-        ],
-    }
-
+def valuation_motor(record, fundamentals, market_multiples=None):
+    price=num(record.get('price'))
+    if price is None or price<=0:
+        return {'status':'VERI_YETERSIZ','fair_value':None,'discount_pct':None,'valuation_label':'Veri yetersiz','reasons':['Geçerli fiyat yok']}
+    eps=num(fundamentals.get('reported_eps')); eps_source=fundamentals.get('reported_eps_source')
+    pe=num(fundamentals.get('reference_pe')); pe_source=fundamentals.get('reference_pe_source')
+    confidence='ORTA'; method='Doğrulanmış HBK × kaynaklı referans F/K'; low_pe=high_pe=None
+    if eps is None or eps<=0 or pe is None or pe<=0 or not pe_source:
+        income=num(fundamentals.get('net_income')); capital=num(fundamentals.get('paid_in_capital'))
+        period=str(fundamentals.get('period') or '')
+        if income is None or income<=0:
+            return {'status':'KARLILIK_YOK_VEYA_EKSI','fair_value':None,'discount_pct':None,'valuation_label':'Kâr bazlı değerleme yapılamaz','reasons':['Pozitif net kâr yok; F/K yöntemi uygulanmadı.']}
+        if capital is None or capital<=0 or not period.endswith('-09-30'):
+            return {'status':'VERI_YETERSIZ','fair_value':None,'discount_pct':None,'valuation_label':'Veri yetersiz','reasons':['Ödenmiş sermaye veya karşılaştırılabilir 9 aylık dönem eksik.']}
+        if not market_multiples or market_multiples.get('status')!='CALCULATED_BIST_WIDE':
+            return {'status':'REFERANS_YETERSIZ','fair_value':None,'discount_pct':None,'valuation_label':'Referans yetersiz','reasons':['BIST karşılaştırma örneklemi yetersiz.']}
+        eps=income/capital*(4/3); pe=num(market_multiples.get('median'))
+        low_pe=num(market_multiples.get('p25')); high_pe=num(market_multiples.get('p75'))
+        eps_source='İş Yatırım mali tablosu; 9 aylık net kâr/ödenmiş sermaye × 4/3 (tahmini HBK)'
+        pe_source='Pozitif kârlı BIST evreninin medyan F/K'; confidence='DUSUK'
+        method='Tahmini HBK × BIST evreni medyan F/K'
+    if eps is None or eps<=0 or pe is None or pe<=0:
+        return {'status':'VERI_YETERSIZ','fair_value':None,'discount_pct':None,'valuation_label':'Veri yetersiz','reasons':['HBK veya referans F/K geçersiz.']}
+    low=eps*(low_pe if low_pe and low_pe>0 else pe*.8); base=eps*pe; high=eps*(high_pe if high_pe and high_pe>0 else pe*1.2)
+    discount=(base-price)/base*100; upside=(base/price-1)*100
+    label='Çok ucuz (model)' if discount>=30 else 'İskontolu (model)' if discount>=15 else 'Makul altı (model)' if discount>=5 else 'Ederinde (model)' if discount>-5 else 'Pahalı (model)' if discount>-15 else 'Çok pahalı (model)'
+    return {'status':'HESAPLANDI_TAHMIN','fair_value':round(base,2),'range_low':round(low,2),'range_high':round(high,2),'discount_pct':round(discount,2),'upside_pct':round(upside,2),'valuation_label':label,'method':method,'confidence':confidence,'estimated_eps':round(eps,4),'reference_pe':round(pe,3),'reference_pe_low':round(low_pe,3) if low_pe else None,'reference_pe_high':round(high_pe,3) if high_pe else None,'eps_source':eps_source,'reference_pe_source':pe_source,'reference_sample_count':(market_multiples or {}).get('sample_count'),'financial_period':fundamentals.get('period'),'assumptions':['9 aylık net kâr 4/3 ile yıllıklandırıldı; mevsimsellik ve tek seferlik kalemler ayrıştırılmadı.','Tahmini HBK 1 TL nominal pay varsayımıyla net kâr/ödenmiş sermaye üzerinden hesaplandı; raporlanmış seyreltilmiş HBK değildir.','Referans çarpan sektör medyanı değil, BIST geneli medyanıdır.'],'reasons':[f'Tahmini HBK {eps:.4f} TL',f'Referans F/K {pe:.2f}x',f'Karşılaştırma örneklemi {(market_multiples or {}).get("sample_count",0)} şirket','Sonuç tahmindir; tek seferlik kâr ve sektör farkları ayrıca incelenmelidir.']}
 
 def risk_motor(record, fundamentals):
     price = num(record.get("price"))
@@ -312,6 +272,7 @@ def analyze(market, fundamentals, now_utc=None):
         companies = {}
 
     results = []
+    market_multiples = market_valuation_multiples(market, companies)
 
     for record in market.get("records", []):
         ticker = record.get("ticker")
@@ -319,7 +280,7 @@ def analyze(market, fundamentals, now_utc=None):
 
         quality = quality_motor(f)
         timing = technical_motor(record)
-        valuation = valuation_motor(record, f or {})
+        valuation = valuation_motor(record, f or {}, market_multiples)
         risk = risk_motor(record, f)
 
         # Flow data is optional and never blocks the other motors.
@@ -422,10 +383,11 @@ def analyze(market, fundamentals, now_utc=None):
 
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "engine_version": "1.1.0",
+        "engine_version": "1.2.0",
         "source_market_generated_at": market.get("generated_at"),
         "market_data_status": market.get("market_data_status"),
         "fundamentals_as_of": fundamentals.get("as_of"),
+        "valuation_reference": market_multiples,
         "record_count": len(results),
         "decision_policy": (
             "AKD/takas eksikliği kararları bloke etmez. "
