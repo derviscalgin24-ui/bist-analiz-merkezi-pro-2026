@@ -58,7 +58,7 @@ jobs:
             --market data/market.json \
             --output data/fundamentals.json
 
-      - name: Run five-motor analysis
+            - name: Run five-motor analysis
         if: github.event_name != 'workflow_dispatch' || inputs.test_limit == '0'
         run: |
           python engine.py \
