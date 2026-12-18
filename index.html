@@ -66,7 +66,7 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 
 <main>
 <div class="notice" id="status">Veri dosyası yükleniyor…</div>
-<p id="analysisStatus">Analiz dosyaları bekleniyor…</p>
+<p id="analysisStatus">Analiz dosyaları bekleniyor…</p><div class="panel" id="quotePulse" style="margin:10px 0;border-color:#347fb2"><div class="actions" style="align-items:center;justify-content:space-between"><div><b>15 Dakikalık Fiyat Motoru</b><div id="quotePulseText" class="muted small">Fiyat kaynağı kontrol ediliyor…</div></div><button class="btn primary" id="refreshQuotesNow">Fiyatı yenile ↻</button></div><div class="muted small" id="quotePulseMeta">Kaynak zamanı ve veri gecikmesi kontrol ediliyor.</div></div>
 
 <div class="stats">
 <div class="stat"><small>Verisi alınan hisse</small><strong id="nStocks">—</strong></div>
@@ -482,6 +482,35 @@ async function loadAndDrawChart(ticker){
 }
 
 
+function updateQuotePulse(j){
+ const q=j.quote_generated_at?new Date(j.quote_generated_at):null;
+ const when=q&&!isNaN(q)?q.toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"}):"Güncelleme zamanı yok";
+ const updated=j.quote_updated_count??0,missing=j.quote_missing_count??j.missing_count??"—";
+ const status=j.quote_status||"BİLİNMİYOR";
+ const text=document.getElementById("quotePulseText"),meta=document.getElementById("quotePulseMeta");
+ if(!text||!meta)return;
+ text.innerHTML='<b class="'+(status==="INTRADAY_DELAYED_PROVIDER_DEPENDENT"?"good":"warn")+'">'+esc(status)+'</b> · '+updated+' hisse güncellendi · '+missing+' eksik';
+ meta.textContent="Son veri çekimi: "+when+" · Kaynak: "+(j.quote_source||"—")+" · Yahoo BIST fiyatları yaklaşık 15 dk gecikmelidir.";
+}
+async function refreshQuotesNow(){
+ const btn=document.getElementById("refreshQuotesNow"),text=document.getElementById("quotePulseText");
+ if(btn)btn.disabled=true;
+ try{
+ const r=await fetch("./data/market.json?refresh="+Date.now(),{cache:"no-store"});
+ if(!r.ok)throw Error("market.json HTTP "+r.status);
+ const j=await r.json(),old=meta?.quote_generated_at||"";
+ if(!meta||String(j.quote_generated_at||"")>=String(old)){meta=j;stocks=Array.isArray(j.records)?j.records:[];render();updateQuotePulse(j);}
+ if(text)text.textContent="Sunucudaki en son fiyat dosyası kontrol edildi.";
+ }catch(e){if(text)text.textContent="Fiyat yenileme başarısız: "+e.message;}
+ finally{if(btn)btn.disabled=false;}
+}
+document.getElementById("refreshQuotesNow").addEventListener("click",refreshQuotesNow);
+setInterval(()=>{
+ const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Istanbul",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+ const p=Object.fromEntries(parts.map(x=>[x.type,x.value])),mins=Number(p.hour)*60+Number(p.minute),weekday=["Mon","Tue","Wed","Thu","Fri"].includes(p.weekday);
+ if(weekday&&mins>=600&&mins<=1095)refreshQuotesNow();
+},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshQuotesNow();});
 async function loadMarket(){
 const box=document.getElementById("status");
 box.textContent="Piyasa verisi alınıyor…";
@@ -496,6 +525,7 @@ render();
 const d=(j.generated_at||"").replace("T"," ").replace("+00:00"," UTC");
 const q=j.quote_generated_at?new Date(j.quote_generated_at).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"}):"—";
 const qstatus=j.quote_status||"GÜNLÜK / GECİKMELİ";
+updateQuotePulse(j);
 box.innerHTML='<b class="good">Veri bağlantısı başarılı.</b> Fiyat akışı: '+esc(qstatus)+' · Son fiyat güncellemesi: '+esc(q)+' · 15 dk sağlayıcı verisi garanti değildir; gecikme ve eksik hisse olabilir. Günlük teknik geçmiş: '+esc(d);
 document.getElementById("dataInfo").textContent=
 `${stocks.length} kayıt okundu. Evren ${j.universe_count??"—"}; veri alınamayan ${j.missing_count??"—"}. Kaynak: ${j.price_source||"—"}. Şema: ${j.schema_version??"—"}.`;
