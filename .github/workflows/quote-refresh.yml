@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "engine.py"
+      - "ingest/update_quotes.py"
       - ".github/workflows/quote-refresh.yml"
   workflow_dispatch:
   schedule:
