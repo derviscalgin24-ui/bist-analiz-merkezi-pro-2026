@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T15:19:00.022212+00:00",
+  "generated_at": "2026-12-18T16:09:00.334149+00:00",
   "engine_version": "1.2.0",
   "source_market_generated_at": "2026-12-17T23:31:48.661142+00:00",
   "market_data_status": "MULTI_PROVIDER_DELAYED",
@@ -21,7 +21,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 27,
@@ -100,9 +100,9 @@
       "ticker": "AAGYO",
       "price": 7.08,
       "as_of": "2026-12-18",
-      "decision": "AL_ADAYI",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 79,
@@ -181,7 +181,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -263,7 +263,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 5,
@@ -324,7 +324,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -384,7 +384,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -444,7 +444,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 61,
@@ -522,9 +522,9 @@
       "ticker": "AFYON",
       "price": 10.0,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -606,7 +606,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -660,7 +660,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -740,7 +740,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -800,7 +800,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -857,9 +857,9 @@
       "ticker": "AHGAZ",
       "price": 44.56,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 75,
@@ -937,7 +937,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 70,
@@ -1021,7 +1021,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -1098,9 +1098,9 @@
       "ticker": "AKCNS",
       "price": 151.8,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 63,
@@ -1181,7 +1181,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 5,
@@ -1243,7 +1243,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 57,
@@ -1322,9 +1322,9 @@
       "ticker": "AKFIS",
       "price": 13.65,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 62,
@@ -1404,7 +1404,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 57,
@@ -1487,7 +1487,7 @@
         "Finansal tablo verisi yok",
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -1538,7 +1538,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -1620,7 +1620,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 79,
@@ -1700,7 +1700,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 66,
@@ -1778,7 +1778,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 32,
@@ -1859,7 +1859,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 79,
@@ -1938,7 +1938,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -2019,7 +2019,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -2080,7 +2080,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 39,
@@ -2158,7 +2158,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -2238,7 +2238,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -2298,7 +2298,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -2358,7 +2358,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 69,
@@ -2439,7 +2439,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -2498,7 +2498,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -2558,7 +2558,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -2618,7 +2618,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -2679,7 +2679,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -2813,7 +2813,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 5,
@@ -2875,7 +2875,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -2938,7 +2938,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -2996,7 +2996,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -3052,7 +3052,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 73,
@@ -3134,7 +3134,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 5,
@@ -3195,7 +3195,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 64,
@@ -3277,7 +3277,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 5,
@@ -3339,7 +3339,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -3399,7 +3399,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 51,
@@ -3482,7 +3482,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 63,
@@ -3563,7 +3563,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 27,
@@ -3645,7 +3645,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 0,
@@ -3695,9 +3695,9 @@
       "ticker": "ASELS",
       "price": 353.25,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 51,
@@ -3775,7 +3775,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 70,
@@ -3855,7 +3855,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 51,
@@ -3936,7 +3936,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -3997,7 +3997,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -4058,7 +4058,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -4118,7 +4118,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 100,
@@ -4199,7 +4199,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 57,
@@ -4363,7 +4363,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -4484,7 +4484,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 79,
@@ -4565,7 +4565,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -4626,7 +4626,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -4685,9 +4685,9 @@
       "ticker": "AVPGY",
       "price": 46.78,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 63,
@@ -4765,7 +4765,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -4846,7 +4846,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -4906,7 +4906,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -4986,9 +4986,9 @@
       "ticker": "AYEN",
       "price": 20.5,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -5127,7 +5127,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 63,
@@ -5207,7 +5207,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -5268,7 +5268,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -5329,7 +5329,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -5389,7 +5389,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -5530,7 +5530,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -5591,7 +5591,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -5772,7 +5772,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 79,
@@ -5853,7 +5853,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -5913,7 +5913,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -5973,7 +5973,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -6032,7 +6032,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 39,
@@ -6112,7 +6112,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 43,
@@ -6193,7 +6193,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 32,
@@ -6273,7 +6273,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -6333,7 +6333,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 100,
@@ -6415,7 +6415,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -6476,7 +6476,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -6537,7 +6537,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -6598,7 +6598,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -6657,9 +6657,9 @@
       "ticker": "BIMAS",
       "price": 392.5,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 81,
@@ -6737,7 +6737,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -6798,7 +6798,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -6859,7 +6859,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 5,
@@ -6920,7 +6920,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 0,
@@ -6971,7 +6971,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -7034,7 +7034,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -7090,7 +7090,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -7171,7 +7171,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -7231,7 +7231,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -7291,7 +7291,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -7351,7 +7351,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 93,
@@ -7431,7 +7431,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -7491,7 +7491,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 0,
@@ -7544,7 +7544,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -7603,7 +7603,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -7661,9 +7661,9 @@
       "ticker": "BRISA",
       "price": 67.8,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -7824,9 +7824,9 @@
       "ticker": "BRKSN",
       "price": 4.8,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -7909,7 +7909,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -7971,7 +7971,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -8083,9 +8083,9 @@
       "ticker": "BRSAN",
       "price": 692.0,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 69,
@@ -8163,7 +8163,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 63,
@@ -8244,7 +8244,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -8305,7 +8305,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -8366,7 +8366,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -8428,7 +8428,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -8489,7 +8489,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -8570,7 +8570,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -8631,7 +8631,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -8712,7 +8712,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -8772,7 +8772,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -8894,7 +8894,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 85,
@@ -8976,7 +8976,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 94,
@@ -9054,7 +9054,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -9111,7 +9111,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -9172,7 +9172,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -9232,7 +9232,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -9293,7 +9293,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -9375,7 +9375,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -9457,7 +9457,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 36,
@@ -9537,7 +9537,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 87,
@@ -9618,7 +9618,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 87,
@@ -9698,7 +9698,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -9838,7 +9838,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 17,
@@ -9920,7 +9920,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -9982,7 +9982,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -10043,7 +10043,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -10103,7 +10103,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 35,
@@ -10165,7 +10165,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 43,
@@ -10246,7 +10246,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 43,
@@ -10328,7 +10328,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -10388,7 +10388,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -10470,7 +10470,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -10530,7 +10530,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -10590,7 +10590,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -10651,7 +10651,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -10712,7 +10712,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 87,
@@ -10793,7 +10793,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 73,
@@ -10875,7 +10875,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -10935,7 +10935,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -10995,7 +10995,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 54,
@@ -11078,7 +11078,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -11139,7 +11139,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 35,
@@ -11254,7 +11254,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -11315,7 +11315,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -11397,7 +11397,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -11455,9 +11455,9 @@
       "ticker": "DNISI",
       "price": 3.14,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 79,
@@ -11539,7 +11539,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -11600,7 +11600,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -11653,7 +11653,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -11713,7 +11713,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 57,
@@ -11794,7 +11794,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -11853,9 +11853,9 @@
       "ticker": "DOHOL",
       "price": 17.72,
       "as_of": "2026-12-18",
-      "decision": "AL_ADAYI",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 69,
@@ -11933,7 +11933,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -11995,7 +11995,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -12077,7 +12077,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -12134,7 +12134,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -12196,7 +12196,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -12257,7 +12257,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -12338,7 +12338,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 63,
@@ -12418,9 +12418,9 @@
       "ticker": "EBEBK",
       "price": 64.35,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 69,
@@ -12500,7 +12500,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -12559,7 +12559,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 69,
@@ -12641,7 +12641,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -12701,7 +12701,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -12762,7 +12762,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 73,
@@ -12842,7 +12842,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 39,
@@ -12924,7 +12924,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -13005,7 +13005,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 64,
@@ -13086,7 +13086,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -13147,7 +13147,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 79,
@@ -13228,7 +13228,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 93,
@@ -13308,7 +13308,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -13368,7 +13368,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 27,
@@ -13448,7 +13448,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -13508,7 +13508,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -13627,7 +13627,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -13687,7 +13687,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -13747,7 +13747,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 43,
@@ -13828,7 +13828,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -13970,7 +13970,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -14051,7 +14051,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -14110,9 +14110,9 @@
       "ticker": "ENERY",
       "price": 14.88,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 79,
@@ -14189,9 +14189,9 @@
       "ticker": "ENJSA",
       "price": 104.9,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 62,
@@ -14267,9 +14267,9 @@
       "ticker": "ENKAI",
       "price": 78.1,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 79,
@@ -14428,7 +14428,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -14488,7 +14488,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -14545,7 +14545,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -14606,7 +14606,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -14667,7 +14667,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 5,
@@ -14726,9 +14726,9 @@
       "ticker": "EREGL",
       "price": 30.2,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -14808,7 +14808,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -14868,7 +14868,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -14929,7 +14929,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 70,
@@ -15010,7 +15010,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -15071,7 +15071,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -15131,7 +15131,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -15276,7 +15276,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -15336,7 +15336,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 39,
@@ -15417,7 +15417,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -15536,7 +15536,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -15595,7 +15595,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 57,
@@ -15677,7 +15677,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -15737,7 +15737,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -15796,9 +15796,9 @@
       "ticker": "FMIZP",
       "price": 190.7,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 100,
@@ -15879,7 +15879,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 93,
@@ -15960,7 +15960,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -16020,7 +16020,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 87,
@@ -16101,7 +16101,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -16161,7 +16161,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 79,
@@ -16242,7 +16242,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 74,
@@ -16322,7 +16322,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -16385,7 +16385,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -16548,7 +16548,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 40,
@@ -16628,7 +16628,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -16709,7 +16709,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 73,
@@ -16791,7 +16791,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -16871,7 +16871,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -16953,7 +16953,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 36,
@@ -17034,7 +17034,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 39,
@@ -17115,7 +17115,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -17177,7 +17177,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -17258,7 +17258,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 39,
@@ -17339,7 +17339,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -17400,7 +17400,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 74,
@@ -17480,7 +17480,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -17539,7 +17539,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -17619,7 +17619,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -17679,7 +17679,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 73,
@@ -17759,7 +17759,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -17819,7 +17819,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -17879,7 +17879,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -17940,7 +17940,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 100,
@@ -18104,7 +18104,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 63,
@@ -18185,7 +18185,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 57,
@@ -18265,7 +18265,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -18325,7 +18325,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 100,
@@ -18467,7 +18467,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -18547,7 +18547,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -18608,7 +18608,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -18668,7 +18668,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -18729,7 +18729,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 73,
@@ -18811,7 +18811,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 57,
@@ -18893,7 +18893,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -18953,7 +18953,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -19012,7 +19012,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 64,
@@ -19093,7 +19093,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -19154,7 +19154,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -19214,7 +19214,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 63,
@@ -19296,7 +19296,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -19356,7 +19356,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -19416,7 +19416,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -19476,7 +19476,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -19598,7 +19598,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -19659,7 +19659,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -19720,7 +19720,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -19780,7 +19780,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 43,
@@ -19861,7 +19861,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -19921,7 +19921,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 64,
@@ -20003,7 +20003,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -20064,7 +20064,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -20124,7 +20124,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 67,
@@ -20205,7 +20205,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 5,
@@ -20327,7 +20327,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 69,
@@ -20408,7 +20408,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -20488,7 +20488,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -20549,7 +20549,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -20670,7 +20670,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 79,
@@ -20752,7 +20752,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -20833,7 +20833,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 94,
@@ -20915,7 +20915,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -20974,7 +20974,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 36,
@@ -21056,7 +21056,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 32,
@@ -21137,7 +21137,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -21218,7 +21218,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -21298,7 +21298,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -21359,7 +21359,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -21420,7 +21420,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -21480,7 +21480,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -21541,7 +21541,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 73,
@@ -21621,7 +21621,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -21682,7 +21682,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -21763,7 +21763,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 35,
@@ -21824,7 +21824,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 62,
@@ -21905,7 +21905,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -21966,7 +21966,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 27,
@@ -22048,7 +22048,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -22108,7 +22108,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 32,
@@ -22187,9 +22187,9 @@
       "ticker": "KCAER",
       "price": 9.1,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 69,
@@ -22270,7 +22270,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 24,
@@ -22488,7 +22488,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -22569,7 +22569,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -22630,7 +22630,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 81,
@@ -22711,7 +22711,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -22771,7 +22771,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -22851,7 +22851,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -22912,7 +22912,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -22993,7 +22993,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -23054,7 +23054,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -23111,7 +23111,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -23170,7 +23170,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 40,
@@ -23251,7 +23251,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -23312,7 +23312,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -23372,7 +23372,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -23492,9 +23492,9 @@
       "ticker": "KONYA",
       "price": 2657.5,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 73,
@@ -23574,7 +23574,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 43,
@@ -23655,7 +23655,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -23715,7 +23715,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 35,
@@ -23775,7 +23775,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -23855,7 +23855,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -23914,7 +23914,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 63,
@@ -23996,7 +23996,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -24077,7 +24077,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 79,
@@ -24157,7 +24157,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -24218,7 +24218,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 62,
@@ -24360,7 +24360,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -24421,7 +24421,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -24481,7 +24481,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -24541,7 +24541,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -24602,7 +24602,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -24663,7 +24663,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 69,
@@ -24744,7 +24744,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -24804,7 +24804,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -24867,7 +24867,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -24945,9 +24945,9 @@
       "ticker": "LILAK",
       "price": 19.12,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 63,
@@ -25027,7 +25027,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 87,
@@ -25108,7 +25108,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 94,
@@ -25189,7 +25189,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 93,
@@ -25267,9 +25267,9 @@
       "ticker": "LOGO",
       "price": 117.5,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 93,
@@ -25350,7 +25350,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -25410,7 +25410,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 57,
@@ -25491,7 +25491,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -25550,7 +25550,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -25611,7 +25611,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -25672,7 +25672,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -25732,7 +25732,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 94,
@@ -25814,7 +25814,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -25876,7 +25876,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 27,
@@ -25957,7 +25957,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -26018,7 +26018,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 35,
@@ -26080,7 +26080,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -26161,7 +26161,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -26221,7 +26221,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -26281,7 +26281,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 93,
@@ -26359,9 +26359,9 @@
       "ticker": "MAVI",
       "price": 26.3,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 79,
@@ -26443,7 +26443,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 94,
@@ -26522,9 +26522,9 @@
       "ticker": "MEDTR",
       "price": 16.57,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -26663,7 +26663,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 51,
@@ -26744,7 +26744,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -26805,7 +26805,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -26886,7 +26886,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 32,
@@ -26967,7 +26967,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 63,
@@ -27049,7 +27049,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -27110,7 +27110,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 73,
@@ -27189,7 +27189,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 100,
@@ -27269,7 +27269,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 43,
@@ -27348,9 +27348,9 @@
       "ticker": "MGROS",
       "price": 413.75,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 69,
@@ -27430,7 +27430,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 63,
@@ -27512,7 +27512,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -27631,9 +27631,9 @@
       "ticker": "MNDRS",
       "price": 7.77,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -27713,7 +27713,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -27774,7 +27774,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 43,
@@ -27855,7 +27855,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -27915,7 +27915,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 69,
@@ -27995,9 +27995,9 @@
       "ticker": "MPARK",
       "price": 438.75,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 81,
@@ -28075,7 +28075,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 57,
@@ -28136,7 +28136,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -28196,7 +28196,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -28256,7 +28256,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 64,
@@ -28338,7 +28338,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -28398,7 +28398,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 5,
@@ -28459,7 +28459,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -28519,7 +28519,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 0,
@@ -28572,7 +28572,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 100,
@@ -28653,7 +28653,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -28713,7 +28713,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -28773,7 +28773,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 93,
@@ -28853,7 +28853,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -28912,7 +28912,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -28972,7 +28972,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 63,
@@ -29053,7 +29053,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -29113,7 +29113,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -29173,7 +29173,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -29234,7 +29234,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -29295,7 +29295,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 32,
@@ -29376,7 +29376,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 87,
@@ -29458,7 +29458,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -29518,7 +29518,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 5,
@@ -29579,7 +29579,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 93,
@@ -29718,9 +29718,9 @@
       "ticker": "ORZAX",
       "price": 61.5,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 50,
@@ -29800,7 +29800,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -29860,7 +29860,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 5,
@@ -29920,7 +29920,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -29979,9 +29979,9 @@
       "ticker": "OYAKC",
       "price": 17.7,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 79,
@@ -30061,7 +30061,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -30122,7 +30122,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -30183,7 +30183,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -30245,7 +30245,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -30326,7 +30326,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -30385,7 +30385,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -30446,7 +30446,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 57,
@@ -30527,7 +30527,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -30584,7 +30584,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 85,
@@ -30665,7 +30665,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -30725,7 +30725,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -30786,7 +30786,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -30846,7 +30846,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -30906,7 +30906,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 64,
@@ -30988,7 +30988,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -31049,7 +31049,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 100,
@@ -31190,7 +31190,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -31251,7 +31251,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -31332,7 +31332,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -31391,7 +31391,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -31471,7 +31471,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -31549,7 +31549,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 57,
@@ -31630,7 +31630,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 93,
@@ -31713,7 +31713,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 63,
@@ -31795,7 +31795,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 73,
@@ -31876,7 +31876,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 43,
@@ -31957,7 +31957,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -32016,7 +32016,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -32076,7 +32076,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -32136,7 +32136,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -32197,7 +32197,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -32258,7 +32258,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -32379,7 +32379,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 67,
@@ -32461,7 +32461,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 27,
@@ -32624,7 +32624,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -32687,7 +32687,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -32833,7 +32833,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -32891,7 +32891,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -32952,7 +32952,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 73,
@@ -33030,7 +33030,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -33110,7 +33110,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -33170,7 +33170,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -33231,7 +33231,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 27,
@@ -33312,7 +33312,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -33373,7 +33373,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 64,
@@ -33451,9 +33451,9 @@
       "ticker": "RYSAS",
       "price": 22.52,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 51,
@@ -33533,7 +33533,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 79,
@@ -33615,7 +33615,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 54,
@@ -33695,7 +33695,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 100,
@@ -33777,7 +33777,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 94,
@@ -33858,7 +33858,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -33939,7 +33939,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -33998,7 +33998,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 66,
@@ -34079,7 +34079,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -34160,7 +34160,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -34221,7 +34221,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 93,
@@ -34302,7 +34302,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -34363,7 +34363,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -34445,7 +34445,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -34508,7 +34508,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -34651,7 +34651,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 45,
@@ -34733,7 +34733,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -34793,7 +34793,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -34853,7 +34853,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -34934,7 +34934,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -34994,7 +34994,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -35074,7 +35074,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -35135,7 +35135,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -35196,7 +35196,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 69,
@@ -35278,7 +35278,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 17,
@@ -35363,7 +35363,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -35445,7 +35445,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -35526,7 +35526,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -35707,7 +35707,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -35767,7 +35767,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -35827,7 +35827,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -35887,7 +35887,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -35947,7 +35947,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 73,
@@ -36028,7 +36028,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 94,
@@ -36169,7 +36169,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 69,
@@ -36251,7 +36251,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -36311,7 +36311,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 35,
@@ -36372,7 +36372,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -36451,9 +36451,9 @@
       "ticker": "TABGD",
       "price": 164.5,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 73,
@@ -36533,7 +36533,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -36615,7 +36615,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -36675,7 +36675,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 73,
@@ -36756,7 +36756,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 62,
@@ -36834,7 +36834,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 87,
@@ -36915,7 +36915,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 69,
@@ -36995,7 +36995,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 64,
@@ -37076,7 +37076,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -37136,7 +37136,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 64,
@@ -37197,7 +37197,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -37258,7 +37258,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -37317,7 +37317,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 82,
@@ -37397,9 +37397,9 @@
       "ticker": "THYAO",
       "price": 336.25,
       "as_of": "2026-12-18",
-      "decision": "AL_ADAYI",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 74,
@@ -37477,7 +37477,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -37537,7 +37537,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -37597,7 +37597,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 0,
@@ -37650,7 +37650,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -37710,7 +37710,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -37771,7 +37771,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -37831,7 +37831,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 33,
@@ -37913,7 +37913,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 57,
@@ -37991,9 +37991,9 @@
       "ticker": "TRALT",
       "price": 33.22,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -38074,7 +38074,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 63,
@@ -38156,7 +38156,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 45,
@@ -38235,9 +38235,9 @@
       "ticker": "TRGYO",
       "price": 83.45,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 63,
@@ -38437,7 +38437,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -38516,9 +38516,9 @@
       "ticker": "TSGYO",
       "price": 4.08,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -38598,7 +38598,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -38658,7 +38658,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 39,
@@ -38738,7 +38738,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -38859,7 +38859,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -38917,9 +38917,9 @@
       "ticker": "TUPRS",
       "price": 345.25,
       "as_of": "2026-12-18",
-      "decision": "AL_ADAYI",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 100,
@@ -38995,9 +38995,9 @@
       "ticker": "TUREX",
       "price": 4.0,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 57,
@@ -39078,7 +39078,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -39162,7 +39162,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -39219,7 +39219,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 33,
@@ -39300,7 +39300,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 33,
@@ -39382,7 +39382,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -39442,7 +39442,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 54,
@@ -39524,7 +39524,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -39604,7 +39604,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 57,
@@ -39683,9 +39683,9 @@
       "ticker": "ULUUN",
       "price": 5.33,
       "as_of": "2026-12-18",
-      "decision": "SAT_INCELE",
+      "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -39822,7 +39822,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -39941,7 +39941,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 45,
@@ -40025,7 +40025,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -40107,7 +40107,7 @@
       "blockers": [
         "Kalite puanı üretilemedi"
       ],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": null,
@@ -40187,7 +40187,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -40247,7 +40247,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 70,
@@ -40329,7 +40329,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 87,
@@ -40410,7 +40410,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -40470,7 +40470,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -40531,7 +40531,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 12,
@@ -40591,7 +40591,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 5,
@@ -40652,7 +40652,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 43,
@@ -40733,7 +40733,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -40794,7 +40794,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 57,
@@ -40874,7 +40874,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 0,
@@ -40927,7 +40927,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -40988,7 +40988,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -41048,7 +41048,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 49,
@@ -41129,7 +41129,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -41210,7 +41210,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 25,
@@ -41330,7 +41330,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 81,
@@ -41411,7 +41411,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 55,
@@ -41472,7 +41472,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 93,
@@ -41552,7 +41552,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -41633,7 +41633,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -41753,7 +41753,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 79,
@@ -41895,7 +41895,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 44,
@@ -41976,7 +41976,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 19,
@@ -42036,7 +42036,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 39,
@@ -42119,7 +42119,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 64,
@@ -42201,7 +42201,7 @@
       "as_of": "2026-12-18",
       "decision": "UZAK_DUR",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 42,
@@ -42261,7 +42261,7 @@
       "as_of": "2026-12-18",
       "decision": "IZLE_BEKLE",
       "blockers": [],
-      "quote_freshness": "GUNCEL_15DK",
+      "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "motors": {
         "quality": {
           "score": 73,
