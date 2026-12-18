@@ -88,6 +88,7 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <button data-tab="quality">1 · Kalite</button>
 <button data-tab="value">2 · Gerçek Değer</button>
 <button data-tab="owners">Fonlar · Analist · Yabancı</button>
+<button data-tab="xray">Hisse Röntgeni</button>
 <button data-tab="timing">3 · Zamanlama</button>
 <button data-tab="risk">4 · Risk</button>
 <button data-tab="flow">5 · Kurum/Piyasa</button>
@@ -206,6 +207,16 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 </div>
 <p id="ownerDataStatus" class="muted small">Veri dosyaları kontrol ediliyor…</p>
 <div class="tablewrap"><table><thead><tr><th>Hisse</th><th>Analist ort. hedef</th><th>Kurum sayısı</th><th>Fon sayısı</th><th>Fon pozisyon değeri</th><th>Yabancı saklama %</th><th>Rapor tarihi</th><th>Durum</th></tr></thead><tbody id="ownerRows"><tr><td colspan="8">Veri yükleniyor…</td></tr></tbody></table></div>
+</div></section>
+<section id="xray"><div class="panel">
+<h2>Hisse Sağlık Röntgeni · Derin Finansal Teşhis</h2>
+<p class="muted small">Her hisseyi finansal dayanıklılık, kârlılık kalitesi, nakit üretimi, borç baskısı, bilanço yapısı ve piyasa davranışı açısından tarar. Yalnızca mevcut kaynaklı kalemleri hesaplar; bulunmayan cari oran, faiz karşılama, net borç/FAVÖK, alacak-stok kalitesi gibi verileri uydurmaz.</p>
+<div class="notice">Sağlık puanı bir teşhis özeti ve erken uyarı göstergesidir; yatırım tavsiyesi değildir. Tek dönem bilançosu şirketin uzun dönem sağlığını kesinleştirmez. Veri dönemi ve eksik kontroller her hissede gösterilir.</div>
+<div class="actions"><input id="xraySearch" placeholder="Hisse kodu ara…" style="max-width:220px"><select id="xrayFilter" style="max-width:230px"><option value="ALL">Tüm sağlık durumları</option><option value="HEALTHY">Sağlam</option><option value="WATCH">İzle / zayıflıyor</option><option value="CRITICAL">Kritik risk</option><option value="MISSING">Veri yetersiz</option></select><select id="xraySort" style="max-width:210px"><option value="health">Sağlık puanı düşükten</option><option value="debt">Net borç/özkaynak yüksekten</option><option value="roe">ROE yüksekten</option><option value="fcf">Serbest nakit akışı düşükten</option></select></div>
+<div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="stat"><small>Röntgen çekilen</small><strong id="xrTotal">—</strong></div><div class="stat"><small>Sağlam</small><strong id="xrHealthy">—</strong></div><div class="stat"><small>İzle</small><strong id="xrWatch">—</strong></div><div class="stat"><small>Kritik / eksik</small><strong id="xrCritical">—</strong></div></div>
+<p id="xrayStatus" class="muted small">Finansal ve piyasa verileri bekleniyor…</p>
+<div class="tablewrap"><table><thead><tr><th>Hisse</th><th>Sağlık</th><th>ROE</th><th>ROA</th><th>FCF</th><th>Net borç/özkaynak</th><th>Nakit/borç</th><th>Nakit kâr uyumu</th><th>Risk uyarıları</th><th>Dönem</th></tr></thead><tbody id="xrayRows"><tr><td colspan="10">Veri yükleniyor…</td></tr></tbody></table></div>
+<div class="panel" style="margin-top:12px"><h3>Röntgen nasıl okunur?</h3><div class="result">• <b>Kârlılık:</b> ROE ve ROA, son raporlanan net kârın özkaynak ve aktif büyüklüğüne oranıdır.<br>• <b>Nakit üretimi:</b> Faaliyet nakit akışı eksi yatırım harcaması serbest nakit akışıdır.<br>• <b>Borç baskısı:</b> Net borç = kısa + uzun vadeli borç − nakit. Net borç/özkaynak yükseldikçe kırılganlık artar.<br>• <b>Kâr kalitesi:</b> Faaliyet nakit akışı/net kâr oranı, muhasebe kârının nakde dönüşümüne dair uyarıdır; tek dönem yanıltabilir.<br>• <b>Eksik teşhisler:</b> Cari oran, likidite oranı, faiz karşılama, vade dağılımı, alacak/stok devirleri ve denetçi notları kaynak verisi bağlanana kadar hesaplanmaz.</div></div>
 </div></section>
 <section id="timing">
 <div class="panel">
@@ -377,6 +388,22 @@ document.getElementById("detailBody").insertAdjacentHTML("beforeend",`
 </div>
 <p class="muted small">Fon portföy raporları açıklama tarihine aittir; gün içi pozisyon değildir. MKK yabancı saklama oranı, nihai yabancı fon veya yatırımcı isimlerini her zaman göstermez.</p></div>`);
 
+const xr=buildXray(ticker);
+if(xr){
+document.getElementById("detailBody").insertAdjacentHTML("beforeend",`
+<div class="panel" style="margin-top:12px"><h3>Hisse sağlık röntgeni</h3>
+<div class="detail-grid">
+<div class="detail-item"><small>Sağlık puanı</small><strong>${xr.score===null?"Veri yetersiz":xr.score+"/100 · "+xr.label}</strong></div>
+<div class="detail-item"><small>ROE / ROA</small><strong>${fmt(xr.roe)}% / ${fmt(xr.roa)}%</strong></div>
+<div class="detail-item"><small>Serbest nakit akışı</small><strong>${fmt(xr.fcf)} TL</strong></div>
+<div class="detail-item"><small>Net borç / özkaynak</small><strong>${xr.netDebtEquity===null?"—":fmt(xr.netDebtEquity)+"x"}</strong></div>
+<div class="detail-item"><small>Nakit / toplam finansal borç</small><strong>${xr.cashDebt===null?"—":fmt(xr.cashDebt*100)+"%"}</strong></div>
+<div class="detail-item"><small>Faaliyet nakdi / net kâr</small><strong>${xr.cashConversion===null?"—":fmt(xr.cashConversion)+"x"}</strong></div>
+</div>
+<p class="small muted">Rapor dönemi: ${esc(xr.period||"—")} · Kaynak: ${esc(xr.source||"—")}</p>
+<p class="result">${xr.flags.length?xr.flags.map(z=>"• "+esc(z)).join("<br>"):"Belirgin otomatik uyarı bulunmadı."}</p>
+<p class="small muted">Hesaplanamayan kontroller: ${esc(xr.missing.join(" · ")||"Yok")}</p></div>`);
+}
 if(x){
 const m=x.motors||{};
 document.getElementById("detailBody").insertAdjacentHTML("beforeend",`
@@ -527,6 +554,61 @@ document.getElementById("stockRows").innerHTML=arr.map(s=>`
 }
 
 
+function buildXray(ticker){
+ const f=window.fundamentalData?.companies?.[ticker],s=stocks.find(z=>z.ticker===ticker);
+ if(!f||!s)return null;
+ const n=k=>valid(f[k])?Number(f[k]):null;
+ const ni=n("net_income"),eq=n("equity"),assets=n("total_assets"),ocf=n("operating_cash_flow"),capex=n("capex"),cash=n("cash"),st=n("short_term_debt"),lt=n("long_term_debt");
+ const debt=st!==null&&lt!==null?st+lt:null,netDebt=debt!==null&&cash!==null?debt-cash:null;
+ const roe=ni!==null&&eq>0?ni/eq*100:null,roa=ni!==null&&assets>0?ni/assets*100:null;
+ const fcf=ocf!==null&&capex!==null?ocf-Math.abs(capex):null;
+ const nde=netDebt!==null&&eq>0?netDebt/eq:null,cashDebt=debt!==null&&debt>0&&cash!==null?cash/debt:null;
+ const conversion=ni!==null&&ni>0&&ocf!==null?ocf/ni:null;
+ let flags=[],missing=[];
+ if(ni===null)missing.push("Net kâr");if(eq===null)missing.push("Özkaynak");if(assets===null)missing.push("Aktif toplamı");
+ if(ocf===null||capex===null)missing.push("Serbest nakit akışı bileşenleri");
+ if(st===null||lt===null||cash===null)missing.push("Borç/nakit bileşenleri");
+ if(eq!==null&&eq<=0)flags.push("Özkaynak negatif veya sıfır: sermaye yapısı kritik.");
+ if(ni!==null&&ni<0)flags.push("Son rapor döneminde net zarar var.");
+ if(roe!==null&&roe<0)flags.push("Özkaynak kârlılığı negatif.");
+ if(roe!==null&&roe<5&&roe>=0)flags.push("ROE %5 altında: özkaynak verimliliği zayıf.");
+ if(roa!==null&&roa<2)flags.push("ROA %2 altında: aktiflerden kâr üretimi düşük.");
+ if(fcf!==null&&fcf<0)flags.push("Yatırım harcamaları sonrası serbest nakit akışı negatif.");
+ if(nde!==null&&nde>1)flags.push("Net borç özkaynağın üzerinde.");
+ if(nde!==null&&nde>2)flags.push("Net borç/özkaynak 2x üzerinde: yüksek bilanço baskısı.");
+ if(cashDebt!==null&&cashDebt<.2)flags.push("Nakit, finansal borcun %20'sinden az.");
+ if(conversion!==null&&conversion<.5)flags.push("Faaliyet nakdi net kârın yarısından az: kârın nakde dönüşümü zayıf.");
+ if(conversion!==null&&conversion<0)flags.push("Net kâr pozitifken faaliyet nakit akışı negatif.");
+ if(ocf!==null&&ni!==null&&ni>0&&ocf<0)flags.push("Muhasebe kârına rağmen faaliyetlerden nakit çıkışı var.");
+ let score=50,used=0;
+ const add=(v,fn)=>{if(v!==null){score+=fn(v);used++;}};
+ add(roe,v=>v>=20?15:v>=12?8:v>=5?0:-15);
+ add(roa,v=>v>=8?10:v>=4?5:v>=2?0:-10);
+ add(fcf,v=>v>0?12:-15);
+ add(nde,v=>v<=0?10:v<.5?5:v<1?0:v<2?-10:-18);
+ add(cashDebt,v=>v>=.5?8:v>=.2?0:-8);
+ add(conversion,v=>v>=1?8:v>=.5?0:-8);
+ score=Math.max(0,Math.min(100,Math.round(score)));
+ const label=used<3?"VERİ YETERSİZ":score>=70?"SAĞLAM":score>=45?"İZLE":"KRİTİK";
+ return {ticker,score:used<3?null:score,label,roe,roa,fcf,netDebt,netDebtEquity:nde,cashDebt,cashConversion:conversion,flags,missing,period:f.period||f.period_label,source:f.source};
+}
+function renderXray(){
+ const rows=stocks.map(s=>buildXray(s.ticker)).filter(Boolean);
+ const count=fn=>rows.filter(fn).length;
+ document.getElementById("xrTotal").textContent=rows.length;
+ document.getElementById("xrHealthy").textContent=count(x=>x.label==="SAĞLAM");
+ document.getElementById("xrWatch").textContent=count(x=>x.label==="İZLE");
+ document.getElementById("xrCritical").textContent=count(x=>x.label==="KRİTİK"||x.label==="VERİ YETERSİZ");
+ const filter=document.getElementById("xrayFilter").value,term=document.getElementById("xraySearch").value.trim().toUpperCase(),sort=document.getElementById("xraySort").value;
+ let list=rows.filter(x=>(!term||x.ticker.includes(term))&&(filter==="ALL"||(filter==="HEALTHY"&&x.label==="SAĞLAM")||(filter==="WATCH"&&x.label==="İZLE")||(filter==="CRITICAL"&&x.label==="KRİTİK")||(filter==="MISSING"&&x.label==="VERİ YETERSİZ")));
+ list.sort((a,b)=>sort==="debt"?(b.netDebtEquity??-999)-(a.netDebtEquity??-999):sort==="roe"?(b.roe??-999)-(a.roe??-999):sort==="fcf"?(a.fcf??Infinity)-(b.fcf??Infinity):(a.score??-1)-(b.score??-1));
+ document.getElementById("xrayRows").innerHTML=list.map(x=>'<tr class="stock-row" data-xray="'+esc(x.ticker)+'"><td><b>'+esc(x.ticker)+'</b></td><td>'+ (x.score===null?"—":x.score+"/100 · "+x.label)+'</td><td>'+fmt(x.roe)+'%</td><td>'+fmt(x.roa)+'%</td><td>'+fmt(x.fcf)+'</td><td>'+(x.netDebtEquity===null?"—":fmt(x.netDebtEquity)+"x")+'</td><td>'+(x.cashDebt===null?"—":fmt(x.cashDebt*100)+"%")+'</td><td>'+(x.cashConversion===null?"—":fmt(x.cashConversion)+"x")+'</td><td title="'+esc(x.flags.join(" · "))+'">'+esc(x.flags.length?x.flags.join(" · "):"Belirgin uyarı yok")+'</td><td>'+esc(x.period||"—")+'</td></tr>').join("")||'<tr><td colspan="10">Bu filtrede sonuç yok.</td></tr>';
+ document.getElementById("xrayStatus").textContent=rows.length+" hisse tarandı · Finansal kaynak: İş Yatırım MaliTablo · Son rapor dönemleri hisse bazında gösterilir. Eksik kalemler puana sıfır yazılmaz.";
+}
+document.getElementById("xraySearch").addEventListener("input",renderXray);
+document.getElementById("xrayFilter").addEventListener("change",renderXray);
+document.getElementById("xraySort").addEventListener("change",renderXray);
+document.getElementById("xrayRows").addEventListener("click",e=>{const row=e.target.closest("tr[data-xray]");if(row)openStock(row.dataset.xray);});
 function proComposite(x){const m=x.motors||{},q=m.quality?.score,t=m.timing?.score,r=m.risk?.score;if(!valid(q)||!valid(t)||!valid(r))return null;return Math.round(Number(q)*.35+Number(t)*.30+Number(r)*.35);}
 function renderProScan(){
  const rows=motorData||[],count=k=>rows.filter(x=>x.decision===k).length;
@@ -716,7 +798,8 @@ row.addEventListener("click",()=>openStock(row.dataset.motorTicker));
 });
 renderProScan();renderSignalCenter();
 loadOwnershipTable();
-setAnalysisStatus("Analiz bağlantısı başarılı · "+motorData.length+" hisse · PRO Tarama ve Sinyal Merkezi hazır.");
+renderXray();
+setAnalysisStatus("Analiz bağlantısı başarılı · "+motorData.length+" hisse · PRO Tarama, Sinyal ve Sağlık Röntgeni hazır.");
 }catch(e){
 setAnalysisStatus("Analiz bağlantı hatası: "+e.message);
 }
