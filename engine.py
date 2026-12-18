@@ -349,24 +349,28 @@ def analyze(market, fundamentals, now_utc=None):
         accepted_market_status = {
             "DELAYED_OR_END_OF_DAY",
             "15_MINUTE_INTRADAY_BEST_EFFORT",
+            "MULTI_PROVIDER_DELAYED",
         }
         if market.get("market_data_status") not in accepted_market_status:
             blockers.append("Fiyat verisinin kaynağı/gecikme durumu doğrulanamadı")
 
         quote_age = num(record.get("quote_age_minutes"))
         quote_is_stale = (
-            record.get("quote_interval") == "15m"
-            and quote_age is not None
-            and quote_age > 240
+            record.get("quote_interval") != "15m"
+            or quote_age is None
+            or quote_age > 240
+            or record.get("quote_status") in {"STALE_LAST_KNOWN", "DELAYED_EOD_FALLBACK"}
         )
         session_open = bist_session_open(now_utc)
         quote_freshness = (
             "GECIKMIS_SEANS_ICI" if quote_is_stale and session_open
-            else "SEANS_DISI_SON_FIYAT" if quote_is_stale
-            else "GUNCEL"
+            else "GUNSONU_VEYA_YEDEK" if quote_is_stale
+            else "GUNCEL_15DK"
         )
         if quote_is_stale and session_open:
             blockers.append("Seans açıkken 15 dakikalık fiyat akışı 4 saatten eski")
+        elif quote_is_stale:
+            blockers.append("Fiyat 15 dakikalık akıştan değil; yalnızca gün sonu/yedek veya eski veri var")
 
         try:
             reference_now = now_utc or datetime.now(timezone.utc)
