@@ -195,7 +195,7 @@ def valuation_motor(record, fundamentals, market_multiples=None):
         income=num(fundamentals.get('net_income')); capital=num(fundamentals.get('paid_in_capital'))
         period=str(fundamentals.get('period') or '')
         if income is None or income<=0:
-            return {'status':'KARLILIK_YOK_VEYA_EKSI','fair_value':None,'discount_pct':None,'valuation_label':'Kâr bazlı değerleme yapılamaz','reasons':['Pozitif net kâr yok; F/K yöntemi uygulanmadı.']}
+            return {'status':'KARLILIK_YOK_VEYA_EKSI','fair_value':None,'discount_pct':None,'valuation_label':'Veri yetersiz','reasons':['Pozitif net kâr yok; F/K yöntemi uygulanmadı.']}
         if capital is None or capital<=0 or not period.endswith('-09-30'):
             return {'status':'VERI_YETERSIZ','fair_value':None,'discount_pct':None,'valuation_label':'Veri yetersiz','reasons':['Ödenmiş sermaye veya karşılaştırılabilir 9 aylık dönem eksik.']}
         if not market_multiples or market_multiples.get('status')!='CALCULATED_BIST_WIDE':
@@ -209,7 +209,7 @@ def valuation_motor(record, fundamentals, market_multiples=None):
         return {'status':'VERI_YETERSIZ','fair_value':None,'discount_pct':None,'valuation_label':'Veri yetersiz','reasons':['HBK veya referans F/K geçersiz.']}
     low=eps*(low_pe if low_pe and low_pe>0 else pe*.8); base=eps*pe; high=eps*(high_pe if high_pe and high_pe>0 else pe*1.2)
     discount=(base-price)/base*100; upside=(base/price-1)*100
-    label='Çok ucuz (model)' if discount>=30 else 'İskontolu (model)' if discount>=15 else 'Makul altı (model)' if discount>=5 else 'Ederinde (model)' if discount>-5 else 'Pahalı (model)' if discount>-15 else 'Çok pahalı (model)'
+    label='Çok ucuz' if discount>=30 else 'İskontolu' if discount>=15 else 'Makul altı' if discount>=5 else 'Ederinde' if discount>-5 else 'Pahalı' if discount>-15 else 'Çok pahalı'
     return {'status':'HESAPLANDI_TAHMIN','fair_value':round(base,2),'range_low':round(low,2),'range_high':round(high,2),'discount_pct':round(discount,2),'upside_pct':round(upside,2),'valuation_label':label,'method':method,'confidence':confidence,'estimated_eps':round(eps,4),'reference_pe':round(pe,3),'reference_pe_low':round(low_pe,3) if low_pe else None,'reference_pe_high':round(high_pe,3) if high_pe else None,'eps_source':eps_source,'reference_pe_source':pe_source,'reference_sample_count':(market_multiples or {}).get('sample_count'),'financial_period':fundamentals.get('period'),'assumptions':['9 aylık net kâr 4/3 ile yıllıklandırıldı; mevsimsellik ve tek seferlik kalemler ayrıştırılmadı.','Tahmini HBK 1 TL nominal pay varsayımıyla net kâr/ödenmiş sermaye üzerinden hesaplandı; raporlanmış seyreltilmiş HBK değildir.','Referans çarpan sektör medyanı değil, BIST geneli medyanıdır.'],'reasons':[f'Tahmini HBK {eps:.4f} TL',f'Referans F/K {pe:.2f}x',f'Karşılaştırma örneklemi {(market_multiples or {}).get("sample_count",0)} şirket','Sonuç tahmindir; tek seferlik kâr ve sektör farkları ayrıca incelenmelidir.']}
 
 def risk_motor(record, fundamentals):
@@ -325,7 +325,7 @@ def analyze(market, fundamentals, now_utc=None):
         session_open = bist_session_open(now_utc)
         quote_freshness = (
             "GECIKMIS_SEANS_ICI" if quote_is_stale and session_open
-            else "GUNSONU_VEYA_YEDEK" if quote_is_stale
+            else "SEANS_DISI_SON_FIYAT" if quote_is_stale
             else "GUNCEL_15DK"
         )
         if quote_is_stale and session_open:
