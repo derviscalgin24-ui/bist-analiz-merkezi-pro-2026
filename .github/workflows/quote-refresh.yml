@@ -1,6 +1,11 @@
 name: BIST 15 Minute Quote Refresh
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "engine.py"
+      - ".github/workflows/quote-refresh.yml"
   workflow_dispatch:
   schedule:
     # Weekdays, roughly the BIST session (UTC; best-effort scheduling).
