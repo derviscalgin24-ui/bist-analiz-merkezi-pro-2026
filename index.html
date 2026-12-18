@@ -237,6 +237,7 @@ if(row)openStock(row.dataset.ticker);
 });
 
 function openStock(ticker){
+document.querySelectorAll('nav button[data-tab]').forEach(b=>{const active=b.dataset.tab==='overview';b.classList.toggle('active',active);const section=document.getElementById(b.dataset.tab);if(section)section.classList.toggle('active',active);});
 const s=stocks.find(x=>String(x.ticker)===String(ticker));
 if(!s)return;
 const box=document.getElementById("stockDetail");
@@ -341,20 +342,22 @@ async function loadAndDrawChart(ticker){
   const support=Math.min(...candles.slice(-60).map(c=>c.low)),resistance=Math.max(...candles.slice(-60).map(c=>c.high));
   cs.createPriceLine({price:support,color:"#27c28a",lineWidth:1,lineStyle:2,axisLabelVisible:true,title:"Destek"});
   cs.createPriceLine({price:resistance,color:"#ff6677",lineWidth:1,lineStyle:2,axisLabelVisible:true,title:"Direnç"});
+  const quotePrice=Number(stocks.find(x=>String(x.ticker)===String(ticker))?.price);
+  if(Number.isFinite(quotePrice)&&quotePrice>0)cs.createPriceLine({price:quotePrice,color:"#f3c969",lineWidth:2,lineStyle:0,axisLabelVisible:true,title:"Son fiyat"});
   const markers=[];for(let i=Math.max(26,from);i<all.length;i++){const crossUp=e20[i]>e50[i]&&e20[i-1]<=e50[i-1],crossDown=e20[i]<e50[i]&&e20[i-1]>=e50[i-1],buy=crossUp&&mc.hist[i]>0&&rsi[i]<70,sell=crossDown&&(mc.hist[i]<0||rsi[i]>70);if(buy)markers.push({time:all[i].time,position:"belowBar",color:"#27c28a",shape:"arrowUp",text:"AL"});if(sell)markers.push({time:all[i].time,position:"aboveBar",color:"#ff6677",shape:"arrowDown",text:"SAT"});}
   cs.setMarkers(markers);
   const rh=document.getElementById("rsiChart"),rc=chartBase(rh,150),rs=rc.addLineSeries({color:"#d6a7ff",lineWidth:2,priceLineVisible:false});rs.setData(fmtLine(rsi));rc.applyOptions({rightPriceScale:{scaleMargins:{top:.12,bottom:.12}}});rs.createPriceLine({price:70,color:"#ff6677",lineStyle:2,title:"70"});rs.createPriceLine({price:30,color:"#27c28a",lineStyle:2,title:"30"});
   const mh=document.getElementById("macdChart"),mcChart=chartBase(mh,170),ml=mcChart.addLineSeries({color:"#72b7ff",lineWidth:2,priceLineVisible:false}),ms=mcChart.addLineSeries({color:"#f3c969",lineWidth:2,priceLineVisible:false}),mhist=mcChart.addHistogramSeries({priceLineVisible:false});ml.setData(fmtLine(mc.line));ms.setData(fmtLine(mc.signal));mhist.setData(candles.map((c,i)=>({time:c.time,value:mc.hist[from+i],color:mc.hist[from+i]>=0?"rgba(39,194,138,.65)":"rgba(255,102,119,.65)"})));
   const charts=[pc,rc,mcChart];chartObjects=charts;let syncing=false;charts.forEach(a=>a.timeScale().subscribeVisibleLogicalRangeChange(range=>{if(!range||syncing)return;syncing=true;charts.forEach(b=>{if(b!==a)try{b.timeScale().setVisibleLogicalRange(range);}catch(e){}});syncing=false;}));pc.timeScale().fitContent();const visible=pc.timeScale().getVisibleLogicalRange();if(visible){rc.timeScale().setVisibleLogicalRange(visible);mcChart.timeScale().setVisibleLogicalRange(visible);}
   status.textContent=candles.length+" günlük mum · "+new Date(candles[0].time*1000).toLocaleDateString("tr-TR")+" – "+new Date(candles[candles.length-1].time*1000).toLocaleDateString("tr-TR")+" · Grafiği parmakla sürükle, yakınlaştırmak için sıkıştır.";
-  const last=all.length-1,atr=all.slice(-15).reduce((a,c,i,arr)=>{const prev=arr[i-1]||all[all.length-16];return a+Math.max(c.high-c.low,Math.abs(c.high-prev.close),Math.abs(c.low-prev.close));},0)/14;
+  const last=all.length-1,recent=all.slice(-15);let atr=0;for(let i=1;i<recent.length;i++){const c=recent[i],prev=recent[i-1];atr+=Math.max(c.high-c.low,Math.abs(c.high-prev.close),Math.abs(c.low-prev.close));}atr/=14;
   const sig=markers.filter(x=>x.time>=candles[0].time);document.getElementById("signalSummary").innerHTML="<b>Son teknik durum:</b> RSI "+(Number.isFinite(rsi[last])?rsi[last].toFixed(1):"—")+" · MACD "+mc.line[last].toFixed(3)+" · ATR14 "+atr.toFixed(2)+" TL · Destek "+support.toFixed(2)+" TL · Direnç "+resistance.toFixed(2)+" TL<br><b>Grafikte görünen sinyaller:</b> "+sig.length+" (EMA20/50 kesişimi + MACD histogram ve RSI filtresi). Son sinyal: "+(sig.length?(sig[sig.length-1].text+" · "+new Date(sig[sig.length-1].time*1000).toLocaleDateString("tr-TR")):"Seçilen aralıkta yok")+".";
   document.querySelectorAll("[data-range]").forEach(b=>{b.classList.toggle("primary",Number(b.dataset.range)===chartRange);b.onclick=()=>{chartRange=Number(b.dataset.range);loadAndDrawChart(activeTicker);};});
   [["toggleEma20",()=>showEma20=!showEma20,()=>showEma20],["toggleEma50",()=>showEma50=!showEma50,()=>showEma50],["toggleEma100",()=>showEma100=!showEma100,()=>showEma100],["toggleEma200",()=>showEma200=!showEma200,()=>showEma200]].forEach(([id,toggle,get])=>{const b=document.getElementById(id);b.onclick=()=>{toggle();loadAndDrawChart(activeTicker);};b.classList.toggle("primary",get());});
   document.getElementById("toggleBB").onclick=()=>{showBB=!showBB;loadAndDrawChart(activeTicker);};
   document.getElementById("toggleVolume").onclick=()=>{showVolume=!showVolume;loadAndDrawChart(activeTicker);};
   document.getElementById("toggleBB").classList.toggle("primary",showBB);document.getElementById("toggleVolume").classList.toggle("primary",showVolume);
-  window.addEventListener("resize",()=>{chartObjects.forEach((c,i)=>{const el=document.getElementById(["priceChart","rsiChart","macdChart"][i]);if(el)c.applyOptions({width:el.clientWidth});});},{once:true});
+  if(!window.__bistChartResizeBound){window.__bistChartResizeBound=true;window.addEventListener("resize",()=>{chartObjects.forEach((c,i)=>{const el=document.getElementById(["priceChart","rsiChart","macdChart"][i]);if(el)c.applyOptions({width:el.clientWidth});});});}
  }catch(e){status.textContent="Grafik yüklenemedi: "+e.message;}
 }
 
