@@ -123,3 +123,28 @@ def test_intraday_market_status_is_accepted_and_analysis_uses_quote_price():
     out = analyze(market, sample_fundamentals())["records"][0]
     assert out["price"] == 11
     assert out["decision"] != "VERI_BEKLE"
+
+
+def test_stale_quote_outside_bist_session_does_not_block_but_never_signals_buy():
+    from datetime import datetime, timezone
+    market = sample_market()
+    market["market_data_status"] = "15_MINUTE_INTRADAY_BEST_EFFORT"
+    market["records"][0].update({"quote_interval": "15m", "quote_age_minutes": 500})
+    # Friday 05:00 Istanbul: market closed.
+    now = datetime(2026, 12, 18, 2, 0, tzinfo=timezone.utc)
+    out = analyze(market, sample_fundamentals(), now_utc=now)["records"][0]
+    assert "Seans açıkken" not in " ".join(out["blockers"])
+    assert out["quote_freshness"] == "SEANS_DISI_SON_FIYAT"
+    assert out["decision"] == "IZLE_BEKLE"
+
+
+def test_stale_quote_during_bist_session_blocks_analysis():
+    from datetime import datetime, timezone
+    market = sample_market()
+    market["market_data_status"] = "15_MINUTE_INTRADAY_BEST_EFFORT"
+    market["records"][0].update({"quote_interval": "15m", "quote_age_minutes": 500})
+    # Friday 11:00 Istanbul: market open (approximate session window).
+    now = datetime(2026, 12, 18, 8, 0, tzinfo=timezone.utc)
+    out = analyze(market, sample_fundamentals(), now_utc=now)["records"][0]
+    assert out["decision"] == "VERI_BEKLE"
+    assert out["quote_freshness"] == "GECIKMIS_SEANS_ICI"
