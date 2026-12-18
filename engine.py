@@ -132,18 +132,15 @@ def quality_motor(fundamentals):
         else -3
     )
 
-    reasons = []
-    reasons.append(
+    reasons = [
+        f"ROE %{roe:.2f} " + ("(güçlü)" if roe >= 20 else "(makul)" if roe >= 12 else "(zayıf)" if roe < 5 else "(orta)"),
+        f"ROA %{roa:.2f} " + ("(güçlü)" if roa >= 8 else "(makul)" if roa >= 4 else "(zayıf)" if roa < 2 else "(orta)"),
         "Yatırım harcaması sonrası serbest nakit akışı pozitif"
-        if fcf > 0 else "Serbest nakit akışı negatif"
-    )
-    reasons.append(
+        if fcf > 0 else "Serbest nakit akışı negatif",
         "Net nakit pozisyonu"
         if net_debt <= 0
-        else "Net borç/özkaynak yüksek"
-        if net_debt_ratio > 1.5
-        else "Net borç pozisyonu"
-    )
+        else f"Net borç/özkaynak %{net_debt_ratio * 100:.1f}"
+    ]
 
     capital = num(fundamentals.get("paid_in_capital"))
     net_income_capital_pct = (
@@ -339,8 +336,16 @@ def analyze(market, fundamentals):
         if timing.get("score") is None:
             blockers.append("Teknik veri eksik")
 
-        if market.get("market_data_status") != "DELAYED_OR_END_OF_DAY":
-            blockers.append("Fiyat verisinin gecikmeli/gün sonu durumu doğrulanamadı")
+        accepted_market_status = {
+            "DELAYED_OR_END_OF_DAY",
+            "15_MINUTE_INTRADAY_BEST_EFFORT",
+        }
+        if market.get("market_data_status") not in accepted_market_status:
+            blockers.append("Fiyat verisinin kaynağı/gecikme durumu doğrulanamadı")
+
+        quote_age = num(record.get("quote_age_minutes"))
+        if record.get("quote_interval") == "15m" and quote_age is not None and quote_age > 240:
+            blockers.append("15 dakikalık fiyat akışı 4 saatten eski")
 
         try:
             price_date = date.fromisoformat(str(record.get("as_of"))[:10])
