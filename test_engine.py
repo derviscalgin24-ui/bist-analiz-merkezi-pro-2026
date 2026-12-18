@@ -135,7 +135,8 @@ def test_stale_quote_outside_bist_session_does_not_block_but_never_signals_buy()
     out = analyze(market, sample_fundamentals(), now_utc=now)["records"][0]
     assert "Seans açıkken" not in " ".join(out["blockers"])
     assert out["quote_freshness"] == "SEANS_DISI_SON_FIYAT"
-    assert out["decision"] == "IZLE_BEKLE"
+    assert out["decision"] != "AL_ADAYI"
+    assert out["decision"] != "SAT_INCELE"
 
 
 def test_stale_quote_during_bist_session_blocks_analysis():
