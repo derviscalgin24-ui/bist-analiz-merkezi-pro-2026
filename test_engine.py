@@ -113,3 +113,13 @@ def test_negative_equity_not_good_quality():
     fundamentals["equity"] = -10
 
     assert quality_motor(fundamentals)["status"] == "SERMAYE_RISKI"
+
+def test_intraday_market_status_is_accepted_and_analysis_uses_quote_price():
+    market = sample_market()
+    market["market_data_status"] = "15_MINUTE_INTRADAY_BEST_EFFORT"
+    market["records"][0]["price"] = 11
+    market["records"][0]["quote_interval"] = "15m"
+    market["records"][0]["quote_age_minutes"] = 30
+    out = analyze(market, sample_fundamentals())["records"][0]
+    assert out["price"] == 11
+    assert out["decision"] != "VERI_BEKLE"
