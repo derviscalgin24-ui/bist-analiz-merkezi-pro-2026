@@ -148,3 +148,32 @@ def test_stale_quote_during_bist_session_blocks_analysis():
     out = analyze(market, sample_fundamentals(), now_utc=now)["records"][0]
     assert out["decision"] == "VERI_BEKLE"
     assert out["quote_freshness"] == "GECIKMIS_SEANS_ICI"
+
+def test_bist_wide_valuation_is_explicitly_estimated_and_uses_current_universe():
+    market = {
+        "records": [
+            {"ticker": f"S{i}", "price": 10 + i / 10}
+            for i in range(40)
+        ]
+    }
+    companies = {
+        f"S{i}": {
+            "net_income": 100 + i,
+            "paid_in_capital": 100,
+            "period": "2026-09-30",
+        }
+        for i in range(40)
+    }
+    from engine import market_valuation_multiples
+    refs = market_valuation_multiples(market, companies)
+    assert refs["status"] == "CALCULATED_BIST_WIDE"
+    assert refs["sample_count"] == 40
+    result = valuation_motor(
+        {"price": 10},
+        companies["S0"],
+        refs,
+    )
+    assert result["status"] == "HESAPLANDI_TAHMIN"
+    assert result["confidence"] == "DUSUK"
+    assert result["estimated_eps"] > 0
+    assert "raporlanmış seyreltilmiş HBK değildir" in " ".join(result["assumptions"])
