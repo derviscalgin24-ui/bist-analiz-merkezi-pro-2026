@@ -246,9 +246,9 @@ const item=(label,value,suffix="")=>`
 <div class="detail-item"><small>${label}</small><strong>${fmt(value)}${suffix}</strong></div>`;
 
 document.getElementById("detailBody").innerHTML=`
-<div class="panel" style="margin:12px 0"><h3>Fiyat grafiği · Günlük mum</h3><p class="muted small">Kaynak: data/history.json · 2 yıllık günlük OHLCV. EMA20/EMA50 ve son 60 günlük aralık gösterilir.</p><div class="actions chart-controls">
+<div class="panel" style="margin:12px 0"><h3>Fiyat grafiği · Günlük mum</h3><p class="muted small">Kaynak: data/history.json · 2 yıllık günlük OHLCV. EMA çizgileri ayrı ayrı açılıp kapatılabilir.</p><div class="actions chart-controls">
 <button class="btn" data-range="63">3 Ay</button><button class="btn" data-range="126">6 Ay</button><button class="btn primary" data-range="252">1 Yıl</button><button class="btn" data-range="504">2 Yıl</button>
-<button class="btn" id="toggleEma">EMA 20/50</button><button class="btn" id="toggleBB">Bollinger</button><button class="btn" id="toggleVolume">Hacim</button>
+<button class="btn primary" id="toggleEma20">EMA 20</button><button class="btn primary" id="toggleEma50">EMA 50</button><button class="btn primary" id="toggleEma100">EMA 100</button><button class="btn primary" id="toggleEma200">EMA 200</button><button class="btn" id="toggleBB">Bollinger</button><button class="btn" id="toggleVolume">Hacim</button>
 </div><div id="chartStatus" class="muted small">Grafik verisi yükleniyor…</div><div id="priceChart" style="width:100%;height:430px;overflow:hidden"></div><h3>RSI 14</h3><div id="rsiChart" style="width:100%;height:150px"></div><h3>MACD 12/26/9</h3><div id="macdChart" style="width:100%;height:170px"></div><div id="signalSummary" class="result muted"></div></div>
 <div class="detail-grid">
 ${item("Son fiyat",s.price," TL")}
@@ -310,7 +310,7 @@ function ema(values,period){
  values.forEach(v=>{prev=prev===null?v:v*k+prev*(1-k);out.push(prev);});
  return out;
 }
-let activeTicker=null,chartRange=252,showEma=true,showBB=true,showVolume=true,chartObjects=[];
+let activeTicker=null,chartRange=252,showEma20=true,showEma50=true,showEma100=false,showEma200=false,showBB=true,showVolume=true,chartObjects=[];
 function sma(values,period){return values.map((_,i)=>i+1<period?null:values.slice(i+1-period,i+1).reduce((a,b)=>a+b,0)/period);}
 function stddev(values,period,means){return values.map((_,i)=>{if(i+1<period)return null;const a=values.slice(i+1-period,i+1),m=means[i];return Math.sqrt(a.reduce((z,v)=>z+(v-m)**2,0)/period);});}
 function rsiSeries(values,period=14){let out=Array(values.length).fill(null),gain=0,loss=0;if(values.length<=period)return out;for(let i=1;i<=period;i++){const d=values[i]-values[i-1];gain+=Math.max(0,d);loss+=Math.max(0,-d);}let ag=gain/period,al=loss/period;out[period]=al===0?100:100-100/(1+ag/al);for(let i=period+1;i<values.length;i++){const d=values[i]-values[i-1];ag=(ag*(period-1)+Math.max(0,d))/period;al=(al*(period-1)+Math.max(0,-d))/period;out[i]=al===0?100:100-100/(1+ag/al);}return out;}
@@ -325,14 +325,16 @@ async function loadAndDrawChart(ticker){
   if(!historyCache){if(!historyPromise)historyPromise=fetch("./data/history.json?ts="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("history.json HTTP "+r.status);return r.json();});historyCache=await historyPromise;}
   const raw=historyCache.records?.[ticker];if(!Array.isArray(raw)||raw.length<35)throw Error("Bu hisse için en az 35 günlük mum verisi yok.");
   const all=raw.filter(x=>x.length>=6&&Number.isFinite(Number(x[0]))).map(x=>({time:Number(x[0]),open:+x[1],high:+x[2],low:+x[3],close:+x[4],volume:+x[5]||0}));
-  const candles=all.slice(-chartRange),closes=all.map(x=>x.close),e20=ema(closes,20),e50=ema(closes,50),mid=sma(closes,20),sd=stddev(closes,20,mid),rsi=rsiSeries(closes),mc=macdSeries(closes);
+  const candles=all.slice(-chartRange),closes=all.map(x=>x.close),e20=ema(closes,20),e50=ema(closes,50),e100=ema(closes,100),e200=ema(closes,200),mid=sma(closes,20),sd=stddev(closes,20,mid),rsi=rsiSeries(closes),mc=macdSeries(closes);
   const from=all.length-candles.length,cut=a=>a.slice(from),fmtLine=(arr)=>candles.map((c,i)=>({time:c.time,value:arr[from+i]})).filter(x=>Number.isFinite(x.value));
   clearCharts();
   const pc=chartBase(host,430),cs=pc.addCandlestickSeries({upColor:"#27c28a",downColor:"#ff6677",borderUpColor:"#27c28a",borderDownColor:"#ff6677",wickUpColor:"#27c28a",wickDownColor:"#ff6677"});
   cs.setData(candles.map(c=>({time:c.time,open:c.open,high:c.high,low:c.low,close:c.close})));
   const vol=pc.addHistogramSeries({priceFormat:{type:"volume"},priceScaleId:"",scaleMargins:{top:.82,bottom:0}});vol.setData(candles.map(c=>({time:c.time,value:c.volume,color:c.close>=c.open?"rgba(39,194,138,.42)":"rgba(255,102,119,.42)"})));vol.applyOptions({visible:showVolume});
-  const ema20=pc.addLineSeries({color:"#f3c969",lineWidth:2,priceLineVisible:false,lastValueVisible:true});ema20.setData(fmtLine(e20));ema20.applyOptions({visible:showEma});
-  const ema50=pc.addLineSeries({color:"#72b7ff",lineWidth:2,priceLineVisible:false,lastValueVisible:true});ema50.setData(fmtLine(e50));ema50.applyOptions({visible:showEma});
+  const ema20=pc.addLineSeries({color:"#f3c969",lineWidth:2,priceLineVisible:false,lastValueVisible:true});ema20.setData(fmtLine(e20));ema20.applyOptions({visible:showEma20});
+  const ema50=pc.addLineSeries({color:"#72b7ff",lineWidth:2,priceLineVisible:false,lastValueVisible:true});ema50.setData(fmtLine(e50));ema50.applyOptions({visible:showEma50});
+  const ema100=pc.addLineSeries({color:"#c792ea",lineWidth:2,priceLineVisible:false,lastValueVisible:true});ema100.setData(fmtLine(e100));ema100.applyOptions({visible:showEma100});
+  const ema200=pc.addLineSeries({color:"#ff8f70",lineWidth:2,priceLineVisible:false,lastValueVisible:true});ema200.setData(fmtLine(e200));ema200.applyOptions({visible:showEma200});
   const bbU=pc.addLineSeries({color:"rgba(168,140,255,.9)",lineWidth:1,priceLineVisible:false,lastValueVisible:false});bbU.setData(fmtLine(mid.map((v,i)=>v===null||sd[i]===null?null:v+2*sd[i])));bbU.applyOptions({visible:showBB});
   const bbL=pc.addLineSeries({color:"rgba(168,140,255,.9)",lineWidth:1,priceLineVisible:false,lastValueVisible:false});bbL.setData(fmtLine(mid.map((v,i)=>v===null||sd[i]===null?null:v-2*sd[i])));bbL.applyOptions({visible:showBB});
   const bbM=pc.addLineSeries({color:"rgba(168,140,255,.45)",lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false});bbM.setData(fmtLine(mid));bbM.applyOptions({visible:showBB});
@@ -348,10 +350,10 @@ async function loadAndDrawChart(ticker){
   const last=all.length-1,atr=all.slice(-15).reduce((a,c,i,arr)=>{const prev=arr[i-1]||all[all.length-16];return a+Math.max(c.high-c.low,Math.abs(c.high-prev.close),Math.abs(c.low-prev.close));},0)/14;
   const sig=markers.filter(x=>x.time>=candles[0].time);document.getElementById("signalSummary").innerHTML="<b>Son teknik durum:</b> RSI "+(Number.isFinite(rsi[last])?rsi[last].toFixed(1):"—")+" · MACD "+mc.line[last].toFixed(3)+" · ATR14 "+atr.toFixed(2)+" TL · Destek "+support.toFixed(2)+" TL · Direnç "+resistance.toFixed(2)+" TL<br><b>Grafikte görünen sinyaller:</b> "+sig.length+" (EMA20/50 kesişimi + MACD histogram ve RSI filtresi). Son sinyal: "+(sig.length?(sig[sig.length-1].text+" · "+new Date(sig[sig.length-1].time*1000).toLocaleDateString("tr-TR")):"Seçilen aralıkta yok")+".";
   document.querySelectorAll("[data-range]").forEach(b=>{b.classList.toggle("primary",Number(b.dataset.range)===chartRange);b.onclick=()=>{chartRange=Number(b.dataset.range);loadAndDrawChart(activeTicker);};});
-  document.getElementById("toggleEma").onclick=()=>{showEma=!showEma;loadAndDrawChart(activeTicker);};
+  [["toggleEma20",()=>showEma20=!showEma20,()=>showEma20],["toggleEma50",()=>showEma50=!showEma50,()=>showEma50],["toggleEma100",()=>showEma100=!showEma100,()=>showEma100],["toggleEma200",()=>showEma200=!showEma200,()=>showEma200]].forEach(([id,toggle,get])=>{const b=document.getElementById(id);b.onclick=()=>{toggle();loadAndDrawChart(activeTicker);};b.classList.toggle("primary",get());});
   document.getElementById("toggleBB").onclick=()=>{showBB=!showBB;loadAndDrawChart(activeTicker);};
   document.getElementById("toggleVolume").onclick=()=>{showVolume=!showVolume;loadAndDrawChart(activeTicker);};
-  document.getElementById("toggleEma").classList.toggle("primary",showEma);document.getElementById("toggleBB").classList.toggle("primary",showBB);document.getElementById("toggleVolume").classList.toggle("primary",showVolume);
+  document.getElementById("toggleBB").classList.toggle("primary",showBB);document.getElementById("toggleVolume").classList.toggle("primary",showVolume);
   window.addEventListener("resize",()=>{chartObjects.forEach((c,i)=>{const el=document.getElementById(["priceChart","rsiChart","macdChart"][i]);if(el)c.applyOptions({width:el.clientWidth});});},{once:true});
  }catch(e){status.textContent="Grafik yüklenemedi: "+e.message;}
 }
@@ -369,7 +371,9 @@ stocks=j.records;
 meta=j;
 render();
 const d=(j.generated_at||"").replace("T"," ").replace("+00:00"," UTC");
-box.innerHTML='<b class="good">Otomatik veri bağlantısı başarılı.</b> Veriler gecikmeli/gün sonudur; canlı değildir. Son üretim: '+esc(d);
+const q=j.quote_generated_at?new Date(j.quote_generated_at).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"}):"—";
+const qstatus=j.quote_status||"GÜNLÜK / GECİKMELİ";
+box.innerHTML='<b class="good">Veri bağlantısı başarılı.</b> Fiyat akışı: '+esc(qstatus)+' · Son fiyat güncellemesi: '+esc(q)+' · 15 dk sağlayıcı verisi garanti değildir; gecikme ve eksik hisse olabilir. Günlük teknik geçmiş: '+esc(d);
 document.getElementById("dataInfo").textContent=
 `${stocks.length} kayıt okundu. Evren ${j.universe_count??"—"}; veri alınamayan ${j.missing_count??"—"}. Kaynak: ${j.price_source||"—"}. Şema: ${j.schema_version??"—"}.`;
 }catch(e){
