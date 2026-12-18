@@ -57,8 +57,9 @@ def to_utc(value):
 
 
 def quote_age(stamp, now):
-    """Return quote age in minutes."""
-    return round((now - stamp).total_seconds() / 60, 1)
+    """Return non-negative quote age in minutes."""
+    seconds = (now - stamp).total_seconds()
+    return max(0.0, round(seconds / 60, 1))
 
 
 def valid_price(value):
@@ -83,15 +84,18 @@ def bist_session_open(now):
 
 def intraday_bar_is_usable(stamp, now):
     """Accept recent intraday candles only."""
-    age = quote_age(stamp, now)
+    seconds = (now - stamp).total_seconds()
 
-    # Reject timestamps that appear to be in the future.
-    if age < -2:
+    # Reject timestamps more than one minute in the future.
+    if seconds < -60:
         return False
+
+    age = quote_age(stamp, now)
 
     if age > 45:
         return False
 
+    # During the BIST session, today's Istanbul date is required.
     if bist_session_open(now):
         local_now = now.astimezone(ISTANBUL).date()
         local_stamp = stamp.astimezone(ISTANBUL).date()
@@ -100,6 +104,16 @@ def intraday_bar_is_usable(stamp, now):
             return False
 
     return True
+
+
+def localize_index(index):
+    """Return a DatetimeIndex converted to Istanbul time."""
+    local_index = pd.DatetimeIndex(index)
+
+    if local_index.tz is None:
+        local_index = local_index.tz_localize("UTC")
+
+    return local_index.tz_convert(ISTANBUL)
 
 
 def frame_for(data, symbol):
@@ -134,6 +148,11 @@ def accept_intraday(record, frame, now):
     if frame is None or len(frame) < 2:
         return False
 
+    try:
+        local_index = localize_index(frame.index)
+    except Exception:
+        return False
+
     stamp = to_utc(frame.index[-1])
     age = quote_age(stamp, now)
     price = float(frame["Close"].iloc[-1])
@@ -144,12 +163,16 @@ def accept_intraday(record, frame, now):
     if not intraday_bar_is_usable(stamp, now):
         return False
 
-    last_day = frame.index[-1].date()
+    # Determine trading dates using Istanbul time, not UTC.
+    last_day = local_index[-1].date()
 
-    today = frame[frame.index.date == last_day]
-    previous_days = frame[frame.index.date < last_day]
+    today_mask = local_index.date == last_day
+    previous_mask = local_index.date < last_day
 
-    if previous_days.empty:
+    today = frame.loc[today_mask]
+    previous_days = frame.loc[previous_mask]
+
+    if today.empty or previous_days.empty:
         return False
 
     previous_close = float(previous_days["Close"].iloc[-1])
@@ -174,7 +197,7 @@ def accept_intraday(record, frame, now):
             (price / previous_close - 1) * 100, 3
         ),
         "volume": volume,
-        "as_of": stamp.date().isoformat(),
+        "as_of": last_day.isoformat(),
         "quote_time": stamp.isoformat(),
         "quote_age_minutes": age,
         "quote_interval": "15m",
@@ -283,7 +306,7 @@ def yahoo_chart_fallback(ticker, record, now):
             (price / previous_close - 1) * 100, 3
         ),
         "volume": day_volume,
-        "as_of": stamp.astimezone(ISTANBUL).date().isoformat(),
+        "as_of": local_day.isoformat(),
         "quote_time": stamp.isoformat(),
         "quote_age_minutes": quote_age(stamp, now),
         "quote_interval": "15m",
@@ -324,6 +347,7 @@ def stooq_daily_fallback(ticker, record, now):
     row = rows[-1]
     previous_row = rows[-2]
 
+    # This is a date marker for daily data, not an actual trade timestamp.
     stamp = datetime.strptime(
         row["Date"], "%Y-%m-%d"
     ).replace(tzinfo=timezone.utc)
@@ -551,9 +575,6 @@ def main():
     for record in records:
         record.pop("_quote_refreshed", None)
 
-    # Both timestamps are updated together.
-    # generated_at = market file generation time.
-    # quote_generated_at = quote collection completion time.
     completed_at = datetime.now(timezone.utc).isoformat()
 
     payload.update({
@@ -579,7 +600,8 @@ def main():
             "değerlendirilmelidir. Yahoo HTTP rotası aynı "
             "veri sağlayıcısının alternatif erişim yoludur. "
             "Stooq bağımsız günlük yedektir. Stale kayıtlar "
-            "güncel fiyat olarak kabul edilmez."
+            "güncel fiyat olarak kabul edilmez. Stooq quote_time "
+            "alanı gerçek işlem saati değil, günlük tarih işaretidir."
         ),
     })
 
