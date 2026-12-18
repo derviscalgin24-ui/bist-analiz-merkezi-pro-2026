@@ -71,7 +71,7 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <div class="stats">
 <div class="stat"><small>Verisi alınan hisse</small><strong id="nStocks">—</strong></div>
 <div class="stat"><small>Evren</small><strong id="universe">—</strong></div>
-<div class="stat"><small>Veri tarihi</small><strong id="dataDate" style="font-size:15px">—</strong></div>
+<div class="stat"><small>Son fiyat zamanı</small><strong id="dataDate" style="font-size:13px">—</strong></div>
 <div class="stat"><small>Eksik hisse</small><strong id="missing">—</strong></div>
 </div>
 
@@ -111,7 +111,7 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <table>
 <thead><tr>
 <th>Kod</th><th>Fiyat</th><th>Günlük %</th><th>Hacim</th>
-<th>RSI</th><th>MACD</th><th>MA20</th><th>MA50</th><th>MA200</th><th>Tarih</th>
+<th>RSI</th><th>MACD</th><th>MA20</th><th>MA50</th><th>MA200</th><th>Fiyat zamanı</th>
 </tr></thead>
 <tbody id="stockRows"><tr><td colspan="10">Veri yükleniyor…</td></tr></tbody>
 </table>
@@ -277,7 +277,7 @@ ${item("20 günlük ortalama hacim",s.avg_volume20)}
 ${item("Yıllıklandırılmış oynaklık",s.volatility20_annualized_pct,"%")}
 </div>
 <p class="muted small" style="margin-top:14px">
-Veri tarihi: ${esc(s.as_of||"—")}<br>
+Günlük mum tarihi: ${esc(s.as_of||"—")}<br>Son fiyat zamanı: ${esc(s.quote_time?new Date(s.quote_time).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"}):(s.as_of||"—"))}<br>15 dk fiyat verisi yaşı: ${fmt(s.quote_age_minutes)} dakika<br>
 Kaynak: ${esc(meta.price_source||"Yahoo Finance")}<br>
 Fiyat ve teknik veriler gösterilir. Temel analiz sonuçları aşağıda ayrıca yer alır.
 </p>`;
@@ -386,7 +386,7 @@ function render(){
 document.getElementById("nStocks").textContent=stocks.length;
 document.getElementById("universe").textContent=meta.universe_count??"—";
 document.getElementById("missing").textContent=meta.missing_count??"—";
-document.getElementById("dataDate").textContent=stocks[0]?.as_of||"—";
+document.getElementById("dataDate").textContent=stocks[0]?.quote_time?new Date(stocks[0].quote_time).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"}):(stocks[0]?.as_of||"—");
 document.getElementById("summary").innerHTML=
 `<b>${stocks.length}</b> hisse için fiyat ve teknik veri yüklendi.<br>
 Şirket evreni: <b>${meta.universe_count??"—"}</b><br>
@@ -426,7 +426,7 @@ document.getElementById("stockRows").innerHTML=arr.map(s=>`
 <td><b>${esc(s.ticker)}</b></td><td>${fmt(s.price)}</td>
 <td class="${Number(s.change_pct)>=0?"good":"bad"}">${fmt(s.change_pct)}%</td>
 <td>${fmt(s.volume)}</td><td>${fmt(s.rsi)}</td><td>${fmt(s.macd)}</td>
-<td>${fmt(s.ma20)}</td><td>${fmt(s.ma50)}</td><td>${fmt(s.ma200)}</td><td>${esc(s.as_of||"—")}</td>
+<td>${fmt(s.ma20)}</td><td>${fmt(s.ma50)}</td><td>${fmt(s.ma200)}</td><td>${esc(s.quote_time?new Date(s.quote_time).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"}):(s.as_of||"—"))}</td>
 </tr>`).join("")||'<tr><td colspan="10">Eşleşme yok</td></tr>';
 }
 
