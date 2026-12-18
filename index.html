@@ -66,7 +66,7 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 
 <main>
 <div class="notice" id="status">Veri dosyası yükleniyor…</div>
-<p id="analysisStatus">Analiz dosyaları bekleniyor…</p><div class="panel" id="quotePulse" style="margin:10px 0;border-color:#347fb2"><div class="actions" style="align-items:center;justify-content:space-between"><div><b>15 Dakikalık Fiyat Motoru</b><div id="quotePulseText" class="muted small">Fiyat kaynağı kontrol ediliyor…</div></div><button class="btn primary" id="refreshQuotesNow">Fiyatı yenile ↻</button></div><div class="muted small" id="quotePulseMeta">Kaynak zamanı ve veri gecikmesi kontrol ediliyor.</div></div>
+<p id="analysisStatus">Analiz dosyaları bekleniyor…</p><div class="panel" id="quotePulse" style="margin:10px 0;border-color:#347fb2"><div class="actions" style="align-items:center;justify-content:space-between"><div><b>15 Dakikalık Fiyat Motoru</b><div id="quotePulseText" class="muted small">Fiyat kaynağı kontrol ediliyor…</div></div><button class="btn primary" id="refreshQuotesNow">Sunucu verisini kontrol et ↻</button></div><div class="muted small" id="quotePulseMeta">Kaynak zamanı ve veri gecikmesi kontrol ediliyor.</div></div>
 
 <div class="stats">
 <div class="stat"><small>Verisi alınan hisse</small><strong id="nStocks">—</strong></div>
@@ -490,7 +490,7 @@ function updateQuotePulse(j){
  const text=document.getElementById("quotePulseText"),meta=document.getElementById("quotePulseMeta");
  if(!text||!meta)return;
  text.innerHTML='<b class="'+(status==="INTRADAY_DELAYED_PROVIDER_DEPENDENT"?"good":"warn")+'">'+esc(status)+'</b> · '+updated+' hisse güncellendi · '+missing+' eksik';
- meta.textContent="Son veri çekimi: "+when+" · Kaynak: "+(j.quote_source||"—")+" · Yahoo BIST fiyatları yaklaşık 15 dk gecikmelidir.";
+ const stamps=(j.records||[]).map(x=>x.quote_time).filter(Boolean).sort(); const lastStamp=stamps.length?new Date(stamps[stamps.length-1]).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"}):"—"; const fresh=(j.records||[]).filter(x=>Number.isFinite(Number(x.quote_age_minutes))&&Number(x.quote_age_minutes)<=30).length; meta.textContent="Son veri çekimi: "+when+" · Son hisse mum zamanı: "+lastStamp+" · Son 30 dk içinde fiyatı güncellenen: "+fresh+" · Kaynak: "+(j.quote_source||"—")+" · Yahoo BIST fiyatları yaklaşık 15 dk gecikmelidir.";
 }
 async function refreshQuotesNow(){
  const btn=document.getElementById("refreshQuotesNow"),text=document.getElementById("quotePulseText");
@@ -500,7 +500,7 @@ async function refreshQuotesNow(){
  if(!r.ok)throw Error("market.json HTTP "+r.status);
  const j=await r.json(),old=meta?.quote_generated_at||"";
  if(!meta||String(j.quote_generated_at||"")>=String(old)){meta=j;stocks=Array.isArray(j.records)?j.records:[];render();updateQuotePulse(j);}
- if(text)text.textContent="Sunucudaki en son fiyat dosyası kontrol edildi.";
+ if(text)text.textContent="Sunucudaki son fiyat dosyası kontrol edildi. Bu düğme yeni fiyat verisi üretmez.";
  }catch(e){if(text)text.textContent="Fiyat yenileme başarısız: "+e.message;}
  finally{if(btn)btn.disabled=false;}
 }
