@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-18T18:02:35.063800+00:00",
+  "generated_at": "2026-12-18T20:26:45.685067+00:00",
   "engine_version": "1.2.0",
-  "source_market_generated_at": "2026-12-18T17:12:14.152304+00:00",
-  "market_data_status": "DELAYED_OR_END_OF_DAY",
+  "source_market_generated_at": "2026-12-18T20:26:45.485497+00:00",
+  "market_data_status": "MULTI_PROVIDER_DELAYED",
   "fundamentals_as_of": "2026-12-18",
   "valuation_reference": {
     "status": "CALCULATED_BIST_WIDE",
