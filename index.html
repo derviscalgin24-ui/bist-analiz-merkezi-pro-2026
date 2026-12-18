@@ -83,6 +83,7 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <nav>
 <button class="active" data-tab="overview">Genel Bakış</button>
 <button data-tab="proscan">PRO Tarama Masası</button>
+<button data-tab="signalcenter">PRO Sinyal Merkezi</button>
 <button data-tab="techscan">Yapay Zekâ Teknik Tarama</button>
 <button data-tab="quality">1 · Kalite</button>
 <button data-tab="value">2 · Gerçek Değer</button>
@@ -135,6 +136,23 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 </section>
 
 
+<section id="signalcenter"><div class="panel">
+<h2>PRO Akıllı Sinyal Merkezi</h2>
+<p class="muted small">Finansal kalite + mevcut motor kararı + tarihsel teknik tarama + risk kontrollerini tek ekranda birleştirir. Bu puan olasılık sıralamasıdır; AL/SAT emri değildir. Eksik veri bulunan hisseye birleşik puan verilmez.</p>
+<div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="stat"><small>Ortak verisi olan</small><strong id="scReady">—</strong></div>
+<div class="stat"><small>Olumlu teknik</small><strong id="scBull">—</strong></div>
+<div class="stat"><small>Risk uyarısı</small><strong id="scRisk">—</strong></div>
+<div class="stat"><small>Veri engelli</small><strong id="scBlocked">—</strong></div></div>
+<div class="notice">Ağırlıklar: finansal kalite %30 · motor zamanlama %20 · risk dayanıklılığı %20 · teknik trend/formasyon %30. Mevcut motor kararı UZAK_DUR veya VERI_BEKLE ise olumlu sıralamaya alınmaz. Değerleme verisi olmayan hisse için adil değer varsayılmaz.</div>
+<div class="actions">
+<select id="scFilter" style="max-width:220px"><option value="ALL">Tüm hisseler</option><option value="SHORTLIST">Öncelikli izleme</option><option value="BULL">Olumlu teknik</option><option value="BEAR">Olumsuz teknik</option><option value="BLOCKED">Veri engelli</option></select>
+<input id="scSearch" placeholder="Hisse ara…" style="max-width:220px">
+</div>
+<p id="scStatus" class="muted small">Veri motorları bekleniyor…</p>
+<div class="tablewrap"><table><thead><tr><th>Hisse</th><th>Birleşik puan</th><th>Kalite</th><th>Zamanlama</th><th>Risk</th><th>Teknik puan</th><th>Teknik görünüm</th><th>Motor kararı</th><th>Değerleme</th><th>Kontrol / gerekçe</th></tr></thead><tbody id="scRows"><tr><td colspan="10">Veri yükleniyor…</td></tr></tbody></table></div>
+<p class="muted small">Teknik veri kaynağı: data/history.json · Finansal ve motor verisi: data/analysis.json. Veri zamanları ekrandaki Veri Merkezi ve analiz durumunda gösterilir. Ücretsiz kaynak akışı canlı borsa verisi değildir.</p>
+</div></section>
 <section id="proscan"><div class="panel">
 <h2>PRO Akıllı Tarama Masası</h2>
 <p class="muted small">Bütün mevcut analiz kayıtlarını kalite, zamanlama ve risk motorlarıyla sıralar. Bileşik puan bir AL sinyali değildir; karar sütunu motorun kendi kararını gösterir.</p>
@@ -482,6 +500,35 @@ document.getElementById("proSearch").addEventListener("input",renderProScan);
 
 
 let techScanResults=[];
+function renderSignalCenter(){
+ const tech=new Map(techScanResults.map(x=>[x.ticker,x]));
+ const base=motorData||[];
+ const rows=base.map(x=>{
+  const m=x.motors||{},t=tech.get(x.ticker),q=m.quality?.score,tm=m.timing?.score,r=m.risk?.score;
+  const ready=[q,tm,r,t?.score].every(valid);
+  const decision=x.decision||"KARAR_YOK";
+  const blocked=decision==="UZAK_DUR"||decision==="VERI_BEKLE"||!ready;
+  const score=ready?Math.round(Number(q)*.30+Number(tm)*.20+Number(r)*.20+Math.max(0,Math.min(100,(Number(t.score)+6)/12*100))*.30):null;
+  const shortlist=!blocked&&score>=65&&t.direction==="BULL";
+  const reason=[...(x.blockers||[]),...(m.quality?.reasons||[]).slice(0,2),...(t?.reasons||[]).slice(0,2)];
+  return {...x,tech:t,score,ready,blocked,shortlist,reason};
+ });
+ const count=(fn)=>rows.filter(fn).length;
+ document.getElementById("scReady").textContent=count(x=>x.ready);
+ document.getElementById("scBull").textContent=count(x=>x.tech?.direction==="BULL");
+ document.getElementById("scRisk").textContent=count(x=>valid(x.motors?.risk?.score)&&Number(x.motors.risk.score)<35);
+ document.getElementById("scBlocked").textContent=count(x=>x.blocked);
+ const filter=document.getElementById("scFilter")?.value||"ALL",term=(document.getElementById("scSearch")?.value||"").trim().toUpperCase();
+ let list=rows.filter(x=>(!term||x.ticker.includes(term))&&(filter==="ALL"||(filter==="SHORTLIST"&&x.shortlist)||(filter==="BULL"&&x.tech?.direction==="BULL")||(filter==="BEAR"&&x.tech?.direction==="BEAR")||(filter==="BLOCKED"&&x.blocked)));
+ list.sort((a,b)=>(b.score??-1)-(a.score??-1));
+ document.getElementById("scRows").innerHTML=list.map(x=>{
+  const m=x.motors||{},t=x.tech,v=m.valuation||{},label=x.blocked?"ENGELLİ":x.shortlist?"ÖNCELİKLİ İZLEME":t?.signal||"TEKNİK VERİ YOK";
+  const why=x.reason.join(" · ")||"Ek uyarı yok";
+  return '<tr class="stock-row" data-sc-ticker="'+esc(x.ticker)+'"><td><b>'+esc(x.ticker)+'</b></td><td>'+(x.score===null?"—":x.score+"/100")+'</td><td>'+fmt(m.quality?.score)+'</td><td>'+fmt(m.timing?.score)+'</td><td>'+fmt(m.risk?.score)+'</td><td>'+(t?fmt(t.score):"—")+'</td><td>'+esc(t?.signal||"Veri yok")+'</td><td>'+esc(x.decision||"—")+'</td><td>'+(valid(v.fair_value)?fmt(v.fair_value)+" TL":"Doğrulanmadı")+'</td><td title="'+esc(why)+'">'+esc(why.length>90?why.slice(0,87)+"…":why)+'</td></tr>';
+ }).join("")||'<tr><td colspan="10">Bu filtrede sonuç yok.</td></tr>';
+ document.getElementById("scStatus").textContent=rows.length+" hisse motor verisiyle eşleştirildi · "+techScanResults.length+" teknik tarama sonucu · "+rows.filter(x=>!x.ready).length+" hissede ortak puan için veri eksik.";
+}
+
 function scanTechOne(ticker,raw){
  if(!Array.isArray(raw)||raw.length<55)return null;
  const a=raw.filter(x=>Array.isArray(x)&&x.length>=6&&x.slice(0,5).every(v=>Number.isFinite(Number(v)))).map(x=>({ts:Number(x[0]),o:Number(x[1]),h:Number(x[2]),l:Number(x[3]),c:Number(x[4]),v:Number(x[5])||0}));
@@ -536,7 +583,7 @@ async function runTechnicalScan(){
   document.getElementById("techBear").textContent=techScanResults.filter(x=>x.direction==="BEAR").length;
   document.getElementById("techPattern").textContent=techScanResults.filter(x=>x.patterns.length).length;
   status.textContent=techScanResults.length+" hisse tarandı · Mum verisi: "+(historyCache.generated_at||"—")+" · Kaynak: "+(historyCache.source||"—")+" · Günlük kapanış verisi.";
-  renderTechnicalScan();
+  renderTechnicalScan();renderSignalCenter();
  }catch(e){status.textContent="Tarama hatası: "+e.message;body.innerHTML='<tr><td colspan="10">Tarihsel veri okunamadı.</td></tr>';}
 }
 function renderTechnicalScan(){
@@ -558,6 +605,9 @@ document.getElementById("launchTechScanner").addEventListener("click",()=>{
  document.getElementById("techscan").scrollIntoView({behavior:"smooth",block:"start"});
 });
 document.getElementById("techFilter").addEventListener("change",renderTechnicalScan);
+document.getElementById("scFilter").addEventListener("change",renderSignalCenter);
+document.getElementById("scSearch").addEventListener("input",renderSignalCenter);
+document.getElementById("scRows").addEventListener("click",e=>{const row=e.target.closest("tr[data-sc-ticker]");if(row)openStock(row.dataset.scTicker);});
 document.getElementById("techSort").addEventListener("change",renderTechnicalScan);
 document.getElementById("techScanRows").addEventListener("click",e=>{const row=e.target.closest("tr[data-tech-ticker]");if(row)openStock(row.dataset.techTicker);});
 
@@ -608,8 +658,8 @@ risk.map(x=>satir(x,[x.ticker,x.motors.risk.score+"/100",esc(x.motors.risk.statu
 document.querySelectorAll("[data-motor-ticker]").forEach(row=>{
 row.addEventListener("click",()=>openStock(row.dataset.motorTicker));
 });
-renderProScan();
-setAnalysisStatus("Analiz bağlantısı başarılı · "+motorData.length+" hisse · PRO Tarama Masası hazır.");
+renderProScan();renderSignalCenter();
+setAnalysisStatus("Analiz bağlantısı başarılı · "+motorData.length+" hisse · PRO Tarama ve Sinyal Merkezi hazır.");
 }catch(e){
 setAnalysisStatus("Analiz bağlantı hatası: "+e.message);
 }
@@ -617,6 +667,7 @@ setAnalysisStatus("Analiz bağlantı hatası: "+e.message);
 
 loadMarket();
 motorlariYukle();
+runTechnicalScan();
 
 if("serviceWorker"in navigator){
 window.addEventListener("load",()=>{
