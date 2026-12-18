@@ -80,7 +80,11 @@ def parse_datetime(value):
         return None
 
 
-def quote_freshness(record, market=None, moment=None):
+# ---------------------------------------------------------
+# FİYAT GÜNCELLİK KONTROLÜ
+# ---------------------------------------------------------
+
+def quote_freshness_details(record, market=None, moment=None):
     market = market or {}
     moment = moment or datetime.now(timezone.utc)
 
@@ -128,73 +132,68 @@ def quote_freshness(record, market=None, moment=None):
     )
 
     if daily:
-        return {
-            "status": "GUNLUK_VEYA_GECIKMELI",
-            "age_minutes": rounded(age, 1),
-            "session_open": session_open,
-            "usable_for_context": True,
-            "usable_for_intraday_signal": False,
-            "label": "Günlük veya gecikmeli fiyat",
-        }
+        result = "GUNLUK_VEYA_GECIKMELI"
+        usable_context = True
+        usable_intraday = False
+        label = "Günlük veya gecikmeli fiyat"
 
-    if stale:
-        return {
-            "status": "ESKI_FIYAT",
-            "age_minutes": rounded(age, 1),
-            "session_open": session_open,
-            "usable_for_context": True,
-            "usable_for_intraday_signal": False,
-            "label": "Eski fiyat",
-        }
+    elif stale:
+        result = "ESKI_FIYAT"
+        usable_context = True
+        usable_intraday = False
+        label = "Eski fiyat"
 
-    if age is None:
-        return {
-            "status": "ZAMAN_BILGISI_YOK",
-            "age_minutes": None,
-            "session_open": session_open,
-            "usable_for_context": True,
-            "usable_for_intraday_signal": False,
-            "label": "Fiyat zamanı doğrulanamadı",
-        }
+    elif age is None:
+        result = "ZAMAN_BILGISI_YOK"
+        usable_context = True
+        usable_intraday = False
+        label = "Fiyat zamanı doğrulanamadı"
 
-    if age < -1:
-        return {
-            "status": "ZAMAN_HATASI",
-            "age_minutes": rounded(age, 1),
-            "session_open": session_open,
-            "usable_for_context": False,
-            "usable_for_intraday_signal": False,
-            "label": "Fiyat zaman damgası hatalı",
-        }
+    elif age < -1:
+        result = "ZAMAN_HATASI"
+        usable_context = False
+        usable_intraday = False
+        label = "Fiyat zaman damgası hatalı"
 
-    if age <= 45:
-        return {
-            "status": "GUNCEL_GECIKMELI",
-            "age_minutes": rounded(age, 1),
-            "session_open": session_open,
-            "usable_for_context": True,
-            "usable_for_intraday_signal": True,
-            "label": "Sağlayıcı zamanına göre güncel",
-        }
+    elif age <= 45:
+        result = "GUNCEL_GECIKMELI"
+        usable_context = True
+        usable_intraday = True
+        label = "Sağlayıcı zamanına göre güncel"
 
-    if not session_open:
-        return {
-            "status": "SEANS_DISI_SON_FIYAT",
-            "age_minutes": rounded(age, 1),
-            "session_open": False,
-            "usable_for_context": True,
-            "usable_for_intraday_signal": False,
-            "label": "Seans dışı son fiyat",
-        }
+    elif not session_open:
+        result = "SEANS_DISI_SON_FIYAT"
+        usable_context = True
+        usable_intraday = False
+        label = "Seans dışı son fiyat"
+
+    else:
+        result = "GECIKMIS_SEANS_ICI"
+        usable_context = False
+        usable_intraday = False
+        label = "Seans içinde gecikmiş fiyat"
 
     return {
-        "status": "GECIKMIS_SEANS_ICI",
+        "status": result,
         "age_minutes": rounded(age, 1),
-        "session_open": True,
-        "usable_for_context": False,
-        "usable_for_intraday_signal": False,
-        "label": "Seans içinde gecikmiş fiyat",
+        "session_open": session_open,
+        "usable_for_context": usable_context,
+        "usable_for_intraday_signal": usable_intraday,
+        "label": label,
     }
+
+
+def quote_freshness(record, market=None, moment=None):
+    """
+    Geriye dönük test ve çıktı uyumluluğu:
+    Yalnızca durum kodunu döndürür.
+    Ayrıntılar quote_freshness_details() fonksiyonundadır.
+    """
+    return quote_freshness_details(
+        record,
+        market,
+        moment,
+    )["status"]
 
 
 # ---------------------------------------------------------
@@ -347,33 +346,30 @@ def quality_motor(fundamental):
     reasons = []
     score = 50
 
-    if ni is not None:
-        roe = ni / equity * 100
-        metrics["roe_pct"] = rounded(roe)
+    roe = ni / equity * 100
+    metrics["roe_pct"] = rounded(roe)
 
-        if roe >= 20:
-            score += 15
-        elif roe >= 12:
+    if roe >= 20:
+        score += 15
+    elif roe >= 12:
+        score += 8
+    elif roe < 5:
+        score -= 12
+
+    reasons.append("ROE hesaplandı")
+
+    if assets > 0:
+        roa = ni / assets * 100
+        metrics["roa_pct"] = rounded(roa)
+
+        if roa >= 8:
             score += 8
-        elif roe >= 5:
-            score += 0
+        elif roa >= 3:
+            score += 3
         else:
-            score -= 12
+            score -= 5
 
-        reasons.append("ROE hesaplandı")
-
-        if assets > 0:
-            roa = ni / assets * 100
-            metrics["roa_pct"] = rounded(roa)
-
-            if roa >= 8:
-                score += 8
-            elif roa >= 3:
-                score += 3
-            else:
-                score -= 5
-
-            reasons.append("ROA hesaplandı")
+        reasons.append("ROA hesaplandı")
 
     fcf = ocf - abs(capex)
     metrics["free_cash_flow"] = rounded(fcf)
@@ -439,7 +435,6 @@ def quality_motor(fundamental):
 def market_valuation_multiples(market, fundamentals):
     records = market.get("records", [])
 
-    # Hem {"companies": {...}} hem de doğrudan şirket sözlüğü kabul edilir.
     companies = fundamentals.get("companies", fundamentals)
 
     values = []
@@ -512,6 +507,28 @@ def market_valuation_multiples(market, fundamentals):
 # 4. GERÇEK DEĞER MOTORU
 # ---------------------------------------------------------
 
+def valuation_label_from_upside(upside):
+    """
+    discount_pct alanı teknik olarak yükseliş potansiyelidir:
+    (adil değer / fiyat - 1) * 100
+    """
+    if upside is None:
+        return "Veri yetersiz"
+
+    if upside >= 50:
+        return "Çok ucuz"
+    if upside >= 30:
+        return "Ucuz"
+    if upside >= 10:
+        return "İskontolu"
+    if upside > -10:
+        return "Makul"
+    if upside > -25:
+        return "Pahalı"
+
+    return "Çok pahalı"
+
+
 def valuation_motor(record, fundamental, market_multiples=None):
     f = fundamental or {}
     price = num(record.get("price"))
@@ -530,7 +547,7 @@ def valuation_motor(record, fundamental, market_multiples=None):
     reference_pe = num(f.get("reference_pe"))
     pe_source = f.get("reference_pe_source")
 
-    # Yalnızca kaynak bilgisi bulunan HBK ve F/K kullanılır.
+    # Kaynaklı HBK ve kaynaklı referans F/K.
     if (
         reported_eps is not None
         and reported_eps > 0
@@ -540,26 +557,24 @@ def valuation_motor(record, fundamental, market_multiples=None):
         and pe_source
     ):
         fair_value = reported_eps * reference_pe
-
-        # Test ve mevcut uygulama sözleşmesi:
-        # Gerçek değer / mevcut fiyat - 1 = yükseliş potansiyeli.
-        discount = (fair_value / price - 1) * 100
+        upside = (fair_value / price - 1) * 100
 
         return {
             "status": "HESAPLANDI_DOGRULANMIS_GIRDILER",
             "fair_value": rounded(fair_value),
-            "discount_pct": rounded(discount),
-            "valuation_label": "Kaynaklı HBK ve referans F/K ile hesaplandı",
+            "discount_pct": rounded(upside),
+            "valuation_label": valuation_label_from_upside(upside),
             "confidence": "ORTA",
             "reported_eps": rounded(reported_eps, 4),
             "reference_pe": rounded(reference_pe),
             "assumptions": [
                 "HBK ve referans F/K için kaynak bilgisi mevcut",
+                "discount_pct alanı adil değere göre yükseliş potansiyelidir",
                 "Bu yöntem tek başına kesin yatırım değeri değildir",
             ],
         }
 
-    # Kaynaklı HBK yoksa ancak açıkça tahmini yöntem kullanılabilir.
+    # Kaynaklı HBK yoksa açıkça tahmini yöntem.
     ni = num(f.get("net_income"))
     capital = num(f.get("paid_in_capital"))
 
@@ -578,13 +593,13 @@ def valuation_motor(record, fundamental, market_multiples=None):
 
         if estimated_eps > 0:
             fair_value = estimated_eps * median_pe
-            discount = (fair_value / price - 1) * 100
+            upside = (fair_value / price - 1) * 100
 
             return {
-                "status": "CALCULATED_BIST_WIDE",
+                "status": "HESAPLANDI_TAHMIN",
                 "fair_value": rounded(fair_value),
-                "discount_pct": rounded(discount),
-                "valuation_label": "BIST geneli F/K ile düşük güvenli tahmin",
+                "discount_pct": rounded(upside),
+                "valuation_label": valuation_label_from_upside(upside),
                 "confidence": "DUSUK",
                 "estimated_eps": rounded(estimated_eps, 4),
                 "sample_count": multiples.get("sample_count"),
@@ -775,11 +790,12 @@ def analyze(market, fundamentals, ownership=None, now_utc=None):
         risk = risk_motor(record, fundamental)
         flow = flow_motor(record, ownership)
 
-        freshness = quote_freshness(
+        freshness_details = quote_freshness_details(
             record,
             market,
             moment=moment,
         )
+        freshness_status = freshness_details["status"]
 
         blockers = []
 
@@ -792,16 +808,16 @@ def analyze(market, fundamentals, ownership=None, now_utc=None):
         if timing.get("score") is None:
             blockers.append("TEKNIK_VERI_EKSIK")
 
-        if freshness["status"] == "GECIKMIS_SEANS_ICI":
+        if freshness_status == "GECIKMIS_SEANS_ICI":
             blockers.append("SEANS_ACIKKEN_FIYAT_GECIKMIS")
 
-        if freshness["status"] == "ZAMAN_HATASI":
+        if freshness_status == "ZAMAN_HATASI":
             blockers.append("FIYAT_ZAMAN_DAMGASI_HATALI")
 
         q_score = quality.get("score")
         t_score = timing.get("score")
         r_score = risk.get("score")
-        discount = valuation.get("discount_pct")
+        upside = valuation.get("discount_pct")
 
         if blockers:
             decision = "VERI_BEKLE"
@@ -814,18 +830,18 @@ def analyze(market, fundamentals, ownership=None, now_utc=None):
 
         elif (
             valuation.get("confidence") in ("ORTA", "YUKSEK")
-            and discount is not None
-            and discount >= 30
+            and upside is not None
+            and upside >= 30
             and q_score is not None
             and q_score >= 65
             and t_score is not None
             and t_score >= 55
             and (r_score is None or r_score >= 40)
-            and freshness["usable_for_intraday_signal"]
+            and freshness_details["usable_for_intraday_signal"]
         ):
             decision = "AL_ADAYI"
 
-        elif discount is not None and discount <= -15:
+        elif upside is not None and upside <= -15:
             decision = "SAT_INCELE"
 
         else:
@@ -847,7 +863,13 @@ def analyze(market, fundamentals, ownership=None, now_utc=None):
             "price": price,
             "decision": decision,
             "blockers": blockers,
-            "quote_freshness": freshness,
+
+            # Testlerle uyumlu durum metni.
+            "quote_freshness": freshness_status,
+
+            # Ayrıntılı fiyat bilgisi ayrı alanda korunur.
+            "quote_freshness_detail": freshness_details,
+
             "quality_score": q_score,
             "timing_score": t_score,
             "risk_score": r_score,
