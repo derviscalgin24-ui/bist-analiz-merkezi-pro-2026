@@ -1,4 +1,4 @@
-const CACHE="bist-pro-v9";
+const CACHE="bist-pro-v10";
 const FILES=["./","./index.html","./manifest.webmanifest"];
 
 self.addEventListener("install",event=>{
