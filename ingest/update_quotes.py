@@ -81,29 +81,38 @@ def bist_session_open(now):
         and (local.hour, local.minute) < (18, 10)
     )
 
-
 def intraday_bar_is_usable(stamp, now):
-    """Accept recent intraday candles only."""
+    """Seans içinde güncel mumu, seans dışında son seans mumunu kabul et."""
     seconds = (now - stamp).total_seconds()
 
-    # Reject timestamps more than one minute in the future.
     if seconds < -60:
         return False
 
     age = quote_age(stamp, now)
+    local_now = now.astimezone(ISTANBUL)
+    local_stamp = stamp.astimezone(ISTANBUL)
 
-    if age > 45:
-        return False
-
-    # During the BIST session, today's Istanbul date is required.
     if bist_session_open(now):
-        local_now = now.astimezone(ISTANBUL).date()
-        local_stamp = stamp.astimezone(ISTANBUL).date()
-
-        if local_stamp != local_now:
+        # Seans açıkken en fazla 45 dakika gecikme.
+        if age > 45:
             return False
 
+        if local_stamp.date() != local_now.date():
+            return False
+
+        return True
+
+    # Seans kapalıyken son işlem gününün kapanış verisini kabul et.
+    # Hafta sonu veya gece çalıştırmalarında son seans mumunu korur.
+    if age > 20 * 60:
+        return False
+
+    if local_stamp.weekday() >= 5:
+        return False
+
     return True
+
+
 
 
 def localize_index(index):
