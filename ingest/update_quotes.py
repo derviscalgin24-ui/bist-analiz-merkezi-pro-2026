@@ -1,14 +1,22 @@
 
 #!/usr/bin/env python3
-"""BIST multi-provider quote collector.
+# -*- coding: utf-8 -*-
 
-Priority:
-1. Yahoo Finance via yfinance (15-minute candles)
-2. Yahoo Finance Chart HTTP (same provider, alternate transport)
-3. Stooq (independent provider, daily fallback only)
-4. Preserve last known quote and explicitly mark it stale.
+"""
+BIST ANALIZ MERKEZI PRO - FIYAT TOPLAMA MOTORU
 
-Never label delayed or stale data as live.
+Kaynak sirasi:
+1. Yahoo Finance yfinance - 15 dakikalik
+2. Yahoo Finance Chart HTTP - 15 dakikalik
+3. Stooq - gunluk yedek
+
+Kurallar:
+- Seans icinde 45 dakikadan eski mum kabul edilmez.
+- Seans disinda son islem gununun mumu 72 saate kadar korunur.
+- Hafta sonu cuma kapanis verisi kullanilabilir.
+- Eski fiyat guncel fiyat diye etiketlenmez.
+- Kaynak hatalari raporlanir.
+- Eksik fiyat sifir yapilmaz.
 """
 
 import csv
@@ -33,18 +41,21 @@ MARKET = ROOT / "data" / "market.json"
 
 BATCH_SIZE = 20
 MAX_WORKERS = 12
-REQUEST_TIMEOUT = 10
+REQUEST_TIMEOUT = 15
 
-# Stooq için ayrı, kısa zaman aşımı.
-STOOQ_TIMEOUT = 5
-STOOQ_WORKERS = 4
-STOOQ_BATCH_SIZE = 4
+STOOQ_TIMEOUT = 8
+STOOQ_WORKERS = 6
+STOOQ_BATCH_SIZE = 12
 
 ISTANBUL = ZoneInfo("Europe/Istanbul")
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 BIST-Research/2.0",
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+    ),
     "Accept": "application/json,text/csv,*/*",
+    "Connection": "keep-alive",
 }
 
 SESSION = requests.Session()
@@ -68,7 +79,7 @@ def quote_age(stamp, now):
 def valid_price(value):
     try:
         value = float(value)
-        return math.isfinite(value) and 0 < value < 1_000_000
+        return math.isfinite(value) and 0 < value < 1000000
     except (TypeError, ValueError, OverflowError):
         return False
 
@@ -84,15 +95,23 @@ def bist_session_open(now):
 
 
 def intraday_bar_is_usable(stamp, now):
+    """
+    Seans icinde guncel mum kontrolu.
+    Seans disinda son islem gunu mumunu koruma kontrolu.
+    """
+
     seconds = (now - stamp).total_seconds()
 
     if seconds < -60:
         return False
 
     age = quote_age(stamp, now)
+
     local_now = now.astimezone(ISTANBUL)
     local_stamp = stamp.astimezone(ISTANBUL)
 
+    # SEANS ICINDE:
+    # Yalnizca bugunun son 45 dakikalik mumu kabul edilir.
     if bist_session_open(now):
         if age > 45:
             return False
@@ -100,12 +119,26 @@ def intraday_bar_is_usable(stamp, now):
         if local_stamp.date() != local_now.date():
             return False
 
+        if local_stamp.weekday() >= 5:
+            return False
+
         return True
 
-    if age > 20 * 60:
+    # SEANS DISINDA:
+    # Hafta sonu ve kapanis sonrasi son islem gununun
+    # 15 dakikalik mumunu reddetme.
+    if local_stamp.weekday() >= 5:
         return False
 
-    if local_stamp.weekday() >= 5:
+    # Mum BIST seans saatleri icinde olusmus olmali.
+    local_time = (local_stamp.hour, local_stamp.minute)
+
+    if local_time < (10, 0) or local_time > (18, 10):
+        return False
+
+    # Son islem gunu verisi en fazla 72 saat korunur.
+    # Daha eski veri guncel kabul edilmez.
+    if age > 72 * 60:
         return False
 
     return True
@@ -130,10 +163,17 @@ def frame_for(data, symbol):
 
         if symbol in level0:
             frame = data[symbol].copy()
+
         elif symbol in level1:
-            frame = data.xs(symbol, axis=1, level=1).copy()
+            frame = data.xs(
+                symbol,
+                axis=1,
+                level=1
+            ).copy()
+
         else:
             return None
+
     else:
         frame = data.copy()
 
@@ -143,7 +183,9 @@ def frame_for(data, symbol):
     if "Close" not in frame.columns:
         return None
 
-    return frame.dropna(subset=["Close"]).sort_index()
+    return frame.dropna(
+        subset=["Close"]
+    ).sort_index()
 
 
 def accept_intraday(record, frame, now):
@@ -152,12 +194,12 @@ def accept_intraday(record, frame, now):
 
     try:
         local_index = localize_index(frame.index)
+        stamp = to_utc(frame.index[-1])
+
+        price = float(frame["Close"].iloc[-1])
+
     except Exception:
         return False
-
-    stamp = to_utc(frame.index[-1])
-    age = quote_age(stamp, now)
-    price = float(frame["Close"].iloc[-1])
 
     if not valid_price(price):
         return False
@@ -176,25 +218,37 @@ def accept_intraday(record, frame, now):
     if today.empty or previous_days.empty:
         return False
 
-    previous_close = float(previous_days["Close"].iloc[-1])
+    try:
+        previous_close = float(
+            previous_days["Close"].iloc[-1]
+        )
+    except (TypeError, ValueError, IndexError):
+        return False
 
     if not valid_price(previous_close):
         return False
 
     if "Volume" in today.columns:
         volume_data = pd.to_numeric(
-            today["Volume"], errors="coerce"
+            today["Volume"],
+            errors="coerce"
         ).fillna(0)
     else:
-        volume_data = pd.Series(0, index=today.index)
+        volume_data = pd.Series(
+            0,
+            index=today.index
+        )
 
     volume = int(volume_data.sum())
+
+    age = quote_age(stamp, now)
 
     record.update({
         "price": round(price, 4),
         "previous_close": round(previous_close, 4),
         "change_pct": round(
-            (price / previous_close - 1) * 100, 3
+            (price / previous_close - 1) * 100,
+            3
         ),
         "volume": volume,
         "as_of": last_day.isoformat(),
@@ -229,14 +283,18 @@ def yahoo_chart_fallback(ticker, record, now):
     )
 
     response.raise_for_status()
+
     payload = response.json()
 
-    result = payload.get("chart", {}).get("result") or []
+    chart = payload.get("chart", {})
+    result = chart.get("result") or []
 
     if not result:
-        return False
+        error = chart.get("error")
+        raise RuntimeError(str(error or "Yahoo veri yok"))
 
     item = result[0]
+
     timestamps = item.get("timestamp") or []
 
     quote_data = (
@@ -247,7 +305,8 @@ def yahoo_chart_fallback(ticker, record, now):
     volumes = quote_data.get("volume") or []
 
     valid_indices = [
-        i for i, value in enumerate(closes)
+        i
+        for i, value in enumerate(closes)
         if i < len(timestamps) and valid_price(value)
     ]
 
@@ -255,8 +314,10 @@ def yahoo_chart_fallback(ticker, record, now):
         return False
 
     index = valid_indices[-1]
+
     stamp = datetime.fromtimestamp(
-        timestamps[index], timezone.utc
+        timestamps[index],
+        timezone.utc
     )
 
     if not intraday_bar_is_usable(stamp, now):
@@ -265,9 +326,11 @@ def yahoo_chart_fallback(ticker, record, now):
     local_day = stamp.astimezone(ISTANBUL).date()
 
     previous_indices = [
-        i for i in valid_indices
+        i
+        for i in valid_indices
         if datetime.fromtimestamp(
-            timestamps[i], timezone.utc
+            timestamps[i],
+            timezone.utc
         ).astimezone(ISTANBUL).date() < local_day
     ]
 
@@ -289,7 +352,8 @@ def yahoo_chart_fallback(ticker, record, now):
             break
 
         bar_day = datetime.fromtimestamp(
-            timestamps[i], timezone.utc
+            timestamps[i],
+            timezone.utc
         ).astimezone(ISTANBUL).date()
 
         if bar_day == local_day:
@@ -302,7 +366,8 @@ def yahoo_chart_fallback(ticker, record, now):
         "price": round(price, 4),
         "previous_close": round(previous_close, 4),
         "change_pct": round(
-            (price / previous_close - 1) * 100, 3
+            (price / previous_close - 1) * 100,
+            3
         ),
         "volume": day_volume,
         "as_of": local_day.isoformat(),
@@ -321,24 +386,36 @@ def yahoo_chart_fallback(ticker, record, now):
 
 
 def stooq_daily_fallback(ticker, record, now):
-    """Stooq daily fallback. Never presented as intraday."""
+    """
+    Stooq gunluk yedek.
+    Gunluk veri 15 dakikalik veya canli diye sunulmaz.
+    """
 
     symbol = ticker.lower() + ".tr"
     url = "https://stooq.com/q/d/l/"
 
     response = SESSION.get(
         url,
-        params={"s": symbol, "i": "d"},
+        params={
+            "s": symbol,
+            "i": "d",
+        },
         timeout=STOOQ_TIMEOUT,
     )
 
     response.raise_for_status()
 
-    rows = list(csv.DictReader(io.StringIO(response.text)))
+    rows = list(
+        csv.DictReader(
+            io.StringIO(response.text)
+        )
+    )
 
     rows = [
-        row for row in rows
-        if row.get("Date") and valid_price(row.get("Close"))
+        row
+        for row in rows
+        if row.get("Date")
+        and valid_price(row.get("Close"))
     ]
 
     if len(rows) < 2:
@@ -348,8 +425,9 @@ def stooq_daily_fallback(ticker, record, now):
     previous_row = rows[-2]
 
     stamp = datetime.strptime(
-        row["Date"], "%Y-%m-%d"
-    ).replace(tzinfo=timezone.utc)
+        row["Date"],
+        "%Y-%m-%d"
+    ).replace(tzinfo=ISTANBUL).astimezone(timezone.utc)
 
     price = float(row["Close"])
     previous_close = float(previous_row["Close"])
@@ -357,8 +435,17 @@ def stooq_daily_fallback(ticker, record, now):
     if not valid_price(previous_close):
         return False
 
+    age = quote_age(stamp, now)
+
+    # Stooq gunluk verisi de 72 saatten eskiyse kullanilmaz.
+    if age > 72 * 60:
+        return False
+
     try:
-        volume = max(0, int(float(row.get("Volume") or 0)))
+        volume = max(
+            0,
+            int(float(row.get("Volume") or 0))
+        )
     except (TypeError, ValueError, OverflowError):
         volume = 0
 
@@ -366,12 +453,13 @@ def stooq_daily_fallback(ticker, record, now):
         "price": round(price, 4),
         "previous_close": round(previous_close, 4),
         "change_pct": round(
-            (price / previous_close - 1) * 100, 3
+            (price / previous_close - 1) * 100,
+            3
         ),
         "volume": volume,
         "as_of": row["Date"],
         "quote_time": stamp.isoformat(),
-        "quote_age_minutes": quote_age(stamp, now),
+        "quote_age_minutes": age,
         "quote_interval": "1d",
         "quote_source": "Stooq daily CSV fallback",
         "quote_provider": "Stooq",
@@ -387,11 +475,17 @@ def stooq_daily_fallback(ticker, record, now):
 def run_fallback(function, ticker, records, now):
     try:
         success = bool(
-            function(ticker, records[ticker], now)
+            function(
+                ticker,
+                records[ticker],
+                now
+            )
         )
+
         return ticker, success, None
+
     except Exception as exc:
-        return ticker, False, str(exc)[:160]
+        return ticker, False, str(exc)[:200]
 
 
 def preserve_stale_quote(record, now):
@@ -399,82 +493,97 @@ def preserve_stale_quote(record, now):
 
     record["quote_source"] = (
         record.get("quote_source")
-        or "Önceki kayıt (yenilenemedi)"
+        or "Onceki kayit (yenilenemedi)"
     )
 
     try:
         if record.get("quote_time"):
             stamp = to_utc(record["quote_time"])
-            record["quote_age_minutes"] = quote_age(stamp, now)
+            record["quote_age_minutes"] = quote_age(
+                stamp,
+                now
+            )
         else:
             record["quote_age_minutes"] = None
-    except (TypeError, ValueError, OverflowError):
+
+    except (
+        TypeError,
+        ValueError,
+        OverflowError
+    ):
         record["quote_age_minutes"] = None
 
     return record
 
 
-def run_stooq_with_circuit_breaker(missing, by, now, counts):
-    """Stooq is stopped for the run after its first request error."""
+def run_stooq_fallback(missing, records, now, counts):
+    """
+    Stooq isteklerini tum hisseler icin dener.
+    Tek bir baglanti hatasi diger hisseleri durdurmaz.
+    """
 
-    stopped = False
+    if not missing:
+        counts["stooq_errors"] = 0
+        counts["stooq_skipped"] = 0
+        return
+
     errors = 0
 
-    for start in range(0, len(missing), STOOQ_BATCH_SIZE):
-        if stopped:
-            break
-
-        batch = missing[start:start + STOOQ_BATCH_SIZE]
+    for start in range(
+        0,
+        len(missing),
+        STOOQ_BATCH_SIZE
+    ):
+        batch = missing[
+            start:start + STOOQ_BATCH_SIZE
+        ]
 
         with ThreadPoolExecutor(
             max_workers=STOOQ_WORKERS
         ) as pool:
+
             futures = [
                 pool.submit(
                     run_fallback,
                     stooq_daily_fallback,
                     ticker,
-                    by,
+                    records,
                     now,
                 )
                 for ticker in batch
             ]
 
-            batch_results = [
-                future.result()
-                for future in as_completed(futures)
-            ]
+            for future in as_completed(futures):
+                ticker, success, error = future.result()
 
-        # Sonuçları işle; tek bir bağlantı hatası devre kesiciyi açar.
-        for ticker, success, error in batch_results:
-            if success:
-                counts["stooq_1d"] += 1
-            elif error:
-                errors += 1
-                print("Stooq fallback:", ticker, error)
+                if success:
+                    counts["stooq_1d"] += 1
 
-        if errors:
-            stopped = True
-            counts["stooq_circuit_breaker"] = 1
-            print(
-                "STOOQ DEVRE KESİCİ: Bağlantı hatası görüldü. "
-                "Kalan Stooq istekleri durduruldu."
-            )
+                elif error:
+                    errors += 1
 
-    if not stopped:
-        counts["stooq_circuit_breaker"] = 0
+                    print(
+                        "STOOQ HATA:",
+                        ticker,
+                        error
+                    )
+
+        print(
+            "STOOQ ilerleme:",
+            min(start + len(batch), len(missing)),
+            "/",
+            len(missing)
+        )
 
     counts["stooq_errors"] = errors
-    counts["stooq_skipped"] = (
-        max(0, len(missing) - counts["stooq_1d"] - errors)
-        if stopped else 0
-    )
+    counts["stooq_skipped"] = 0
+    counts["stooq_circuit_breaker"] = 0
 
 
 def main():
     if not MARKET.exists():
         raise FileNotFoundError(
-            f"Piyasa dosyası bulunamadı: {MARKET}"
+            f"Piyasa dosyasi bulunamadi: {MARKET}"
         )
 
     payload = json.loads(
@@ -485,24 +594,26 @@ def main():
 
     if not isinstance(records, list) or len(records) < 200:
         raise RuntimeError(
-            f"Market evreni eksik veya hatalı: {len(records)}"
+            f"Market evreni eksik veya hatali: {len(records)}"
         )
 
     by = {
         item["ticker"]: item
         for item in records
-        if isinstance(item, dict) and item.get("ticker")
+        if isinstance(item, dict)
+        and item.get("ticker")
     }
 
     if len(by) < 200:
         raise RuntimeError(
-            f"Geçerli hisse kaydı yetersiz: {len(by)}"
+            f"Gecerli hisse kaydi yetersiz: {len(by)}"
         )
 
     for record in by.values():
         record["_quote_refreshed"] = False
 
     tickers = sorted(by)
+
     now = datetime.now(timezone.utc)
 
     counts = {
@@ -517,10 +628,30 @@ def main():
 
     errors = []
 
-    # 1. Yahoo Finance primary source.
-    for start in range(0, len(tickers), BATCH_SIZE):
-        batch = tickers[start:start + BATCH_SIZE]
-        symbols = [ticker + ".IS" for ticker in batch]
+    print("BIST fiyat guncelleme basladi.")
+    print("Hisse sayisi:", len(tickers))
+    print("Zaman:", now.isoformat())
+    print("Seans acik:", bist_session_open(now))
+
+    # -------------------------------------------------
+    # 1. YAHOO YFINANCE TOPLU 15 DAKIKALIK VERI
+    # -------------------------------------------------
+
+    print("\n1/3 Yahoo yfinance basladi.")
+
+    for start in range(
+        0,
+        len(tickers),
+        BATCH_SIZE
+    ):
+        batch = tickers[
+            start:start + BATCH_SIZE
+        ]
+
+        symbols = [
+            ticker + ".IS"
+            for ticker in batch
+        ]
 
         try:
             raw = yf.download(
@@ -540,32 +671,55 @@ def main():
                 try:
                     frame = frame_for(raw, symbol)
 
-                    if accept_intraday(by[ticker], frame, now):
+                    if accept_intraday(
+                        by[ticker],
+                        frame,
+                        now
+                    ):
                         counts["yfinance_15m"] += 1
 
                 except Exception as exc:
                     print(
-                        "Primary ticker error:",
+                        "YFINANCE HISSE HATASI:",
                         ticker,
-                        str(exc)[:120],
+                        str(exc)[:150]
                     )
 
         except Exception as exc:
             print(
-                "Primary batch error:",
+                "YFINANCE GRUP HATASI:",
                 start,
-                str(exc)[:180],
+                str(exc)[:200]
             )
+
+        print(
+            "Yahoo ilerleme:",
+            min(start + len(batch), len(tickers)),
+            "/",
+            len(tickers)
+        )
 
         time.sleep(0.5)
 
-    # 2. Yahoo alternate transport.
+    # -------------------------------------------------
+    # 2. YAHOO CHART HTTP ALTERNATIF ERISIM
+    # -------------------------------------------------
+
     missing = [
-        ticker for ticker in tickers
+        ticker
+        for ticker in tickers
         if not by[ticker].get("_quote_refreshed")
     ]
 
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+    print(
+        "\n2/3 Yahoo HTTP yedek basladi:",
+        len(missing)
+    )
+
+    with ThreadPoolExecutor(
+        max_workers=MAX_WORKERS
+    ) as pool:
+
         futures = [
             pool.submit(
                 run_fallback,
@@ -577,25 +731,57 @@ def main():
             for ticker in missing
         ]
 
+        completed = 0
+
         for future in as_completed(futures):
             ticker, success, error = future.result()
 
             if success:
                 counts["yahoo_http_15m"] += 1
-            elif error:
-                print("Yahoo HTTP fallback:", ticker, error)
 
-    # 3. Stooq daily fallback with circuit breaker.
+            elif error:
+                print(
+                    "YAHOO HTTP HATA:",
+                    ticker,
+                    error
+                )
+
+            completed += 1
+
+            if completed % 50 == 0:
+                print(
+                    "Yahoo HTTP ilerleme:",
+                    completed,
+                    "/",
+                    len(missing)
+                )
+
+    # -------------------------------------------------
+    # 3. STOOQ GUNLUK YEDEK
+    # -------------------------------------------------
+
     missing = [
-        ticker for ticker in tickers
+        ticker
+        for ticker in tickers
         if not by[ticker].get("_quote_refreshed")
     ]
 
-    run_stooq_with_circuit_breaker(
-        missing, by, now, counts
+    print(
+        "\n3/3 Stooq gunluk yedek basladi:",
+        len(missing)
     )
 
-    # 4. Preserve missing quotes as stale.
+    run_stooq_fallback(
+        missing,
+        by,
+        now,
+        counts
+    )
+
+    # -------------------------------------------------
+    # 4. ESKI FIYATLARI ACIKCA ISARETLE
+    # -------------------------------------------------
+
     for ticker in tickers:
         record = by[ticker]
 
@@ -615,35 +801,54 @@ def main():
     for record in records:
         record.pop("_quote_refreshed", None)
 
-    completed_at = datetime.now(timezone.utc).isoformat()
+    completed_at = datetime.now(
+        timezone.utc
+    ).isoformat()
+
+    if counts["yfinance_15m"] or counts["yahoo_http_15m"]:
+        market_status = "15_MINUTE_INTRADAY_BEST_EFFORT"
+
+    elif counts["stooq_1d"]:
+        market_status = "DELAYED_OR_END_OF_DAY"
+
+    else:
+        market_status = "ALL_QUOTES_STALE"
 
     payload.update({
         "generated_at": completed_at,
         "quote_generated_at": completed_at,
         "quote_interval": "mixed",
+
         "quote_source": (
             "Yahoo Finance 15m + Stooq daily fallback"
         ),
+
         "quote_provider_counts": counts,
+
         "quote_updated_count": updated,
+
         "quote_missing_count": counts["stale_preserved"],
+
         "quote_missing_tickers": errors,
-        "market_data_status": "MULTI_PROVIDER_DELAYED",
+
+        "market_data_status": market_status,
+
         "quote_status": (
             "MULTI_PROVIDER_PARTIAL"
             if counts["stale_preserved"]
             else "MULTI_PROVIDER_OK"
         ),
+
         "quote_note": (
-            "Her hisse kendi quote_source, quote_interval, "
-            "quote_time ve quote_age_minutes alanlarıyla "
-            "değerlendirilmelidir. Yahoo HTTP rotası aynı "
-            "veri sağlayıcısının alternatif erişim yoludur. "
-            "Stooq bağımsız günlük yedektir. Stale kayıtlar "
-            "güncel fiyat olarak kabul edilmez. Stooq quote_time "
-            "alanı gerçek işlem saati değil, günlük tarih işaretidir. "
-            "Stooq bağlantı hatasında devre kesici kalan istekleri "
-            "durdurur."
+            "Hisse bazinda quote_source, quote_interval, "
+            "quote_time ve quote_age_minutes alanlari "
+            "esas alinmalidir. Yahoo HTTP ayni saglayicinin "
+            "alternatif erisim yoludur. Stooq bagimsiz "
+            "gunluk yedektir. Seans disinda son islem "
+            "gununun 15 dakikalik mumu 72 saate kadar "
+            "korunabilir. Eski fiyatlar guncel fiyat olarak "
+            "kabul edilmez. Stooq verisi canli veya 15 "
+            "dakikalik veri degildir."
         ),
     })
 
@@ -660,21 +865,38 @@ def main():
 
     temporary_file.replace(MARKET)
 
-    print(json.dumps({
+    report = {
         "generated_at": completed_at,
         "records": len(records),
         "updated": updated,
         "counts": counts,
         "stale": len(errors),
-    }, ensure_ascii=False))
+        "market_data_status": market_status,
+    }
+
+    print("\n===== FIYAT GUNCELLEME RAPORU =====")
+
+    print(
+        json.dumps(
+            report,
+            ensure_ascii=False,
+            indent=2
+        )
+    )
+
+    if updated == 0:
+        print(
+            "UYARI: Hicbir saglayicidan yeni fiyat alinmadi."
+        )
 
 
 if __name__ == "__main__":
     try:
         main()
+
     except Exception as exc:
         print(
-            "MULTI PROVIDER QUOTE UPDATE FAILED:",
-            str(exc)[:500],
+            "FIYAT GUNCELLEME BASARISIZ:",
+            str(exc)[:500]
         )
         sys.exit(1)
