@@ -35,6 +35,11 @@ BATCH_SIZE = 20
 MAX_WORKERS = 12
 REQUEST_TIMEOUT = 10
 
+# Stooq için ayrı, kısa zaman aşımı.
+STOOQ_TIMEOUT = 5
+STOOQ_WORKERS = 4
+STOOQ_BATCH_SIZE = 4
+
 ISTANBUL = ZoneInfo("Europe/Istanbul")
 
 HEADERS = {
@@ -47,7 +52,6 @@ SESSION.headers.update(HEADERS)
 
 
 def to_utc(value):
-    """Convert a timestamp to timezone-aware UTC."""
     stamp = pd.Timestamp(value)
 
     if stamp.tzinfo is None:
@@ -57,13 +61,11 @@ def to_utc(value):
 
 
 def quote_age(stamp, now):
-    """Return non-negative quote age in minutes."""
     seconds = (now - stamp).total_seconds()
     return max(0.0, round(seconds / 60, 1))
 
 
 def valid_price(value):
-    """Reject invalid, non-finite and implausible prices."""
     try:
         value = float(value)
         return math.isfinite(value) and 0 < value < 1_000_000
@@ -72,7 +74,6 @@ def valid_price(value):
 
 
 def bist_session_open(now):
-    """Approximate BIST equity session; official holidays are not modeled."""
     local = now.astimezone(ISTANBUL)
 
     return (
@@ -81,8 +82,8 @@ def bist_session_open(now):
         and (local.hour, local.minute) < (18, 10)
     )
 
+
 def intraday_bar_is_usable(stamp, now):
-    """Seans içinde güncel mumu, seans dışında son seans mumunu kabul et."""
     seconds = (now - stamp).total_seconds()
 
     if seconds < -60:
@@ -93,7 +94,6 @@ def intraday_bar_is_usable(stamp, now):
     local_stamp = stamp.astimezone(ISTANBUL)
 
     if bist_session_open(now):
-        # Seans açıkken en fazla 45 dakika gecikme.
         if age > 45:
             return False
 
@@ -102,8 +102,6 @@ def intraday_bar_is_usable(stamp, now):
 
         return True
 
-    # Seans kapalıyken son işlem gününün kapanış verisini kabul et.
-    # Hafta sonu veya gece çalıştırmalarında son seans mumunu korur.
     if age > 20 * 60:
         return False
 
@@ -113,10 +111,7 @@ def intraday_bar_is_usable(stamp, now):
     return True
 
 
-
-
 def localize_index(index):
-    """Return a DatetimeIndex converted to Istanbul time."""
     local_index = pd.DatetimeIndex(index)
 
     if local_index.tz is None:
@@ -126,7 +121,6 @@ def localize_index(index):
 
 
 def frame_for(data, symbol):
-    """Extract one ticker's DataFrame from yfinance batch output."""
     if data is None or data.empty:
         return None
 
@@ -153,7 +147,6 @@ def frame_for(data, symbol):
 
 
 def accept_intraday(record, frame, now):
-    """Validate and save a Yahoo 15-minute quote."""
     if frame is None or len(frame) < 2:
         return False
 
@@ -172,7 +165,6 @@ def accept_intraday(record, frame, now):
     if not intraday_bar_is_usable(stamp, now):
         return False
 
-    # Determine trading dates using Istanbul time, not UTC.
     last_day = local_index[-1].date()
 
     today_mask = local_index.date == last_day
@@ -189,7 +181,6 @@ def accept_intraday(record, frame, now):
     if not valid_price(previous_close):
         return False
 
-    # Missing Volume column must not break the quote update.
     if "Volume" in today.columns:
         volume_data = pd.to_numeric(
             today["Volume"], errors="coerce"
@@ -222,7 +213,6 @@ def accept_intraday(record, frame, now):
 
 
 def yahoo_chart_fallback(ticker, record, now):
-    """Yahoo Chart HTTP fallback; not an independent data provider."""
     url = (
         "https://query1.finance.yahoo.com/"
         f"v8/finance/chart/{ticker}.IS"
@@ -331,14 +321,15 @@ def yahoo_chart_fallback(ticker, record, now):
 
 
 def stooq_daily_fallback(ticker, record, now):
-    """Independent Stooq daily fallback; never presented as intraday."""
+    """Stooq daily fallback. Never presented as intraday."""
+
     symbol = ticker.lower() + ".tr"
     url = "https://stooq.com/q/d/l/"
 
     response = SESSION.get(
         url,
         params={"s": symbol, "i": "d"},
-        timeout=REQUEST_TIMEOUT,
+        timeout=STOOQ_TIMEOUT,
     )
 
     response.raise_for_status()
@@ -356,7 +347,6 @@ def stooq_daily_fallback(ticker, record, now):
     row = rows[-1]
     previous_row = rows[-2]
 
-    # This is a date marker for daily data, not an actual trade timestamp.
     stamp = datetime.strptime(
         row["Date"], "%Y-%m-%d"
     ).replace(tzinfo=timezone.utc)
@@ -395,7 +385,6 @@ def stooq_daily_fallback(ticker, record, now):
 
 
 def run_fallback(function, ticker, records, now):
-    """Run one fallback request and return a safe result."""
     try:
         success = bool(
             function(ticker, records[ticker], now)
@@ -406,7 +395,6 @@ def run_fallback(function, ticker, records, now):
 
 
 def preserve_stale_quote(record, now):
-    """Keep last known data but never relabel it as current."""
     record["quote_status"] = "STALE_LAST_KNOWN"
 
     record["quote_source"] = (
@@ -424,6 +412,63 @@ def preserve_stale_quote(record, now):
         record["quote_age_minutes"] = None
 
     return record
+
+
+def run_stooq_with_circuit_breaker(missing, by, now, counts):
+    """Stooq is stopped for the run after its first request error."""
+
+    stopped = False
+    errors = 0
+
+    for start in range(0, len(missing), STOOQ_BATCH_SIZE):
+        if stopped:
+            break
+
+        batch = missing[start:start + STOOQ_BATCH_SIZE]
+
+        with ThreadPoolExecutor(
+            max_workers=STOOQ_WORKERS
+        ) as pool:
+            futures = [
+                pool.submit(
+                    run_fallback,
+                    stooq_daily_fallback,
+                    ticker,
+                    by,
+                    now,
+                )
+                for ticker in batch
+            ]
+
+            batch_results = [
+                future.result()
+                for future in as_completed(futures)
+            ]
+
+        # Sonuçları işle; tek bir bağlantı hatası devre kesiciyi açar.
+        for ticker, success, error in batch_results:
+            if success:
+                counts["stooq_1d"] += 1
+            elif error:
+                errors += 1
+                print("Stooq fallback:", ticker, error)
+
+        if errors:
+            stopped = True
+            counts["stooq_circuit_breaker"] = 1
+            print(
+                "STOOQ DEVRE KESİCİ: Bağlantı hatası görüldü. "
+                "Kalan Stooq istekleri durduruldu."
+            )
+
+    if not stopped:
+        counts["stooq_circuit_breaker"] = 0
+
+    counts["stooq_errors"] = errors
+    counts["stooq_skipped"] = (
+        max(0, len(missing) - counts["stooq_1d"] - errors)
+        if stopped else 0
+    )
 
 
 def main():
@@ -464,12 +509,15 @@ def main():
         "yfinance_15m": 0,
         "yahoo_http_15m": 0,
         "stooq_1d": 0,
+        "stooq_errors": 0,
+        "stooq_skipped": 0,
+        "stooq_circuit_breaker": 0,
         "stale_preserved": 0,
     }
 
     errors = []
 
-    # 1. Primary Yahoo Finance 15-minute source.
+    # 1. Yahoo Finance primary source.
     for start in range(0, len(tickers), BATCH_SIZE):
         batch = tickers[start:start + BATCH_SIZE]
         symbols = [ticker + ".IS" for ticker in batch]
@@ -511,7 +559,7 @@ def main():
 
         time.sleep(0.5)
 
-    # 2. Alternate Yahoo transport for missing symbols.
+    # 2. Yahoo alternate transport.
     missing = [
         ticker for ticker in tickers
         if not by[ticker].get("_quote_refreshed")
@@ -537,31 +585,15 @@ def main():
             elif error:
                 print("Yahoo HTTP fallback:", ticker, error)
 
-    # 3. Independent Stooq daily fallback.
+    # 3. Stooq daily fallback with circuit breaker.
     missing = [
         ticker for ticker in tickers
         if not by[ticker].get("_quote_refreshed")
     ]
 
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        futures = [
-            pool.submit(
-                run_fallback,
-                stooq_daily_fallback,
-                ticker,
-                by,
-                now,
-            )
-            for ticker in missing
-        ]
-
-        for future in as_completed(futures):
-            ticker, success, error = future.result()
-
-            if success:
-                counts["stooq_1d"] += 1
-            elif error:
-                print("Stooq fallback:", ticker, error)
+    run_stooq_with_circuit_breaker(
+        missing, by, now, counts
+    )
 
     # 4. Preserve missing quotes as stale.
     for ticker in tickers:
@@ -580,7 +612,6 @@ def main():
         + counts["stooq_1d"]
     )
 
-    # Remove internal processing flags.
     for record in records:
         record.pop("_quote_refreshed", None)
 
@@ -610,11 +641,12 @@ def main():
             "veri sağlayıcısının alternatif erişim yoludur. "
             "Stooq bağımsız günlük yedektir. Stale kayıtlar "
             "güncel fiyat olarak kabul edilmez. Stooq quote_time "
-            "alanı gerçek işlem saati değil, günlük tarih işaretidir."
+            "alanı gerçek işlem saati değil, günlük tarih işaretidir. "
+            "Stooq bağlantı hatasında devre kesici kalan istekleri "
+            "durdurur."
         ),
     })
 
-    # Atomic write: do not leave a half-written market.json.
     temporary_file = MARKET.with_suffix(".tmp")
 
     temporary_file.write_text(
