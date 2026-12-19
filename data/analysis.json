@@ -1,7 +1,7 @@
 {
   "engine_version": "2.3.0",
-  "generated_at": "2026-12-19T13:54:27.805712+00:00",
-  "market_generated_at": "2026-12-19T13:54:27.642167+00:00",
+  "generated_at": "2026-12-19T15:13:52.388293+00:00",
+  "market_generated_at": "2026-12-19T15:13:52.222876+00:00",
   "fundamentals_as_of": "2026-12-19",
   "market_valuation_multiples": {
     "status": "CALCULATED_BIST_WIDE",
@@ -178,7 +178,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -337,7 +337,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -500,7 +500,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -689,7 +689,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -848,7 +848,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -1005,7 +1005,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -1166,7 +1166,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -1345,7 +1345,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -1504,7 +1504,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -1673,7 +1673,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -1834,7 +1834,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -1999,7 +1999,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -2158,7 +2158,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -2317,7 +2317,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -2488,7 +2488,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -2653,7 +2653,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -2812,7 +2812,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -2967,7 +2967,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -3126,7 +3126,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -3285,7 +3285,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -3448,7 +3448,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -3613,7 +3613,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -3772,7 +3772,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -3953,7 +3953,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -4152,7 +4152,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -4307,7 +4307,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -4484,7 +4484,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -4643,7 +4643,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -4810,7 +4810,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -4983,7 +4983,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -5168,7 +5168,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -5327,7 +5327,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -5490,7 +5490,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -5645,7 +5645,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -5804,7 +5804,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -5959,7 +5959,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -6122,7 +6122,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -6311,7 +6311,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -6470,7 +6470,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -6629,7 +6629,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -6808,7 +6808,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -6987,7 +6987,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -7142,7 +7142,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -7311,7 +7311,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -7466,7 +7466,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -7625,7 +7625,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -7780,7 +7780,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -7969,7 +7969,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -8124,7 +8124,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -8289,7 +8289,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -8464,7 +8464,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -8623,7 +8623,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -8812,7 +8812,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -8975,7 +8975,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -9138,7 +9138,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -9303,7 +9303,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -9502,7 +9502,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -9685,7 +9685,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -9854,7 +9854,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -10015,7 +10015,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -10200,7 +10200,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -10365,7 +10365,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -10540,7 +10540,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -10699,7 +10699,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -10854,7 +10854,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -11023,7 +11023,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -11186,7 +11186,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -11345,7 +11345,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -11504,7 +11504,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -11707,7 +11707,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -11880,7 +11880,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -12069,7 +12069,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -12224,7 +12224,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -12423,7 +12423,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -12582,7 +12582,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -12741,7 +12741,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -12900,7 +12900,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -13059,7 +13059,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -13228,7 +13228,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -13391,7 +13391,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -13568,7 +13568,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -13749,7 +13749,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -13908,7 +13908,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -14081,7 +14081,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -14280,7 +14280,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -14435,7 +14435,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -14618,7 +14618,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -14793,7 +14793,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -14966,7 +14966,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -15135,7 +15135,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -15306,7 +15306,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -15481,7 +15481,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -15650,7 +15650,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -15839,7 +15839,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -16030,7 +16030,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -16193,7 +16193,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -16352,7 +16352,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -16527,7 +16527,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -16706,7 +16706,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -16869,7 +16869,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -17028,7 +17028,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -17191,7 +17191,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -17360,7 +17360,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -17515,7 +17515,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -17684,7 +17684,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -17893,7 +17893,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -18062,7 +18062,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -18225,7 +18225,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -18396,7 +18396,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -18551,7 +18551,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -18706,7 +18706,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -18875,7 +18875,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -19086,7 +19086,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -19265,7 +19265,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -19454,7 +19454,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -19627,7 +19627,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -19816,7 +19816,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -19995,7 +19995,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -20154,7 +20154,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -20319,7 +20319,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -20492,7 +20492,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -20647,7 +20647,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -20830,7 +20830,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -20995,7 +20995,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -21158,7 +21158,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -21317,7 +21317,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -21480,7 +21480,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -21643,7 +21643,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -21802,7 +21802,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -21961,7 +21961,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -22120,7 +22120,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -22307,7 +22307,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -22468,7 +22468,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -22641,7 +22641,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -22810,7 +22810,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -22975,7 +22975,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -23164,7 +23164,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -23327,7 +23327,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -23486,7 +23486,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -23645,7 +23645,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -23804,7 +23804,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -23963,7 +23963,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -24132,7 +24132,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -24325,7 +24325,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -24488,7 +24488,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -24669,7 +24669,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -24848,7 +24848,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -25083,7 +25083,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -25252,7 +25252,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -25431,7 +25431,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -25610,7 +25610,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -25773,7 +25773,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -25952,7 +25952,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -26111,7 +26111,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -26288,7 +26288,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -26445,7 +26445,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 2274.463428533333,
+        "age_minutes": 2353.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -26614,7 +26614,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -26773,7 +26773,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -26932,7 +26932,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -27091,7 +27091,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -27290,7 +27290,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -27459,7 +27459,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -27624,7 +27624,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -27797,7 +27797,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -27966,7 +27966,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -28121,7 +28121,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -28280,7 +28280,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -28445,7 +28445,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -28608,7 +28608,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -28777,7 +28777,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -28946,7 +28946,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -29119,7 +29119,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -29314,7 +29314,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -29513,7 +29513,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -29668,7 +29668,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -29847,7 +29847,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -30020,7 +30020,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -30179,7 +30179,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -30338,7 +30338,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -30511,7 +30511,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -30670,7 +30670,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -30849,7 +30849,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -31050,7 +31050,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -31247,7 +31247,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -31408,7 +31408,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -31571,7 +31571,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -31732,7 +31732,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -31887,7 +31887,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -32046,7 +32046,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -32215,7 +32215,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -32418,7 +32418,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -32591,7 +32591,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -32766,7 +32766,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -32949,7 +32949,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -33108,7 +33108,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -33267,7 +33267,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -33426,7 +33426,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -33597,7 +33597,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -33770,7 +33770,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -33929,7 +33929,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -34088,7 +34088,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -34253,7 +34253,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -34412,7 +34412,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -34567,7 +34567,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -34726,7 +34726,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -34889,7 +34889,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -35064,7 +35064,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -35237,7 +35237,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -35406,7 +35406,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -35565,7 +35565,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -35728,7 +35728,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -35911,7 +35911,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -36096,7 +36096,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -36255,7 +36255,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -36434,7 +36434,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -36613,7 +36613,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -36816,7 +36816,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -36975,7 +36975,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -37154,7 +37154,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -37313,7 +37313,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -37476,7 +37476,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -37665,7 +37665,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -37854,7 +37854,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -38037,7 +38037,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -38202,7 +38202,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -38405,7 +38405,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -38574,7 +38574,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -38739,7 +38739,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -38904,7 +38904,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -39073,7 +39073,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -39236,7 +39236,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -39395,7 +39395,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -39560,7 +39560,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -39719,7 +39719,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -39878,7 +39878,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -40033,7 +40033,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -40266,7 +40266,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -40429,7 +40429,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -40606,7 +40606,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -40787,7 +40787,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -40954,7 +40954,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -41115,7 +41115,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -41286,7 +41286,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -41449,7 +41449,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -41632,7 +41632,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -41805,7 +41805,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -41964,7 +41964,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -42123,7 +42123,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -42286,7 +42286,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -42449,7 +42449,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -42612,7 +42612,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -42775,7 +42775,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -42948,7 +42948,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -43107,7 +43107,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -43276,7 +43276,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -43449,7 +43449,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -43638,7 +43638,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -43813,7 +43813,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -43992,7 +43992,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -44161,7 +44161,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -44344,7 +44344,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -44505,7 +44505,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -44680,7 +44680,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -44841,7 +44841,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -45072,7 +45072,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -45235,7 +45235,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -45408,7 +45408,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -45591,7 +45591,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -45750,7 +45750,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -45905,7 +45905,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -46074,7 +46074,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -46229,7 +46229,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -46384,7 +46384,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -46543,7 +46543,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -46702,7 +46702,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -46875,7 +46875,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -47054,7 +47054,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -47213,7 +47213,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -47388,7 +47388,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -47577,7 +47577,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -47736,7 +47736,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -47895,7 +47895,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -48054,7 +48054,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -48213,7 +48213,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -48372,7 +48372,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -48537,7 +48537,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -48702,7 +48702,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -48861,7 +48861,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -49026,7 +49026,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -49215,7 +49215,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -49376,7 +49376,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -49539,7 +49539,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -49702,7 +49702,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -49867,7 +49867,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -50030,7 +50030,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -50199,7 +50199,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -50376,7 +50376,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 2274.463428533333,
+        "age_minutes": 2353.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -50543,7 +50543,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -50702,7 +50702,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -50895,7 +50895,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -51068,7 +51068,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -51247,7 +51247,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -51422,7 +51422,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -51585,7 +51585,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -51788,7 +51788,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -51957,7 +51957,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -52108,7 +52108,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -52287,7 +52287,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -52446,7 +52446,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -52615,7 +52615,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -52774,7 +52774,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -52943,7 +52943,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -53102,7 +53102,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -53277,7 +53277,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -53446,7 +53446,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -53621,7 +53621,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -53780,7 +53780,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
@@ -53945,7 +53945,7 @@
       "quote_freshness": "SEANS_DISI_SON_FIYAT",
       "quote_freshness_detail": {
         "status": "SEANS_DISI_SON_FIYAT",
-        "age_minutes": 3714.463428533333,
+        "age_minutes": 3793.8731382166666,
         "usable_for_context": true,
         "usable_for_intraday_signal": false,
         "usable_for_daily_signal": true,
