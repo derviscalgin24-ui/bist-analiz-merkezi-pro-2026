@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-ENGINE_VERSION = "2.3.0"
+ENGINE_VERSION =  "2.3.1"
 
 QUALITY_REQUIRED = (
     "net_income",
@@ -484,15 +484,18 @@ def quality_motor(company):
     else:
         reasons.append("Serbest nakit akışı negatif")
 
-    if cash_conversion >= 1:
-        score += 15
-    elif cash_conversion >= 0.7:
-        score += 10
-    elif cash_conversion >= 0.3:
-        score += 5
-    else:
-        reasons.append("Nakit dönüşümü zayıf")
-
+if cash_conversion is None:
+    reasons.append(
+        "Nakit dönüşümü hesaplanamadı; net kâr pozitif değil."
+    )
+elif cash_conversion >= 1:
+    score += 15
+elif cash_conversion >= 0.7:
+    score += 10
+elif cash_conversion >= 0.3:
+    score += 5
+else:
+    reasons.append("Nakit dönüşümü zayıf")
     if net_debt_equity <= 0:
         score += 15
     elif net_debt_equity <= 0.3:
