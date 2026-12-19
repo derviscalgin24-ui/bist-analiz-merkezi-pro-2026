@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
@@ -11,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-ENGINE_VERSION =  "2.3.1"
+ENGINE_VERSION = "2.3.2"
 
 QUALITY_REQUIRED = (
     "net_income",
@@ -29,7 +28,6 @@ QUALITY_REQUIRED = (
 def num(value):
     if value is None or isinstance(value, bool):
         return None
-
     if isinstance(value, (int, float)):
         result = float(value)
         return result if math.isfinite(result) else None
@@ -40,11 +38,7 @@ def num(value):
     }:
         return None
 
-    text = (
-        text.replace("₺", "")
-        .replace("TL", "")
-        .replace(" ", "")
-    )
+    text = text.replace("₺", "").replace("TL", "").replace(" ", "")
 
     if "," in text and "." in text:
         if text.rfind(",") > text.rfind("."):
@@ -68,11 +62,9 @@ def num(value):
 def first_value(data, *keys):
     if not isinstance(data, dict):
         return None
-
     for key in keys:
         if key in data and data[key] is not None:
             return data[key]
-
     return None
 
 
@@ -86,9 +78,7 @@ def parse_datetime(value):
 
     if isinstance(value, (int, float)):
         try:
-            return datetime.fromtimestamp(
-                value, tz=timezone.utc
-            )
+            return datetime.fromtimestamp(value, tz=timezone.utc)
         except (ValueError, OSError, OverflowError):
             return None
 
@@ -97,9 +87,7 @@ def parse_datetime(value):
         return None
 
     try:
-        parsed = datetime.fromisoformat(
-            text.replace("Z", "+00:00")
-        )
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
         if parsed.tzinfo is None:
             parsed = parsed.replace(tzinfo=timezone.utc)
         return parsed.astimezone(timezone.utc)
@@ -114,12 +102,11 @@ def parse_datetime(value):
         "%d.%m.%Y",
     ):
         try:
-            return datetime.strptime(
-                text, fmt
-            ).replace(tzinfo=timezone.utc)
+            return datetime.strptime(text, fmt).replace(
+                tzinfo=timezone.utc
+            )
         except ValueError:
             continue
-
     return None
 
 
@@ -130,73 +117,58 @@ def utc_now():
 def safe_ratio(a, b):
     a = num(a)
     b = num(b)
-
     if a is None or b is None or b == 0:
         return None
-
     return a / b
 
 
 def clamp(value, low=0, high=100):
     if value is None:
         return None
-
     return max(low, min(high, value))
 
 
 def normalize_ticker(record):
     return str(
-        first_value(
-            record, "ticker", "symbol", "code", "hisse"
-        ) or ""
+        first_value(record, "ticker", "symbol", "code", "hisse") or ""
     ).upper().replace(".IS", "").strip()
 
 
 def extract_records(market):
     if isinstance(market, list):
         return market
-
     if not isinstance(market, dict):
         return []
-
     records = market.get("records")
     if isinstance(records, list):
         return records
-
     stocks = market.get("stocks")
     if isinstance(stocks, list):
         return stocks
-
     return []
 
 
 def extract_companies(fundamentals):
     if not isinstance(fundamentals, dict):
         return {}
-
     companies = fundamentals.get("companies")
     if isinstance(companies, dict):
         return companies
-
     return fundamentals
 
 
 def find_company(companies, ticker):
     if not isinstance(companies, dict):
         return {}
-
     for key, value in companies.items():
         normalized = str(key).upper().replace(".IS", "").strip()
-
         if normalized == ticker and isinstance(value, dict):
             return value
-
     return {}
 
 
 def quote_age(record, market=None, moment=None):
     age = get_number(record, "quote_age_minutes")
-
     if age is not None:
         return age
 
@@ -258,10 +230,7 @@ def quote_freshness_details(record, market=None, moment=None):
         moment = moment.replace(tzinfo=timezone.utc)
 
     interval = str(first_value(
-        record,
-        "quote_interval",
-        "interval",
-        "timeframe",
+        record, "quote_interval", "interval", "timeframe"
     ) or "").lower()
 
     market_status = str(first_value(
@@ -311,7 +280,6 @@ def quote_freshness_details(record, market=None, moment=None):
 
     if daily:
         usable = age <= 72 * 60
-
         return {
             "status": "GUNLUK_VEYA_GECIKMELI",
             "age_minutes": age,
@@ -345,7 +313,6 @@ def quote_freshness_details(record, market=None, moment=None):
         }
 
     usable_daily = age <= 72 * 60
-
     return {
         "status": "SEANS_DISI_SON_FIYAT",
         "age_minutes": age,
@@ -386,11 +353,19 @@ def quality_motor(company):
     cash = values["cash"]
     capital = values["paid_in_capital"]
 
-    roe = safe_ratio(ni, equity) if equity and equity > 0 else None
-    roa = safe_ratio(ni, assets) if assets and assets > 0 else None
+    roe = (
+        safe_ratio(ni, equity)
+        if equity is not None and equity > 0
+        else None
+    )
+
+    roa = (
+        safe_ratio(ni, assets)
+        if assets is not None and assets > 0
+        else None
+    )
 
     fcf = None
-
     if ocf is not None and capex is not None:
         fcf = ocf - abs(capex)
 
@@ -409,12 +384,10 @@ def quality_motor(company):
         and cash is not None
     ):
         net_debt = short_debt + long_debt - cash
-
         if equity is not None and equity > 0:
             net_debt_equity = net_debt / equity
 
     book_value_per_share = None
-
     if (
         equity is not None
         and capital is not None
@@ -432,15 +405,17 @@ def quality_motor(company):
         "book_value_per_share": book_value_per_share,
     }
 
+    coverage = (
+        len(QUALITY_REQUIRED) - len(missing)
+    ) / len(QUALITY_REQUIRED)
+
     if equity is not None and equity <= 0:
         return {
             "status": "SERMAYE_RISKI",
             "score": 0,
             "metrics": metrics,
             "missing_fields": missing,
-            "coverage": (
-                len(QUALITY_REQUIRED) - len(missing)
-            ) / len(QUALITY_REQUIRED),
+            "coverage": coverage,
             "reason": "Özsermaye sıfır veya negatif.",
         }
 
@@ -450,16 +425,16 @@ def quality_motor(company):
             "score": None,
             "metrics": metrics,
             "missing_fields": missing,
-            "coverage": (
-                len(QUALITY_REQUIRED) - len(missing)
-            ) / len(QUALITY_REQUIRED),
+            "coverage": coverage,
             "reason": "Kalite puanı için finansal veri eksik.",
         }
 
     score = 0
     reasons = []
 
-    if roe >= 0.25:
+    if roe is None:
+        reasons.append("ROE hesaplanamadı")
+    elif roe >= 0.25:
         score += 25
     elif roe >= 0.15:
         score += 20
@@ -470,7 +445,9 @@ def quality_motor(company):
     else:
         reasons.append("Negatif ROE")
 
-    if roa >= 0.12:
+    if roa is None:
+        reasons.append("ROA hesaplanamadı")
+    elif roa >= 0.12:
         score += 15
     elif roa >= 0.06:
         score += 12
@@ -479,24 +456,27 @@ def quality_motor(company):
     else:
         reasons.append("Negatif ROA")
 
-    if fcf > 0:
+    if fcf is not None and fcf > 0:
         score += 15
     else:
-        reasons.append("Serbest nakit akışı negatif")
+        reasons.append("Serbest nakit akışı negatif veya hesaplanamadı")
 
-if cash_conversion is None:
-    reasons.append(
-        "Nakit dönüşümü hesaplanamadı; net kâr pozitif değil."
-    )
-elif cash_conversion >= 1:
-    score += 15
-elif cash_conversion >= 0.7:
-    score += 10
-elif cash_conversion >= 0.3:
-    score += 5
-else:
-    reasons.append("Nakit dönüşümü zayıf")
-    if net_debt_equity <= 0:
+    if cash_conversion is None:
+        reasons.append(
+            "Nakit dönüşümü hesaplanamadı; net kâr pozitif değil."
+        )
+    elif cash_conversion >= 1:
+        score += 15
+    elif cash_conversion >= 0.7:
+        score += 10
+    elif cash_conversion >= 0.3:
+        score += 5
+    else:
+        reasons.append("Nakit dönüşümü zayıf")
+
+    if net_debt_equity is None:
+        reasons.append("Net borç oranı hesaplanamadı")
+    elif net_debt_equity <= 0:
         score += 15
     elif net_debt_equity <= 0.3:
         score += 12
@@ -527,7 +507,6 @@ else:
 def market_valuation_multiples(market, fundamentals):
     records = extract_records(market)
     companies = extract_companies(fundamentals)
-
     pe_values = []
 
     for record in records:
@@ -546,12 +525,10 @@ def market_valuation_multiples(market, fundamentals):
             continue
 
         eps_estimate = ni / capital
-
         if eps_estimate <= 0:
             continue
 
         pe = price / eps_estimate
-
         if 1 <= pe <= 50:
             pe_values.append(pe)
 
@@ -566,7 +543,6 @@ def market_valuation_multiples(market, fundamentals):
         }
 
     ordered = sorted(pe_values)
-
     return {
         "status": "CALCULATED_BIST_WIDE",
         "sample_count": len(ordered),
@@ -582,22 +558,16 @@ def market_valuation_multiples(market, fundamentals):
 def valuation_label_from_upside(upside):
     if upside is None:
         return "Veri yetersiz"
-
     if upside >= 50:
         return "Çok ucuz"
-
     if upside >= 30:
         return "Ucuz"
-
     if upside >= 10:
         return "İskontolu"
-
     if upside > -10:
         return "Makul"
-
     if upside > -25:
         return "Pahalı"
-
     return "Çok pahalı"
 
 
@@ -616,22 +586,15 @@ def valuation_motor(record, company, market_multiples=None):
     )
 
     eps_source = first_value(
-        company,
-        "reported_eps_source",
-        "eps_source",
+        company, "reported_eps_source", "eps_source"
     )
 
     reference_pe = get_number(
-        company,
-        "reference_pe",
-        "sector_pe",
-        "target_pe",
+        company, "reference_pe", "sector_pe", "target_pe"
     )
 
     pe_source = first_value(
-        company,
-        "reference_pe_source",
-        "sector_pe_source",
+        company, "reference_pe_source", "sector_pe_source"
     )
 
     fair_value = None
@@ -669,7 +632,6 @@ def valuation_motor(record, company, market_multiples=None):
         confidence = "ORTA"
         status = "HESAPLANDI_DOGRULANMIS_GIRDILER"
         method = "KAYNAKLI_HBK_X_REFERANS_FK"
-
     else:
         ni = get_number(company, "net_income")
         capital = get_number(company, "paid_in_capital")
@@ -699,7 +661,7 @@ def valuation_motor(record, company, market_multiples=None):
 
     if fair_value is not None and fair_value > 0:
         upside = (fair_value / price - 1) * 100
-        discount = (fair_value / price - 1) * 100
+        discount = upside
 
     label = valuation_label_from_upside(upside)
 
@@ -806,7 +768,6 @@ def risk_motor(record, company):
     equity = get_number(company, "equity")
 
     atr_pct = None
-
     if atr is not None and price is not None and price > 0:
         atr_pct = atr / price * 100
 
@@ -885,7 +846,6 @@ def flow_motor(record, ownership=None):
     ticker = normalize_ticker(record)
 
     data = ownership.get(ticker)
-
     if data is None:
         data = ownership.get(ticker + ".IS")
 
@@ -899,23 +859,13 @@ def flow_motor(record, ownership=None):
         }
 
     foreign_ratio = get_number(
-        data,
-        "foreign_ratio",
-        "foreign_ownership",
-        "yabanci_oran",
+        data, "foreign_ratio", "foreign_ownership", "yabanci_oran"
     )
-
     fund_ownership = get_number(
-        data,
-        "fund_ownership",
-        "fund_ratio",
-        "fon_oran",
+        data, "fund_ownership", "fund_ratio", "fon_oran"
     )
-
     net_flow = get_number(
-        data,
-        "net_flow",
-        "net_institutional_flow",
+        data, "net_flow", "net_institutional_flow"
     )
 
     if all(x is None for x in (
@@ -930,7 +880,6 @@ def flow_motor(record, ownership=None):
         }
 
     score = 50
-
     if net_flow is not None:
         if net_flow > 0:
             score += 20
@@ -958,16 +907,9 @@ def analyze_one(
     ticker = normalize_ticker(record)
     price = get_number(record, "price", "last", "close")
 
-    freshness = quote_freshness_details(
-        record, market, moment
-    )
-
+    freshness = quote_freshness_details(record, market, moment)
     quality = quality_motor(company)
-
-    valuation = valuation_motor(
-        record, company, market_multiples
-    )
-
+    valuation = valuation_motor(record, company, market_multiples)
     timing = timing_motor(record)
     risk = risk_motor(record, company)
     flow = flow_motor(record, ownership)
@@ -976,13 +918,10 @@ def analyze_one(
 
     if price is None or price <= 0:
         blockers.append("FIYAT_EKSIK")
-
     if quality["score"] is None:
         blockers.append("KALITE_VERISI_EKSIK")
-
     if timing["score"] is None:
         blockers.append("TEKNIK_VERI_EKSIK")
-
     if freshness["status"] in {
         "ZAMAN_BILGISI_YOK",
         "ZAMAN_HATASI",
@@ -994,17 +933,13 @@ def analyze_one(
 
     if blockers:
         decision = "VERI_BEKLE"
-
     elif quality["score"] < 30:
         decision = "UZAK_DUR"
-
     elif risk["score"] < 20:
         decision = "UZAK_DUR"
-
     else:
         upside = valuation.get("upside_pct")
         confidence = valuation.get("confidence")
-
         fresh_intraday = freshness.get(
             "usable_for_intraday_signal", False
         )
@@ -1019,10 +954,8 @@ def analyze_one(
             and fresh_intraday
         ):
             decision = "AL_ADAYI"
-
         elif upside is not None and upside <= -15:
             decision = "SAT_INCELE"
-
         else:
             decision = "IZLE"
 
@@ -1054,9 +987,7 @@ def analyze_one(
         "quote_freshness_detail": freshness,
         "signal_basis": freshness.get("signal_basis"),
         "blockers": blockers,
-        "source": first_value(
-            record, "source", "quote_source"
-        ),
+        "source": first_value(record, "source", "quote_source"),
         "price_time": first_value(
             record,
             "quote_time",
@@ -1086,10 +1017,7 @@ def analyze(
     records = extract_records(market)
     companies = extract_companies(fundamentals)
 
-    multiples = market_valuation_multiples(
-        market, fundamentals
-    )
-
+    multiples = market_valuation_multiples(market, fundamentals)
     results = []
 
     for record in records:
@@ -1097,7 +1025,6 @@ def analyze(
             continue
 
         ticker = normalize_ticker(record)
-
         if not ticker:
             continue
 
@@ -1112,15 +1039,11 @@ def analyze(
                 ownership=ownership,
                 moment=moment,
             )
-
             results.append(result)
-
         except Exception as exc:
             results.append({
                 "ticker": ticker,
-                "price": get_number(
-                    record, "price", "last", "close"
-                ),
+                "price": get_number(record, "price", "last", "close"),
                 "decision": "VERI_BEKLE",
                 "blockers": ["ANALIZ_HATASI"],
                 "error": str(exc),
@@ -1128,12 +1051,9 @@ def analyze(
             })
 
     distribution = {}
-
     for item in results:
         decision = item.get("decision", "KARAR_YOK")
-        distribution[decision] = (
-            distribution.get(decision, 0) + 1
-        )
+        distribution[decision] = distribution.get(decision, 0) + 1
 
     counts = {
         "total": len(results),
@@ -1148,18 +1068,12 @@ def analyze(
 
     return {
         "engine_version": ENGINE_VERSION,
-        "generated_at": moment.astimezone(
-            timezone.utc
-        ).isoformat(),
+        "generated_at": moment.astimezone(timezone.utc).isoformat(),
         "market_generated_at": first_value(
-            market,
-            "generated_at",
-            "quote_generated_at",
+            market, "generated_at", "quote_generated_at"
         ),
         "fundamentals_as_of": first_value(
-            fundamentals,
-            "as_of",
-            "collected_at",
+            fundamentals, "as_of", "collected_at"
         ),
         "market_valuation_multiples": multiples,
         "counts": counts,
@@ -1183,9 +1097,7 @@ def write_json_atomic(path, data):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
 
-    temp_path = path.with_suffix(
-        path.suffix + ".tmp"
-    )
+    temp_path = path.with_suffix(path.suffix + ".tmp")
 
     with open(temp_path, "w", encoding="utf-8") as file:
         json.dump(
@@ -1208,17 +1120,14 @@ def main():
         "--market",
         default="data/market.json",
     )
-
     parser.add_argument(
         "--fundamentals",
         default="data/fundamentals.json",
     )
-
     parser.add_argument(
         "--ownership",
         default=None,
     )
-
     parser.add_argument(
         "--output",
         default="data/analysis.json",
@@ -1233,7 +1142,6 @@ def main():
 
     if args.ownership and Path(args.ownership).exists():
         ownership_data = read_json(args.ownership)
-
         if isinstance(ownership_data, dict):
             ownership = ownership_data.get(
                 "companies",
@@ -1262,7 +1170,6 @@ def main():
         "BIST çarpan örneklemi:",
         result["market_valuation_multiples"]["sample_count"],
     )
-
     print("Çıktı:", args.output)
 
 
