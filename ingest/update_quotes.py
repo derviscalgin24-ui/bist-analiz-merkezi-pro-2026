@@ -10,13 +10,15 @@ Kaynak sirasi:
 2. Yahoo Finance Chart HTTP - 15 dakikalik
 3. Stooq - gunluk yedek
 
-Kurallar:
-- Seans icinde 45 dakikadan eski mum kabul edilmez.
-- Seans disinda son islem gununun mumu 72 saate kadar korunur.
-- Hafta sonu cuma kapanis verisi kullanilabilir.
-- Eski fiyat guncel fiyat diye etiketlenmez.
-- Kaynak hatalari raporlanir.
+Veri kurallari:
+- Seans icinde en fazla 15 dakikalik fiyat kabul edilir.
+- Seans disinda son islem gununun 15 dakikalik fiyati
+  72 saate kadar korunabilir.
+- Seans disi fiyat canli/guncel seans fiyati sayilmaz.
+- Stooq gunluk verisi 15 dakikalik veri sayilmaz.
 - Eksik fiyat sifir yapilmaz.
+- Fiyatlar otomatik duzeltilmis (adjusted) degil,
+  ham piyasa kapanis fiyatlaridir.
 """
 
 import csv
@@ -73,7 +75,7 @@ def to_utc(value):
 
 def quote_age(stamp, now):
     seconds = (now - stamp).total_seconds()
-    return max(0.0, round(seconds / 60, 1))
+    return round(max(0.0, seconds / 60), 1)
 
 
 def valid_price(value):
@@ -94,10 +96,27 @@ def bist_session_open(now):
     )
 
 
+def intraday_quote_status(stamp, now):
+    """
+    Fiyat durumunu gercek seans durumuna gore etiketler.
+    """
+
+    age = quote_age(stamp, now)
+
+    if bist_session_open(now):
+        if age <= 15:
+            return "GUNCEL_15DK"
+
+        return "GECIKMIS_SEANS_ICI"
+
+    return "SEANS_DISI_SON_FIYAT"
+
+
 def intraday_bar_is_usable(stamp, now):
     """
-    Seans icinde guncel mum kontrolu.
-    Seans disinda son islem gunu mumunu koruma kontrolu.
+    Seans icinde 15 dakikadan eski fiyat kabul edilmez.
+    Seans disinda son islem gununun fiyati 72 saate kadar
+    baglam ve gunluk analiz icin korunabilir.
     """
 
     seconds = (now - stamp).total_seconds()
@@ -110,35 +129,29 @@ def intraday_bar_is_usable(stamp, now):
     local_now = now.astimezone(ISTANBUL)
     local_stamp = stamp.astimezone(ISTANBUL)
 
-    # SEANS ICINDE:
-    # Yalnizca bugunun son 45 dakikalik mumu kabul edilir.
-    if bist_session_open(now):
-        if age > 45:
-            return False
-
-        if local_stamp.date() != local_now.date():
-            return False
-
-        if local_stamp.weekday() >= 5:
-            return False
-
-        return True
-
-    # SEANS DISINDA:
-    # Hafta sonu ve kapanis sonrasi son islem gununun
-    # 15 dakikalik mumunu reddetme.
     if local_stamp.weekday() >= 5:
         return False
 
-    # Mum BIST seans saatleri icinde olusmus olmali.
     local_time = (local_stamp.hour, local_stamp.minute)
 
     if local_time < (10, 0) or local_time > (18, 10):
         return False
 
-    # Son islem gunu verisi en fazla 72 saat korunur.
-    # Daha eski veri guncel kabul edilmez.
+    if bist_session_open(now):
+        if age > 15:
+            return False
+
+        if local_stamp.date() != local_now.date():
+            return False
+
+        return True
+
+    # Seans disinda son islem gununun fiyati.
     if age > 72 * 60:
+        return False
+
+    # Son fiyat, son islem gunune ait olmali.
+    if local_stamp.date() > local_now.date():
         return False
 
     return True
@@ -195,7 +208,6 @@ def accept_intraday(record, frame, now):
     try:
         local_index = localize_index(frame.index)
         stamp = to_utc(frame.index[-1])
-
         price = float(frame["Close"].iloc[-1])
 
     except Exception:
@@ -240,7 +252,6 @@ def accept_intraday(record, frame, now):
         )
 
     volume = int(volume_data.sum())
-
     age = quote_age(stamp, now)
 
     record.update({
@@ -258,7 +269,7 @@ def accept_intraday(record, frame, now):
         "quote_source": "Yahoo Finance / yfinance 15m",
         "quote_provider": "Yahoo Finance",
         "quote_transport": "yfinance",
-        "quote_status": "DELAYED_INTRADAY",
+        "quote_status": intraday_quote_status(stamp, now),
         "quote_fallback_level": 0,
         "_quote_refreshed": True,
     })
@@ -285,7 +296,6 @@ def yahoo_chart_fallback(ticker, record, now):
     response.raise_for_status()
 
     payload = response.json()
-
     chart = payload.get("chart", {})
     result = chart.get("result") or []
 
@@ -294,7 +304,6 @@ def yahoo_chart_fallback(ticker, record, now):
         raise RuntimeError(str(error or "Yahoo veri yok"))
 
     item = result[0]
-
     timestamps = item.get("timestamp") or []
 
     quote_data = (
@@ -377,7 +386,7 @@ def yahoo_chart_fallback(ticker, record, now):
         "quote_source": "Yahoo Finance Chart HTTP 15m",
         "quote_provider": "Yahoo Finance",
         "quote_transport": "chart_http_fallback",
-        "quote_status": "DELAYED_INTRADAY",
+        "quote_status": intraday_quote_status(stamp, now),
         "quote_fallback_level": 1,
         "_quote_refreshed": True,
     })
@@ -388,7 +397,7 @@ def yahoo_chart_fallback(ticker, record, now):
 def stooq_daily_fallback(ticker, record, now):
     """
     Stooq gunluk yedek.
-    Gunluk veri 15 dakikalik veya canli diye sunulmaz.
+    Gunluk fiyat 15 dakikalik veya canli diye sunulmaz.
     """
 
     symbol = ticker.lower() + ".tr"
@@ -427,7 +436,9 @@ def stooq_daily_fallback(ticker, record, now):
     stamp = datetime.strptime(
         row["Date"],
         "%Y-%m-%d"
-    ).replace(tzinfo=ISTANBUL).astimezone(timezone.utc)
+    ).replace(
+        tzinfo=ISTANBUL
+    ).astimezone(timezone.utc)
 
     price = float(row["Close"])
     previous_close = float(previous_row["Close"])
@@ -437,7 +448,6 @@ def stooq_daily_fallback(ticker, record, now):
 
     age = quote_age(stamp, now)
 
-    # Stooq gunluk verisi de 72 saatten eskiyse kullanilmaz.
     if age > 72 * 60:
         return False
 
@@ -517,11 +527,6 @@ def preserve_stale_quote(record, now):
 
 
 def run_stooq_fallback(missing, records, now, counts):
-    """
-    Stooq isteklerini tum hisseler icin dener.
-    Tek bir baglanti hatasi diger hisseleri durdurmaz.
-    """
-
     if not missing:
         counts["stooq_errors"] = 0
         counts["stooq_skipped"] = 0
@@ -561,12 +566,7 @@ def run_stooq_fallback(missing, records, now, counts):
 
                 elif error:
                     errors += 1
-
-                    print(
-                        "STOOQ HATA:",
-                        ticker,
-                        error
-                    )
+                    print("STOOQ HATA:", ticker, error)
 
         print(
             "STOOQ ilerleme:",
@@ -613,7 +613,6 @@ def main():
         record["_quote_refreshed"] = False
 
     tickers = sorted(by)
-
     now = datetime.now(timezone.utc)
 
     counts = {
@@ -633,9 +632,7 @@ def main():
     print("Zaman:", now.isoformat())
     print("Seans acik:", bist_session_open(now))
 
-    # -------------------------------------------------
-    # 1. YAHOO YFINANCE TOPLU 15 DAKIKALIK VERI
-    # -------------------------------------------------
+    # 1. YAHOO YFINANCE TOPLU VERI
 
     print("\n1/3 Yahoo yfinance basladi.")
 
@@ -659,7 +656,10 @@ def main():
                 period="5d",
                 interval="15m",
                 group_by="ticker",
-                auto_adjust=True,
+
+                # Ham piyasa fiyatini kullan.
+                auto_adjust=False,
+
                 actions=False,
                 progress=False,
                 threads=False,
@@ -701,9 +701,7 @@ def main():
 
         time.sleep(0.5)
 
-    # -------------------------------------------------
-    # 2. YAHOO CHART HTTP ALTERNATIF ERISIM
-    # -------------------------------------------------
+    # 2. YAHOO CHART HTTP YEDEK
 
     missing = [
         ticker
@@ -756,9 +754,7 @@ def main():
                     len(missing)
                 )
 
-    # -------------------------------------------------
     # 3. STOOQ GUNLUK YEDEK
-    # -------------------------------------------------
 
     missing = [
         ticker
@@ -778,9 +774,7 @@ def main():
         counts
     )
 
-    # -------------------------------------------------
-    # 4. ESKI FIYATLARI ACIKCA ISARETLE
-    # -------------------------------------------------
+    # 4. ESKI FIYATLARI ISARETLE
 
     for ticker in tickers:
         record = by[ticker]
@@ -805,10 +799,15 @@ def main():
         timezone.utc
     ).isoformat()
 
-    if counts["yfinance_15m"] or counts["yahoo_http_15m"]:
+    intraday_count = (
+        counts["yfinance_15m"]
+        + counts["yahoo_http_15m"]
+    )
+
+    if bist_session_open(now) and intraday_count:
         market_status = "15_MINUTE_INTRADAY_BEST_EFFORT"
 
-    elif counts["stooq_1d"]:
+    elif intraday_count or counts["stooq_1d"]:
         market_status = "DELAYED_OR_END_OF_DAY"
 
     else:
@@ -824,13 +823,9 @@ def main():
         ),
 
         "quote_provider_counts": counts,
-
         "quote_updated_count": updated,
-
         "quote_missing_count": counts["stale_preserved"],
-
         "quote_missing_tickers": errors,
-
         "market_data_status": market_status,
 
         "quote_status": (
@@ -842,13 +837,13 @@ def main():
         "quote_note": (
             "Hisse bazinda quote_source, quote_interval, "
             "quote_time ve quote_age_minutes alanlari "
-            "esas alinmalidir. Yahoo HTTP ayni saglayicinin "
-            "alternatif erisim yoludur. Stooq bagimsiz "
-            "gunluk yedektir. Seans disinda son islem "
-            "gununun 15 dakikalik mumu 72 saate kadar "
-            "korunabilir. Eski fiyatlar guncel fiyat olarak "
-            "kabul edilmez. Stooq verisi canli veya 15 "
-            "dakikalik veri degildir."
+            "esas alinmalidir. Seans icinde 15 dakikadan "
+            "eski fiyat kabul edilmez. Seans disinda son "
+            "islem gununun 15 dakikalik fiyati 72 saate "
+            "kadar korunabilir ve SEANS_DISI_SON_FIYAT "
+            "olarak etiketlenir. Stooq verisi gunluktur; "
+            "canli veya 15 dakikalik veri degildir. "
+            "Eksik fiyat sifir kabul edilmez."
         ),
     })
 
@@ -875,7 +870,6 @@ def main():
     }
 
     print("\n===== FIYAT GUNCELLEME RAPORU =====")
-
     print(
         json.dumps(
             report,
