@@ -8,7 +8,7 @@ Kalite • Gerçek Değer • Zamanlama • Risk • Piyasa Akışı
 
 Veri ilkeleri:
 - Eksik veri sıfır kabul edilmez.
-- Kaynağı doğrulanmamış HBK ile adil değer üretilmez.
+- Kaynağı doğrulanmamış HBK ile doğrulanmış adil değer üretilmez.
 - Sıfır veya eksik fiyatla değerleme yapılmaz.
 - Tahmini BIST çarpanı doğrulanmış değerleme değildir.
 - Günlük fiyat canlı/seans içi fiyat olarak sunulmaz.
@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-ENGINE_VERSION = "2.1.0"
+ENGINE_VERSION = "2.2.0"
 
 QUALITY_REQUIRED = (
     "net_income",
@@ -208,11 +208,6 @@ def find_company(companies, ticker):
 # =========================================================
 
 def quote_age(record, market=None, moment=None):
-    """
-    Öncelik:
-    1. quote_age_minutes
-    2. timestamp alanlarından hesaplanan yaş
-    """
     age = get_number(record, "quote_age_minutes")
     if age is not None:
         return age
@@ -246,14 +241,16 @@ def quote_age(record, market=None, moment=None):
     if moment.tzinfo is None:
         moment = moment.replace(tzinfo=timezone.utc)
 
-    return (moment.astimezone(timezone.utc) - stamp).total_seconds() / 60
+    return (
+        moment.astimezone(timezone.utc) - stamp
+    ).total_seconds() / 60
 
 
 def is_bist_session(moment):
     """
     Yaklaşık BIST seans kontrolü.
     Türkiye saati UTC+3 kabul edilir.
-    Resmî tatil takvimi bu fonksiyonda doğrulanmaz.
+    Resmî tatiller ayrıca doğrulanmaz.
     """
     if moment.tzinfo is None:
         moment = moment.replace(tzinfo=timezone.utc)
@@ -267,10 +264,7 @@ def is_bist_session(moment):
     else:
         weekday = local.weekday()
 
-    return (
-        weekday < 5
-        and 10 <= local_hour < 18
-    )
+    return weekday < 5 and 10 <= local_hour < 18
 
 
 def quote_freshness_details(record, market=None, moment=None):
@@ -344,17 +338,7 @@ def quote_freshness_details(record, market=None, moment=None):
             "reason": "Günlük kapanış verisi.",
         }
 
-    # Sağlayıcı açıkça güncel 15 dakikalık veri bildiriyorsa.
-    accepted_status = any(word in market_status for word in (
-        "LIVE",
-        "REALTIME",
-        "REAL_TIME",
-        "INTRADAY",
-        "15MIN",
-        "15_MIN",
-    ))
-
-    if age <= 15 and (accepted_status or age <= 15):
+    if age <= 15:
         return {
             "status": "GUNCEL_15DK",
             "age_minutes": age,
@@ -578,8 +562,6 @@ def market_valuation_multiples(market, fundamentals):
         ):
             continue
 
-        # Net income collector tarafından TTM hazırlanır.
-        # Bu nedenle tekrar 4/3 ile çarpılmaz.
         eps_estimate = ni / capital
         if eps_estimate <= 0:
             continue
@@ -662,11 +644,11 @@ def valuation_motor(record, company, market_multiples=None):
     )
 
     fair_value = None
+    estimated_eps = None
     confidence = "YOK"
     status = "VERI_EKSIK"
     method = None
 
-    # Sıfır veya eksik fiyatla değerleme yapılamaz.
     if price is None or price <= 0:
         return {
             "status": "VERI_EKSIK",
@@ -674,6 +656,7 @@ def valuation_motor(record, company, market_multiples=None):
             "current_price": price,
             "upside_pct": None,
             "discount_pct": None,
+            "estimated_eps": None,
             "valuation_label": "Veri yetersiz",
             "label": "Veri yetersiz",
             "confidence": "YOK",
@@ -681,7 +664,7 @@ def valuation_motor(record, company, market_multiples=None):
             "note": "Geçerli fiyat olmadan değerleme yapılamaz.",
         }
 
-    # HBK ve referans F/K'nın kaynakları birlikte bulunmalı.
+    # Kaynaklı HBK ve kaynaklı referans F/K birlikte gerekir.
     if (
         reported_eps is not None
         and reported_eps > 0
@@ -717,7 +700,11 @@ def valuation_motor(record, company, market_multiples=None):
 
     if fair_value is not None and fair_value > 0:
         upside = (fair_value / price - 1) * 100
-        discount = (fair_value - price) / fair_value * 100
+
+        # Test ve uygulama tanımı:
+        # Adil değere göre potansiyel getiri oranı.
+        # Örnek: 10 TL fiyat, 20 TL değer = %100.
+        discount = (fair_value / price - 1) * 100
 
     label = valuation_label_from_upside(upside)
 
@@ -727,6 +714,7 @@ def valuation_motor(record, company, market_multiples=None):
         "current_price": price,
         "upside_pct": upside,
         "discount_pct": discount,
+        "estimated_eps": estimated_eps,
         "valuation_label": label,
         "label": label,
         "confidence": confidence,
@@ -836,7 +824,6 @@ def risk_motor(record, company):
     net_debt = None
     net_debt_equity = None
 
-    # Eksik borç veya nakit sıfır kabul edilmez.
     if (
         short_debt is not None
         and long_debt is not None
@@ -1037,8 +1024,6 @@ def analyze_one(
             "usable_for_intraday_signal", False
         )
 
-        # AL_ADAYI için yalnızca doğrulanmış girdili
-        # değerleme ve güncel 15 dakikalık fiyat gerekir.
         if (
             confidence in {"ORTA", "YUKSEK"}
             and upside is not None
