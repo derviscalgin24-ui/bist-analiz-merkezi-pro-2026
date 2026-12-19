@@ -1,407 +1,136 @@
-
 #!/usr/bin/env python3
-# BIST Analiz Merkezi PRO - Gelişmiş teknik veri motoru
-
-import json
-import re
-import sys
-import time
+# -*- coding: utf-8 -*-
+"""BIST PRO gunluk veri motoru: Yahoo Chart HTTP -> Stooq -> eski kaydi koru."""
+import csv, io, json, math, re, sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
-
 import pandas as pd
 import requests
-import yfinance as yf
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "data" / "market.json"
-KAP_URL = "https://www.kap.org.tr/tr/api/company/items/IGS/A"
+DATA_DIR = ROOT / 'data'
+OUTPUT = DATA_DIR / 'market.json'
+KAP_URL = 'https://www.kap.org.tr/tr/api/company/items/IGS/A'
+YAHOO_URL = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS'
+STOOQ_URL = 'https://stooq.com/q/d/l/'
+WORKERS, MIN_VALID_RECORDS, PERIOD = 8, 200, '2y'
+HEADERS = {'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36','Accept':'application/json,text/csv,*/*','Referer':'https://www.kap.org.tr/'}
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 Chrome/131.0.0.0 Safari/537.36",
-    "Accept": "application/json, text/plain, */*",
-    "Referer": "https://www.kap.org.tr/tr/",
-}
+def session():
+    s=requests.Session(); retry=Retry(total=3,connect=3,read=2,backoff_factor=1,status_forcelist=(429,500,502,503,504),allowed_methods=frozenset(['GET']))
+    a=HTTPAdapter(max_retries=retry,pool_connections=WORKERS,pool_maxsize=WORKERS); s.mount('https://',a); s.mount('http://',a); s.headers.update(HEADERS); return s
+S=session()
 
-PERIOD = "2y"
-BATCH_SIZE = 20
-MIN_RECORDS = 250
+def stock_codes(x):
+    out=set(); keys={'stockcode','stock','ticker','symbol','code'}
+    if isinstance(x,dict):
+        for k,v in x.items():
+            if str(k).lower().replace('_','').replace('-','') in keys and isinstance(v,str):
+                c=v.strip().upper()
+                if re.fullmatch(r'[A-Z0-9]{3,8}',c): out.add(c)
+            out |= stock_codes(v)
+    elif isinstance(x,list):
+        for v in x: out |= stock_codes(v)
+    return out
 
-
-def get_stock_codes(data):
-    codes = set()
-    keys = {"stockcode", "stock", "ticker", "symbol", "code"}
-
-    if isinstance(data, dict):
-        for key, value in data.items():
-            normalized = str(key).lower().replace("_", "").replace("-", "")
-            if normalized in keys and isinstance(value, str):
-                code = value.strip().upper()
-                if re.fullmatch(r"[A-Z0-9]{3,8}", code):
-                    codes.add(code)
-            codes.update(get_stock_codes(value))
-
-    elif isinstance(data, list):
-        for item in data:
-            codes.update(get_stock_codes(item))
-
+def universe():
+    r=S.get(KAP_URL,timeout=(15,45)); r.raise_for_status(); codes=sorted(stock_codes(r.json()))
+    if len(codes)<300: raise RuntimeError(f'KAP evreni dogrulanamadi: {len(codes)} kod')
     return codes
 
+def good(v):
+    try: return math.isfinite(float(v))
+    except (TypeError,ValueError): return False
 
-def get_universe():
-    response = requests.get(KAP_URL, headers=HEADERS, timeout=40)
-    response.raise_for_status()
+def frame_from(rows):
+    if not rows: return None
+    d=pd.DataFrame(rows)
+    for c in ('Open','High','Low','Close','Volume'):
+        if c in d: d[c]=pd.to_numeric(d[c],errors='coerce')
+    d=d.dropna(subset=['High','Low','Close']); d=d[(d.Close>0)&(d.High>0)&(d.Low>0)]
+    d=d.sort_values('Date').drop_duplicates('Date',keep='last')
+    return d if len(d)>=30 else None
 
-    try:
-        data = response.json()
-    except ValueError as error:
-        raise RuntimeError("KAP yanıtı JSON değil.") from error
+def yahoo(ticker):
+    r=S.get(YAHOO_URL.format(ticker),params={'range':PERIOD,'interval':'1d','events':'div,splits'},timeout=(15,40)); r.raise_for_status()
+    chart=r.json().get('chart') or {}; items=chart.get('result') or []
+    if not items: raise RuntimeError(str(chart.get('error') or 'Yahoo veri donmedi')[:160])
+    item=items[0]; stamps=item.get('timestamp') or []; q=((item.get('indicators') or {}).get('quote') or [{}])[0]
+    arrays={k:q.get(k) or [] for k in ('open','high','low','close','volume')}; rows=[]
+    for i,t in enumerate(stamps):
+        row={'Date':datetime.fromtimestamp(t,timezone.utc).date().isoformat()}
+        for k,a in arrays.items(): row[k.capitalize()]=a[i] if i<len(a) else None
+        if good(row['Close']): rows.append(row)
+    d=frame_from(rows)
+    if d is None: raise RuntimeError('Yahoo gecerli gunluk gecmis yetersiz')
+    return d,'Yahoo Finance Chart HTTP','2y/1d'
 
-    codes = sorted(get_stock_codes(data))
+def stooq(ticker):
+    r=S.get(STOOQ_URL,params={'s':ticker.lower()+'.tr','i':'d'},timeout=(15,40)); r.raise_for_status()
+    rows=[]
+    for x in csv.DictReader(io.StringIO(r.text)):
+        rows.append({'Date':x.get('Date'),'Open':x.get('Open'),'High':x.get('High'),'Low':x.get('Low'),'Close':x.get('Close'),'Volume':x.get('Volume')})
+    d=frame_from(rows)
+    if d is None: raise RuntimeError('Stooq gecerli gunluk veri donmedi')
+    return d,'Stooq daily CSV','gunluk'
 
-    if len(codes) < 300:
-        raise RuntimeError(
-            f"KAP listesi doğrulanamadı: {len(codes)} kod."
-        )
+def calc(d):
+    c=d.Close.astype(float).reset_index(drop=True); h=d.High.astype(float).reset_index(drop=True); l=d.Low.astype(float).reset_index(drop=True)
+    vol=pd.to_numeric(d.Volume,errors='coerce').reset_index(drop=True) if 'Volume' in d else pd.Series([float('nan')]*len(c))
+    p=float(c.iloc[-1]); prev=float(c.iloc[-2]); delta=c.diff(); ag=delta.clip(lower=0).ewm(alpha=1/14,min_periods=14,adjust=False).mean(); al=(-delta.clip(upper=0)).ewm(alpha=1/14,min_periods=14,adjust=False).mean()
+    rsi=None
+    if pd.notna(ag.iloc[-1]) and pd.notna(al.iloc[-1]):
+        g,z=float(ag.iloc[-1]),float(al.iloc[-1]); rsi=100.0 if z==0 and g>0 else 50.0 if z==0 else 0.0 if g==0 else 100-100/(1+g/z)
+    e12=c.ewm(span=12,adjust=False).mean(); e26=c.ewm(span=26,adjust=False).mean(); ml=e12-e26; sig=ml.ewm(span=9,adjust=False).mean()
+    pc=c.shift(1); tr=pd.concat([h-l,(h-pc).abs(),(l-pc).abs()],axis=1).max(axis=1); atr=tr.ewm(alpha=1/14,min_periods=14,adjust=False).mean().iloc[-1]; atr=float(atr) if pd.notna(atr.iloc[-1]) else None
+    mid=c.rolling(20).mean(); sd=c.rolling(20).std(ddof=0); ret=c.pct_change()
+    def last(s):
+        v=s.iloc[-1]; return round(float(v),4) if pd.notna(v) and math.isfinite(float(v)) else None
+    def perf(n):
+        if len(c)<=n:return None
+        b=float(c.iloc[-n-1]); return round((p/b-1)*100,2) if b else None
+    vv=ret.tail(20).std()*math.sqrt(252)*100 if ret.tail(20).count()>=20 else None
+    vclean=vol.dropna(); high=float(h.tail(252).max()); low=float(l.tail(252).min())
+    return {'price':round(p,4),'previous_close':round(prev,4),'change_pct':round((p/prev-1)*100,3) if prev else None,'rsi':round(rsi,2) if rsi is not None else None,'macd':last(ml) if len(c)>=26 else None,'macd_signal':last(sig) if len(c)>=35 else None,'macd_histogram':round(float(ml.iloc[-1]-sig.iloc[-1]),4) if len(c)>=35 else None,'ma20':round(float(c.tail(20).mean()),4) if len(c)>=20 else None,'ma50':round(float(c.tail(50).mean()),4) if len(c)>=50 else None,'ma100':round(float(c.tail(100).mean()),4) if len(c)>=100 else None,'ma200':round(float(c.tail(200).mean()),4) if len(c)>=200 else None,'atr14':round(atr,4) if atr is not None else None,'atr_pct':round(atr/p*100,3) if atr is not None and p else None,'bb_upper':last(mid+2*sd),'bb_middle':last(mid),'bb_lower':last(mid-2*sd),'return_20d_pct':perf(20),'return_60d_pct':perf(60),'return_120d_pct':perf(120),'volatility20_annualized_pct':round(float(vv),2) if vv is not None and pd.notna(vv) else None,'volume':int(vol.iloc[-1]) if len(vol) and pd.notna(vol.iloc[-1]) and vol.iloc[-1]>=0 else None,'avg_volume20':int(vclean.tail(20).mean()) if len(vclean.tail(20))>=15 else None,'high252':round(high,4),'low252':round(low,4),'drawdown252_pct':round((p/high-1)*100,2) if high else None,'history_days':len(c),'as_of':str(d.Date.iloc[-1])}
 
-    return codes
-
-
-def safe_value(series, digits=4):
-    try:
-        value = float(series.iloc[-1])
-        return round(value, digits) if pd.notna(value) else None
-    except (IndexError, TypeError, ValueError):
-        return None
-
-
-def calculate_indicators(df):
-    required = {"Close", "High", "Low"}
-    if not required.issubset(df.columns):
-        return None
-
-    df = df.copy()
-
-    for col in ("Close", "High", "Low", "Volume"):
-        if col in df.columns:
-            df[col] = pd.to_numeric(df[col], errors="coerce")
-
-    df = df.dropna(subset=["Close", "High", "Low"]).sort_index()
-
-    close = df["Close"].astype(float)
-    high = df["High"].astype(float)
-    low = df["Low"].astype(float)
-
-    if len(close) < 2:
-        return None
-
-    price = float(close.iloc[-1])
-    previous = float(close.iloc[-2])
-
-    # Wilder RSI 14
-    delta = close.diff()
-    gain = delta.clip(lower=0)
-    loss = -delta.clip(upper=0)
-
-    avg_gain = gain.ewm(
-        alpha=1/14, min_periods=14, adjust=False
-    ).mean()
-
-    avg_loss = loss.ewm(
-        alpha=1/14, min_periods=14, adjust=False
-    ).mean()
-
-    rsi = None
-    if pd.notna(avg_gain.iloc[-1]) and pd.notna(avg_loss.iloc[-1]):
-        g = float(avg_gain.iloc[-1])
-        l = float(avg_loss.iloc[-1])
-
-        if l == 0:
-            rsi = 100.0 if g > 0 else 50.0
-        elif g == 0:
-            rsi = 0.0
-        else:
-            rsi = 100 - 100 / (1 + g / l)
-
-    # MACD 12-26-9
-    ema12 = close.ewm(span=12, adjust=False).mean()
-    ema26 = close.ewm(span=26, adjust=False).mean()
-    macd_line = ema12 - ema26
-    signal_line = macd_line.ewm(span=9, adjust=False).mean()
-
-    macd = safe_value(macd_line) if len(close) >= 26 else None
-    macd_signal = safe_value(signal_line) if len(close) >= 35 else None
-    macd_hist = (
-        round(float(macd_line.iloc[-1] - signal_line.iloc[-1]), 4)
-        if len(close) >= 35 else None
-    )
-
-    # Hareketli ortalamalar
-    averages = {}
-    for period in (20, 50, 100, 200):
-        averages[f"ma{period}"] = (
-            round(float(close.tail(period).mean()), 4)
-            if len(close) >= period else None
-        )
-
-    # ATR 14 - Wilder
-    prev_close = close.shift(1)
-    tr = pd.concat([
-        high - low,
-        (high - prev_close).abs(),
-        (low - prev_close).abs()
-    ], axis=1).max(axis=1)
-
-    atr_series = tr.ewm(
-        alpha=1/14, min_periods=14, adjust=False
-    ).mean()
-
-    atr = safe_value(atr_series)
-    atr_pct = round(atr / price * 100, 3) if atr and price else None
-
-    # Bollinger bantları 20, 2
-    middle = close.rolling(20).mean()
-    deviation = close.rolling(20).std(ddof=0)
-
-    upper = middle + 2 * deviation
-    lower_band = middle - 2 * deviation
-
-    # Performans
-    def performance(days):
-        if len(close) <= days:
-            return None
-        base = float(close.iloc[-days-1])
-        return round((price / base - 1) * 100, 2) if base else None
-
-    # Yıllıklandırılmış 20 günlük volatilite
-    returns = close.pct_change()
-    volatility = None
-
-    if returns.dropna().tail(20).count() >= 20:
-        volatility = round(
-            float(returns.tail(20).std() * (252 ** 0.5) * 100), 2
-        )
-
-    # Hacim
-    volume = df["Volume"] if "Volume" in df.columns else None
-
-    current_volume = None
-    average_volume = None
-
-    if volume is not None:
-        if pd.notna(volume.iloc[-1]):
-            current_volume = int(volume.iloc[-1])
-
-        if volume.tail(20).notna().sum() >= 15:
-            average_volume = int(volume.tail(20).mean())
-
-    high252 = round(float(high.tail(252).max()), 4)
-    low252 = round(float(low.tail(252).min()), 4)
-
-    return {
-        "price": round(price, 4),
-        "change_pct": round((price / previous - 1) * 100, 3),
-        "rsi": round(rsi, 2) if rsi is not None else None,
-        "macd": macd,
-        "macd_signal": macd_signal,
-        "macd_histogram": macd_hist,
-        **averages,
-        "atr14": atr,
-        "atr_pct": atr_pct,
-        "bb_upper": safe_value(upper),
-        "bb_middle": safe_value(middle),
-        "bb_lower": safe_value(lower_band),
-        "return_20d_pct": performance(20),
-        "return_60d_pct": performance(60),
-        "return_120d_pct": performance(120),
-        "volatility20_annualized_pct": volatility,
-        "volume": current_volume,
-        "avg_volume20": average_volume,
-        "high252": high252,
-        "low252": low252,
-        "drawdown252_pct": round((price / high252 - 1) * 100, 2),
-        "history_days": len(close),
-        "as_of": close.index[-1].strftime("%Y-%m-%d"),
-    }
-
-
-def extract_frame(data, symbol):
-    if data is None or data.empty:
-        return None
-
-    if isinstance(data.columns, pd.MultiIndex):
-        level0 = data.columns.get_level_values(0)
-        level1 = data.columns.get_level_values(1)
-
-        if symbol in level0:
-            frame = data[symbol].copy()
-        elif symbol in level1:
-            frame = data.xs(symbol, axis=1, level=1).copy()
-        else:
-            return None
-    else:
-        frame = data.copy()
-
-    if isinstance(frame.columns, pd.MultiIndex):
-        frame.columns = frame.columns.get_level_values(0)
-
-    return frame
-
-
-def download_batch(symbols):
-    data = yf.download(
-        tickers=symbols,
-        period=PERIOD,
-        interval="1d",
-        group_by="ticker",
-        auto_adjust=True,
-        actions=False,
-        progress=False,
-        threads=False,
-        timeout=45,
-    )
-
-    results = {}
-
-    for symbol in symbols:
+def fetch(t):
+    errors=[]
+    for fn in (yahoo,stooq):
         try:
-            frame = extract_frame(data, symbol)
-            result = calculate_indicators(frame) if frame is not None else None
+            d,src,period=fn(t); x=calc(d); x.update({'ticker':t,'currency':'TRY','source':src,'price_source':src,'period':'1d','history_period':period,'delay':'Gunluk/gecikmeli; canli fiyat degildir','price_adjustment':'ham kapanis; duzeltilmis fiyat degildir','refresh_status':'GUNCEL_GUNLUK_GECMIS'}); return t,x,None
+        except Exception as e: errors.append(fn.__name__+': '+str(e)[:140])
+    return t,None,' | '.join(errors)
 
-            if result:
-                results[symbol] = result
-
-        except Exception as error:
-            print(symbol, error)
-
-    return results
-
-
-def download_one(symbol):
-    data = yf.download(
-        tickers=symbol,
-        period=PERIOD,
-        interval="1d",
-        auto_adjust=True,
-        actions=False,
-        progress=False,
-        threads=False,
-        timeout=45,
-    )
-
-    frame = extract_frame(data, symbol)
-    return calculate_indicators(frame) if frame is not None else None
-
+def old_records():
+    if not OUTPUT.exists(): return {}
+    try:
+        p=json.loads(OUTPUT.read_text(encoding='utf-8')); a=p.get('records',[]) if isinstance(p,dict) else []
+        return {x['ticker']:x for x in a if isinstance(x,dict) and x.get('ticker')}
+    except Exception:return {}
 
 def main():
-    print("KAP şirket listesi alınıyor...")
-    codes = get_universe()
-    symbols = [code + ".IS" for code in codes]
-
-    print("KAP evreni:", len(codes))
-
-    results = {}
-    errors = {}
-
-    # Önce toplu indirme
-    for start in range(0, len(symbols), BATCH_SIZE):
-        batch = symbols[start:start + BATCH_SIZE]
-
-        print(
-            "Toplu veri:",
-            start + 1,
-            "-",
-            min(start + BATCH_SIZE, len(symbols))
-        )
-
-        try:
-            results.update(download_batch(batch))
-        except Exception as error:
-            print("Grup hatası:", error)
-
-        time.sleep(1)
-
-    # Başarısız hisseleri tek tek dene
-    missing = [s for s in symbols if s not in results]
-    print("Tekrar denenecek:", len(missing))
-
-    for number, symbol in enumerate(missing, 1):
-        try:
-            result = download_one(symbol)
-
-            if result:
-                results[symbol] = result
+    print('KAP hisse evreni aliniyor...'); codes=universe(); old=old_records(); print('KAP:',len(codes),'onceki kayit:',len(old))
+    out={}; errors={}
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        fs=[pool.submit(fetch,t) for t in codes]
+        for n,f in enumerate(as_completed(fs),1):
+            t,x,e=f.result()
+            if x: out[t]=x
             else:
-                errors[symbol] = "Yahoo verisi yok veya OHLC eksik"
+                errors[t]=e
+                if t in old:
+                    stale=dict(old[t]); stale['refresh_status']='YENILENEMEDI_ESKI_KAYIT'; stale['refresh_error']=e; out[t]=stale
+            if n%50==0: print('Ilerleme',n,'/',len(codes),'kayit',len(out))
+    fresh=sum(1 for x in out.values() if x.get('refresh_status')!='YENILENEMEDI_ESKI_KAYIT')
+    if fresh<MIN_VALID_RECORDS: raise RuntimeError(f'Yeni veri {fresh}; guvenli esik {MIN_VALID_RECORDS}. market.json korunuyor.')
+    records=[out[t] for t in sorted(out)]
+    now=datetime.now(timezone.utc).isoformat(); payload={'schema_version':3,'generated_at':now,'market_data_status':'DELAYED_OR_END_OF_DAY','universe_source':'KAP public company endpoint','price_source':'Yahoo Chart HTTP; Stooq daily fallback','history_period':PERIOD,'price_adjustment':'ham kapanis; duzeltilmis fiyat degildir','universe_count':len(codes),'received_count':len(records),'fresh_count':fresh,'stale_count':len(records)-fresh,'missing_count':len(codes)-len(records),'records':records,'errors':sorted(errors),'error_details':errors,'data_note':'Gunluk/gecikmeli kapanis verisi; canli veya 15 dakikalik veri degildir. Her kayitta source, as_of ve refresh_status alanlarini kontrol edin. Eksik veri sifir degildir.'}
+    DATA_DIR.mkdir(parents=True,exist_ok=True); tmp=OUTPUT.with_suffix('.tmp'); tmp.write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':')),encoding='utf-8'); tmp.replace(OUTPUT)
+    print('Bitti | evren',len(codes),'| yeni',fresh,'| eski kayit',len(records)-fresh,'| kayitsiz',len(codes)-len(records))
 
-        except Exception as error:
-            errors[symbol] = str(error)[:200]
-
-        if number % 20 == 0:
-            print("Tekil deneme:", number, "/", len(missing))
-
-        time.sleep(0.25)
-
-    records = []
-
-    for symbol, result in results.items():
-        result.update({
-            "ticker": symbol[:-3],
-            "currency": "TRY",
-            "source": "Yahoo Finance / yfinance",
-            "period": "1d",
-            "delay": "Gecikmeli veya gün sonu; canlı veri değildir",
-            "price_adjustment": "auto_adjust=true",
-        })
-        records.append(result)
-
-    if len(records) < MIN_RECORDS:
-        raise RuntimeError(
-            f"Yetersiz veri: {len(records)}. Eski market.json korunacak."
-        )
-
-    records.sort(key=lambda item: item["ticker"])
-
-    error_codes = sorted(
-        symbol.replace(".IS", "") for symbol in errors
-    )
-
-    payload = {
-        "schema_version": 2,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "market_data_status": "DELAYED_OR_END_OF_DAY",
-        "universe_source": "KAP public company endpoint",
-        "price_source": "Yahoo Finance via yfinance",
-        "history_period": PERIOD,
-        "price_adjustment": "auto_adjust=true",
-        "universe_count": len(codes),
-        "received_count": len(records),
-        "missing_count": len(codes) - len(records),
-        "records": records,
-        "errors": error_codes,
-        "error_details": {
-            symbol.replace(".IS", ""): reason
-            for symbol, reason in errors.items()
-        },
-    }
-
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    temporary = OUTPUT.with_suffix(".tmp")
-
-    temporary.write_text(
-        json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
-        encoding="utf-8",
-    )
-
-    temporary.replace(OUTPUT)
-
-    print("Tamamlandı:", len(records), "/", len(codes))
-    print("Eksik:", len(codes) - len(records))
-
-
-if __name__ == "__main__":
-    try:
-        main()
-    except Exception as error:
-        print("VERİ GÜNCELLEME BAŞARISIZ:", error)
-        sys.exit(1)
+if __name__=='__main__':
+    try: main()
+    except Exception as e: print('VERI GUNCELLEME BASARISIZ:',str(e)[:500]); sys.exit(1)
