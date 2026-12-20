@@ -1101,3 +1101,280 @@ if("serviceWorker"in navigator){
 </script>
 </body>
 </html>
+
+/* =====================================================
+   EKSİK PRO FONKSİYONLARI
+   ===================================================== */
+
+function normalizeDecision(value){
+ const v=String(value||"VERI_BEKLE").toUpperCase().trim();
+ const allowed=["AL_ADAYI","IZLE_BEKLE","UZAK_DUR","VERI_BEKLE","SAT_INCELE"];
+ return allowed.includes(v)?v:"VERI_BEKLE";
+}
+
+/* PRO AKILLI TARAMA */
+
+function renderProScan(){
+ const rows=document.getElementById("proRows");
+ if(!rows)return;
+
+ const filter=document.getElementById("proFilter")?.value||"ALL";
+ const sort=document.getElementById("proSort")?.value||"composite";
+ const term=(document.getElementById("proSearch")?.value||"").trim().toUpperCase();
+
+ const list=(motorData||[]).map(x=>{
+  const m=x.motors||{};
+  const q=m.quality?.score;
+  const t=m.timing?.score;
+  const r=m.risk?.score;
+  const ready=[q,t,r].every(valid);
+  const decision=normalizeDecision(x.decision);
+
+  const score=ready
+   ?Math.round(Number(q)*.35+Number(t)*.30+Number(r)*.35)
+   :null;
+
+  return {
+   ...x,
+   decision,
+   ready,
+   score,
+   quality:q,
+   timing:t,
+   risk:r,
+   upside:m.valuation?.upside_pct,
+   discount:m.valuation?.discount_pct
+  };
+ }).filter(x=>
+  (!term||String(x.ticker).includes(term))&&
+  (filter==="ALL"||x.decision===filter)
+ );
+
+ list.sort((a,b)=>{
+  if(sort==="quality")return Number(b.quality??-1)-Number(a.quality??-1);
+  if(sort==="timing")return Number(b.timing??-1)-Number(a.timing??-1);
+  if(sort==="risk")return Number(b.risk??-1)-Number(a.risk??-1);
+  if(sort==="upside")return Number(b.upside??-999)-Number(a.upside??-999);
+  return Number(b.score??-1)-Number(a.score??-1);
+ });
+
+ const count=d=>list.filter(d).length;
+ const all=motorData||[];
+
+ document.getElementById("proTotal").textContent=all.length;
+ document.getElementById("proBuy").textContent=all.filter(x=>normalizeDecision(x.decision)==="AL_ADAYI").length;
+ document.getElementById("proWatch").textContent=all.filter(x=>normalizeDecision(x.decision)==="IZLE_BEKLE").length;
+ document.getElementById("proMissing").textContent=all.filter(x=>normalizeDecision(x.decision)==="VERI_BEKLE").length;
+
+ rows.innerHTML=list.map(x=>{
+  const state=x.ready?"Motor puanları mevcut":"Eksik motor verisi";
+  const m=x.motors||{};
+
+  return '<tr class="stock-row" data-pro-ticker="'+esc(x.ticker)+'">'+
+   '<td><b>'+esc(x.ticker)+'</b></td>'+
+   '<td>'+(x.score===null?"—":x.score+"/100")+'</td>'+
+   '<td>'+fmt(x.quality)+'</td>'+
+   '<td>'+fmt(x.timing)+'</td>'+
+   '<td>'+fmt(x.risk)+'</td>'+
+   '<td>'+fmt(x.discount)+'</td>'+
+   '<td>'+esc(x.decision)+'</td>'+
+   '<td>'+state+'</td>'+
+   '</tr>';
+ }).join("")||'<tr><td colspan="8">Bu filtrede sonuç yok.</td></tr>';
+}
+
+["proFilter","proSort"].forEach(id=>{
+ const el=document.getElementById(id);
+ if(el)el.addEventListener("change",renderProScan);
+});
+
+const proSearch=document.getElementById("proSearch");
+if(proSearch)proSearch.addEventListener("input",renderProScan);
+
+/* HİSSE SAĞLIK RÖNTGENİ */
+
+function buildXray(ticker){
+ const f=window.fundamentalData?.companies?.[ticker]||{};
+ const motor=(motorData||[]).find(x=>x.ticker===ticker)||{};
+ const q=motor.motors?.quality||motor.quality||{};
+ const r=motor.motors?.risk||motor.risk||{};
+
+ const num=v=>valid(v)?Number(v):null;
+
+ const equity=num(f.equity);
+ const income=num(f.net_income);
+ const assets=num(f.total_assets);
+ const cash=num(f.cash);
+ const shortDebt=num(f.short_term_debt);
+ const longDebt=num(f.long_term_debt);
+ const ocf=num(f.operating_cash_flow);
+ const capex=num(f.capex);
+
+ const debt=shortDebt!==null&&longDebt!==null
+  ?shortDebt+longDebt:null;
+
+ const netDebt=debt!==null&&cash!==null
+  ?debt-cash:null;
+
+ const roe=income!==null&&equity!==null&&equity>0
+  ?income/equity*100:null;
+
+ const roa=income!==null&&assets!==null&&assets>0
+  ?income/assets*100:null;
+
+ const fcf=ocf!==null&&capex!==null
+  ?ocf-Math.abs(capex):null;
+
+ const netDebtEquity=netDebt!==null&&equity!==null&&equity>0
+  ?netDebt/equity:null;
+
+ const cashDebt=cash!==null&&debt!==null&&debt>0
+  ?cash/debt:null;
+
+ const cashConversion=ocf!==null&&income!==null&&income!==0
+  ?ocf/income:null;
+
+ const flags=[];
+ const missing=[];
+
+ if(roe===null)missing.push("ROE");
+ if(roa===null)missing.push("ROA");
+ if(fcf===null)missing.push("Serbest nakit akışı");
+ if(netDebtEquity===null)missing.push("Net borç/özkaynak");
+ if(cashDebt===null)missing.push("Nakit/borç");
+ if(cashConversion===null)missing.push("Nakit/kâr uyumu");
+
+ if(roe!==null&&roe<0)flags.push("Özkaynak kârlılığı negatif.");
+ if(roa!==null&&roa<0)flags.push("Aktif kârlılığı negatif.");
+ if(fcf!==null&&fcf<0)flags.push("Serbest nakit akışı negatif.");
+ if(netDebtEquity!==null&&netDebtEquity>1)flags.push("Net borç özkaynağın üzerinde.");
+ if(netDebtEquity!==null&&netDebtEquity<0)flags.push("Net nakit pozisyonu mevcut.");
+ if(cashDebt!==null&&cashDebt<.25)flags.push("Nakit/finansal borç oranı düşük.");
+ if(cashConversion!==null&&cashConversion<.5)flags.push("Faaliyet nakdi net kârın gerisinde.");
+
+ const metrics=[roe,roa,fcf,netDebtEquity,cashDebt,cashConversion];
+ const available=metrics.filter(v=>v!==null).length;
+
+ let score=null,label="Veri yetersiz";
+
+ if(available>=3){
+  let points=50;
+
+  if(roe!==null)points+=roe>20?15:roe>10?8:roe<0?-15:0;
+  if(roa!==null)points+=roa>10?10:roa>5?5:roa<0?-10:0;
+  if(fcf!==null)points+=fcf>0?10:-10;
+  if(netDebtEquity!==null)points+=netDebtEquity<0?10:netDebtEquity<.5?5:netDebtEquity>1?-15:0;
+  if(cashDebt!==null)points+=cashDebt>.75?5:cashDebt<.25?-8:0;
+  if(cashConversion!==null)points+=cashConversion>1?5:cashConversion<.5?-8:0;
+
+  score=Math.max(0,Math.min(100,Math.round(points)));
+
+  label=score>=70?"Sağlam":score>=45?"İzle":"Kritik";
+ }
+
+ return {
+  ticker,
+  score,
+  label,
+  roe,
+  roa,
+  fcf,
+  netDebt,
+  netDebtEquity,
+  cashDebt,
+  cashConversion,
+  flags,
+  missing,
+  period:f.period_label||f.period||window.fundamentalData?.as_of||"—",
+  source:f.source||window.fundamentalData?.source||"—"
+ };
+}
+
+function renderXray(){
+ const body=document.getElementById("xrayRows");
+ if(!body)return;
+
+ const companies=window.fundamentalData?.companies||{};
+ const tickers=Object.keys(companies);
+
+ const filter=document.getElementById("xrayFilter")?.value||"ALL";
+ const sort=document.getElementById("xraySort")?.value||"health";
+ const term=(document.getElementById("xraySearch")?.value||"").trim().toUpperCase();
+
+ let rows=tickers.map(t=>buildXray(t));
+
+ rows=rows.filter(x=>{
+  if(term&&!x.ticker.includes(term))return false;
+  if(filter==="HEALTHY")return x.score!==null&&x.score>=70;
+  if(filter==="WATCH")return x.score!==null&&x.score>=45&&x.score<70;
+  if(filter==="CRITICAL")return x.score!==null&&x.score<45;
+  if(filter==="MISSING")return x.score===null;
+  return true;
+ });
+
+ rows.sort((a,b)=>{
+  if(sort==="debt")return (b.netDebtEquity??-999)-(a.netDebtEquity??-999);
+  if(sort==="roe")return (b.roe??-999)-(a.roe??-999);
+  if(sort==="fcf")return (a.fcf??Infinity)-(b.fcf??Infinity);
+  return (a.score??-1)-(b.score??-1);
+ });
+
+ const all=tickers.map(t=>buildXray(t));
+
+ document.getElementById("xrTotal").textContent=all.length;
+ document.getElementById("xrHealthy").textContent=all.filter(x=>x.score!==null&&x.score>=70).length;
+ document.getElementById("xrWatch").textContent=all.filter(x=>x.score!==null&&x.score>=45&&x.score<70).length;
+ document.getElementById("xrCritical").textContent=all.filter(x=>x.score===null||x.score<45).length;
+
+ body.innerHTML=rows.map(x=>{
+  const state=x.score===null?"VERİ YETERSİZ":x.label.toUpperCase();
+  const warnings=x.flags.join(" · ")||x.missing.join(" · ")||"Belirgin uyarı yok";
+
+  return '<tr class="stock-row" data-xray-ticker="'+esc(x.ticker)+'">'+
+   '<td><b>'+esc(x.ticker)+'</b></td>'+
+   '<td>'+(x.score===null?"—":x.score+"/100 · "+state)+'</td>'+
+   '<td>'+fmt(x.roe)+'</td>'+
+   '<td>'+fmt(x.roa)+'</td>'+
+   '<td>'+fmt(x.fcf)+'</td>'+
+   '<td>'+fmt(x.netDebtEquity)+'</td>'+
+   '<td>'+fmt(x.cashDebt)+'</td>'+
+   '<td>'+fmt(x.cashConversion)+'</td>'+
+   '<td title="'+esc(warnings)+'">'+esc(warnings.length>75?warnings.slice(0,72)+"…":warnings)+'</td>'+
+   '<td>'+esc(x.period)+'</td>'+
+   '</tr>';
+ }).join("")||'<tr><td colspan="10">Bu filtrede kayıt yok.</td></tr>';
+
+ document.getElementById("xrayStatus").textContent=
+  rows.length+" kayıt gösteriliyor · Finansal dönem: "+
+  (window.fundamentalData?.as_of||"—")+
+  " · Eksik finansal kalemler puanlamada uydurulmaz.";
+}
+
+["xrayFilter","xraySort"].forEach(id=>{
+ const el=document.getElementById(id);
+ if(el)el.addEventListener("change",renderXray);
+});
+
+const xraySearch=document.getElementById("xraySearch");
+if(xraySearch)xraySearch.addEventListener("input",renderXray);
+
+document.getElementById("xrayRows")?.addEventListener("click",e=>{
+ const row=e.target.closest("tr[data-xray-ticker]");
+ if(row)openStock(row.dataset.xrayTicker);
+});
+
+/* SON YÜKLEME VE DOSYA KAPANIŞI */
+
+loadMarket();
+motorlariYukle();
+runTechnicalScan();
+
+if("serviceWorker"in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+ });
+}
+
+</script>
+</body>
+</html>
