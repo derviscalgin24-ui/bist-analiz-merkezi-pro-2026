@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="tr">
 <head>
@@ -218,6 +217,8 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <div class="tablewrap"><table><thead><tr><th>Hisse</th><th>Sağlık</th><th>ROE</th><th>ROA</th><th>FCF</th><th>Net borç/özkaynak</th><th>Nakit/borç</th><th>Nakit kâr uyumu</th><th>Risk uyarıları</th><th>Dönem</th></tr></thead><tbody id="xrayRows"><tr><td colspan="10">Veri yükleniyor…</td></tr></tbody></table></div>
 <div class="panel" style="margin-top:12px"><h3>Röntgen nasıl okunur?</h3><div class="result">• <b>Kârlılık:</b> ROE ve ROA, son raporlanan net kârın özkaynak ve aktif büyüklüğüne oranıdır.<br>• <b>Nakit üretimi:</b> Faaliyet nakit akışı eksi yatırım harcaması serbest nakit akışıdır.<br>• <b>Borç baskısı:</b> Net borç = kısa + uzun vadeli borç − nakit. Net borç/özkaynak yükseldikçe kırılganlık artar.<br>• <b>Kâr kalitesi:</b> Faaliyet nakit akışı/net kâr oranı, muhasebe kârının nakde dönüşümüne dair uyarıdır; tek dönem yanıltabilir.<br>• <b>Eksik teşhisler:</b> Cari oran, likidite oranı, faiz karşılama, vade dağılımı, alacak/stok devirleri ve denetçi notları kaynak verisi bağlanana kadar hesaplanmaz.</div></div>
 </div></section>
+
+ </div></section>
 <section id="timing">
 <div class="panel">
 <h2>3 · Teknik zamanlama motoru</h2>
@@ -324,7 +325,7 @@ const item=(label,value,suffix="")=>`
 document.getElementById("detailBody").innerHTML=`
 <div class="panel" style="margin:12px 0"><h3>Fiyat grafiği · Günlük mum</h3><p class="muted small">Kaynak: data/history.json · 2 yıllık günlük OHLCV. EMA çizgileri ayrı ayrı açılıp kapatılabilir.</p><div class="actions chart-controls">
 <button class="btn" data-range="63">3 Ay</button><button class="btn" data-range="126">6 Ay</button><button class="btn primary" data-range="252">1 Yıl</button><button class="btn" data-range="504">2 Yıl</button>
-<button class="btn primary" id="toggleEma20">EMA 20</button><button class="btn primary" id="toggleEma50">EMA 50</button><button class="btn primary" id="toggleEma100">EMA 100</button><button class="btn primary" id="toggleEma200">EMA 200</button><button class="btn" id="toggleBB">Bollinger</button><button class="btn" id="toggleVolume">Hacim</button>
+<button class="btn primary" id="toggleEma20">EMA 20</button><button class="btn primary" id="toggleEma50">EMA 50</button><button class="btn" id="toggleEma100">EMA 100</button><button class="btn" id="toggleEma200">EMA 200</button><button class="btn" id="toggleBB">Bollinger</button><button class="btn" id="toggleVolume">Hacim</button>
 </div><div id="chartStatus" class="muted small">Grafik verisi yükleniyor…</div><div id="priceChart" style="width:100%;height:430px;overflow:hidden"></div><h3>RSI 14</h3><div id="rsiChart" style="width:100%;height:150px"></div><h3>MACD 12/26/9</h3><div id="macdChart" style="width:100%;height:170px"></div><div id="signalSummary" class="result muted"></div></div>
 <div class="detail-grid">
 ${item("Son fiyat",s.price," TL")}
@@ -458,7 +459,7 @@ async function loadAndDrawChart(ticker){
   const ema200=pc.addLineSeries({color:"#ff8f70",lineWidth:2,priceLineVisible:false,lastValueVisible:true});ema200.setData(fmtLine(e200));ema200.applyOptions({visible:showEma200});
   const bbU=pc.addLineSeries({color:"rgba(168,140,255,.9)",lineWidth:1,priceLineVisible:false,lastValueVisible:false});bbU.setData(fmtLine(mid.map((v,i)=>v===null||sd[i]===null?null:v+2*sd[i])));bbU.applyOptions({visible:showBB});
   const bbL=pc.addLineSeries({color:"rgba(168,140,255,.9)",lineWidth:1,priceLineVisible:false,lastValueVisible:false});bbL.setData(fmtLine(mid.map((v,i)=>v===null||sd[i]===null?null:v-2*sd[i])));bbL.applyOptions({visible:showBB});
-  const bbM=pc.addLineSeries({color:"rgba(168,140,255,.45)",lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false});bbM.setData(fmtLine(mid));bbM.applyOptions({visible:showBB});
+   const bbM=pc.addLineSeries({color:"rgba(168,140,255,.45)",lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false});bbM.setData(fmtLine(mid));bbM.applyOptions({visible:showBB});
   const support=Math.min(...candles.slice(-60).map(c=>c.low)),resistance=Math.max(...candles.slice(-60).map(c=>c.high));
   cs.createPriceLine({price:support,color:"#27c28a",lineWidth:1,lineStyle:2,axisLabelVisible:true,title:"Destek"});
   cs.createPriceLine({price:resistance,color:"#ff6677",lineWidth:1,lineStyle:2,axisLabelVisible:true,title:"Direnç"});
@@ -635,22 +636,49 @@ function renderXray(){
  document.getElementById("xrayRows").innerHTML=list.map(x=>'<tr class="stock-row" data-xray="'+esc(x.ticker)+'"><td><b>'+esc(x.ticker)+'</b></td><td>'+ (x.score===null?"—":x.score+"/100 · "+x.label)+'</td><td>'+fmt(x.roe)+'%</td><td>'+fmt(x.roa)+'%</td><td>'+fmt(x.fcf)+'</td><td>'+(x.netDebtEquity===null?"—":fmt(x.netDebtEquity)+"x")+'</td><td>'+(x.cashDebt===null?"—":fmt(x.cashDebt*100)+"%")+'</td><td>'+(x.cashConversion===null?"—":fmt(x.cashConversion)+"x")+'</td><td title="'+esc(x.flags.join(" · "))+'">'+esc(x.flags.length?x.flags.join(" · "):"Belirgin uyarı yok")+'</td><td>'+esc(x.period||"—")+'</td></tr>').join("")||'<tr><td colspan="10">Bu filtrede sonuç yok.</td></tr>';
  document.getElementById("xrayStatus").textContent=rows.length+" hisse tarandı · Finansal kaynak: İş Yatırım MaliTablo · Son rapor dönemleri hisse bazında gösterilir. Eksik kalemler puana sıfır yazılmaz.";
 }
+
 document.getElementById("xraySearch").addEventListener("input",renderXray);
 document.getElementById("xrayFilter").addEventListener("change",renderXray);
 document.getElementById("xraySort").addEventListener("change",renderXray);
 document.getElementById("xrayRows").addEventListener("click",e=>{const row=e.target.closest("tr[data-xray]");if(row)openStock(row.dataset.xray);});
-function proComposite(x){const m=x.motors||{},q=m.quality?.score,t=m.timing?.score,r=m.risk?.score;if(!valid(q)||!valid(t)||!valid(r))return null;return Math.round(Number(q)*.35+Number(t)*.30+Number(r)*.35);}
+
+function proComposite(x){
+ const m=x.motors||{},q=m.quality?.score,t=m.timing?.score,r=m.risk?.score;
+ if(!valid(q)||!valid(t)||!valid(r))return null;
+ return Math.round(Number(q)*.35+Number(t)*.30+Number(r)*.35);
+}
+
+/* Motor karar adlarını ekrandaki filtrelerle ortaklaştır. */
+function normalizeDecision(value){
+ const d=String(value||"KARAR_YOK").toUpperCase();
+ if(d==="IZLE")return "IZLE_BEKLE";
+ if(d==="SAT_INCELE")return "SAT_INCELE";
+ return d;
+}
+
 function renderProScan(){
- const rows=motorData||[],count=k=>rows.filter(x=>x.decision===k).length;
- document.getElementById("proTotal").textContent=rows.length;document.getElementById("proBuy").textContent=count("AL_ADAYI");document.getElementById("proWatch").textContent=count("IZLE_BEKLE");document.getElementById("proMissing").textContent=count("VERI_BEKLE");
+ const rows=motorData||[];
+ const decision=x=>normalizeDecision(x.decision);
+ const count=k=>rows.filter(x=>decision(x)===k).length;
+ document.getElementById("proTotal").textContent=rows.length;
+ document.getElementById("proBuy").textContent=count("AL_ADAYI");
+ document.getElementById("proWatch").textContent=count("IZLE_BEKLE");
+ document.getElementById("proMissing").textContent=count("VERI_BEKLE");
  const filter=document.getElementById("proFilter").value,sort=document.getElementById("proSort").value,term=document.getElementById("proSearch").value.trim().toUpperCase();
- let list=rows.filter(x=>(filter==="ALL"||x.decision===filter)&&String(x.ticker).includes(term));
- const score=x=>{const m=x.motors||{};if(sort==="quality")return m.quality?.score??-1;if(sort==="timing")return m.timing?.score??-1;if(sort==="risk")return m.risk?.score??-1;if(sort==="upside")return m.valuation?.discount_pct??-999;return proComposite(x)??-1;};list.sort((a,b)=>score(b)-score(a));
- document.getElementById("proRows").innerHTML=list.map(x=>{const m=x.motors||{},p=proComposite(x),v=m.valuation?.discount_pct,s=x.decision||"KARAR_YOK",cls=s==="AL_ADAYI"?"good":s==="UZAK_DUR"?"bad":s==="VERI_BEKLE"?"warn":"",d=(x.blockers||[]).join(" · ")||x.quote_freshness||"Kontrol edildi";return '<tr class="stock-row" data-pro-ticker="'+esc(x.ticker)+'"><td><b>'+esc(x.ticker)+'</b></td><td>'+(p===null?"—":p+"/100")+'</td><td>'+fmt(m.quality?.score)+'</td><td>'+fmt(m.timing?.score)+'</td><td>'+fmt(m.risk?.score)+'</td><td>'+(valid(v)?fmt(v)+"%":"—")+'</td><td class="'+cls+'"><b>'+esc(s)+'</b></td><td title="'+esc(d)+'">'+esc(d.length>64?d.slice(0,61)+"…":d)+'</td></tr>';}).join("")||'<tr><td colspan="8">Bu filtrede hisse yok.</td></tr>';
+ let list=rows.filter(x=>(filter==="ALL"||decision(x)===filter)&&String(x.ticker).toUpperCase().includes(term));
+ const score=x=>{const m=x.motors||{};if(sort==="quality")return m.quality?.score??-1;if(sort==="timing")return m.timing?.score??-1;if(sort==="risk")return m.risk?.score??-1;if(sort==="upside")return m.valuation?.discount_pct??-999;return proComposite(x)??-1;};
+ list.sort((a,b)=>score(b)-score(a));
+ document.getElementById("proRows").innerHTML=list.map(x=>{
+  const m=x.motors||{},p=proComposite(x),v=m.valuation?.discount_pct,s=decision(x);
+  const cls=s==="AL_ADAYI"?"good":(s==="UZAK_DUR"||s==="SAT_INCELE")?"bad":s==="VERI_BEKLE"?"warn":"";
+  const d=(x.blockers||[]).join(" · ")||x.quote_freshness||"Kontrol edildi";
+  return '<tr class="stock-row" data-pro-ticker="'+esc(x.ticker)+'"><td><b>'+esc(x.ticker)+'</b></td><td>'+(p===null?"—":p+"/100")+'</td><td>'+fmt(m.quality?.score)+'</td><td>'+fmt(m.timing?.score)+'</td><td>'+fmt(m.risk?.score)+'</td><td>'+(valid(v)?fmt(v)+"%":"—")+'</td><td class="'+cls+'"><b>'+esc(s)+'</b></td><td title="'+esc(d)+'">'+esc(d.length>64?d.slice(0,61)+"…":d)+'</td></tr>';
+ }).join("")||'<tr><td colspan="8">Bu filtrede hisse yok.</td></tr>';
 }
 document.getElementById("proFilter").addEventListener("change",renderProScan);
 document.getElementById("proSort").addEventListener("change",renderProScan);
 document.getElementById("proSearch").addEventListener("input",renderProScan);
+document.getElementById("proRows").addEventListener("click",e=>{const row=e.target.closest("tr[data-pro-ticker]");if(row)openStock(row.dataset.proTicker);});
 
 
 let techScanResults=[];
@@ -660,12 +688,12 @@ function renderSignalCenter(){
  const rows=base.map(x=>{
   const m=x.motors||{},t=tech.get(x.ticker),q=m.quality?.score,tm=m.timing?.score,r=m.risk?.score;
   const ready=[q,tm,r,t?.score].every(valid);
-  const decision=x.decision||"KARAR_YOK";
+  const decision=normalizeDecision(x.decision);
   const blocked=decision==="UZAK_DUR"||decision==="VERI_BEKLE"||!ready;
   const score=ready?Math.round(Number(q)*.30+Number(tm)*.20+Number(r)*.20+Math.max(0,Math.min(100,(Number(t.score)+6)/12*100))*.30):null;
   const shortlist=!blocked&&score>=65&&t.direction==="BULL";
   const reason=[...(x.blockers||[]),...(m.quality?.reasons||[]).slice(0,2),...(t?.reasons||[]).slice(0,2)];
-  return {...x,tech:t,score,ready,blocked,shortlist,reason};
+  return {...x,decision,tech:t,score,ready,blocked,shortlist,reason};
  });
  const count=(fn)=>rows.filter(fn).length;
  document.getElementById("scReady").textContent=count(x=>x.ready);
@@ -690,10 +718,8 @@ function scanTechOne(ticker,raw){
  const n=a.length,last=a[n-1],prev=a[n-2],cl=a.map(x=>x.c),vol=a.map(x=>x.v);
  const avg=(arr)=>arr.reduce((s,v)=>s+v,0)/arr.length;
  const ema=(vals,p)=>{let z=vals[0],k=2/(p+1);for(let i=1;i<vals.length;i++)z=vals[i]*k+z*(1-k);return z;};
- const e20=ema(cl.slice(-Math.min(120,n)),20),e50=ema(cl.slice(-Math.min(180,n)),50);
  const changes=cl.slice(1).map((v,i)=>v-cl[i]),g=changes.slice(-14).reduce((s,v)=>s+Math.max(v,0),0)/14,l=changes.slice(-14).reduce((s,v)=>s+Math.max(-v,0),0)/14;
  const rsi=l===0?100:100-100/(1+g/l);
- // Calculate a stable MACD histogram from the full close series.
  const emaSeries=(v,p)=>{const out=[],k=2/(p+1);let z=v[0];out.push(z);for(let i=1;i<v.length;i++){z=v[i]*k+z*(1-k);out.push(z);}return out;};
  const fast=emaSeries(cl,12),slow=emaSeries(cl,26),ml=cl.map((_,i)=>fast[i]-slow[i]),ms=emaSeries(ml,9),hist=ml[n-1]-ms[n-1],prevHist=ml[n-2]-ms[n-2];
  const body=Math.abs(last.c-last.o),range=Math.max(last.h-last.l,1e-9),upper=last.h-Math.max(last.o,last.c),lower=Math.min(last.o,last.c)-last.l;
@@ -711,7 +737,8 @@ function scanTechOne(ticker,raw){
  const breakout=last.c>res,breakdown=last.c<sup;
  const volAvg=avg(vol.slice(-21,-1)),volRatio=volAvg>0?last.v/volAvg:null;
  let score=0,reasons=[];
- if(last.c>e20){score++;reasons.push("Kapanış EMA20 üzerinde");}else{score--;reasons.push("Kapanış EMA20 altında");}
+ if(last.c>ema(cl.slice(-Math.min(120,n)),20)){score++;reasons.push("Kapanış EMA20 üzerinde");}else{score--;reasons.push("Kapanış EMA20 altında");}
+ const e20=ema(cl.slice(-Math.min(120,n)),20),e50=ema(cl.slice(-Math.min(180,n)),50);
  if(e20>e50){score++;reasons.push("EMA20 > EMA50");}else{score--;reasons.push("EMA20 < EMA50");}
  if(hist>0){score++;reasons.push("MACD histogram pozitif");}else{score--;reasons.push("MACD histogram negatif");}
  if(hist>prevHist){score++;reasons.push("MACD momentumu artıyor");}else if(hist<prevHist){score--;reasons.push("MACD momentumu zayıflıyor");}
@@ -773,8 +800,16 @@ async function loadOwnershipTable(){
  const at=a.ok?await a.json():{records:{}},ow=o.ok?await o.json():{records:{}};
  const tickers=new Set([...Object.keys(at.records||{}),...Object.keys(ow.records||{})]);
  const rows=[...tickers].map(t=>({t,a:at.records?.[t]||{},o:ow.records?.[t]||{}}));
- body.innerHTML=rows.map(x=>'<tr><td><b>'+esc(x.t)+'</b></td><td>'+(valid(x.a.average_target)?fmt(x.a.average_target):"—")+'</td><td>'+(x.a.analyst_count??"—")+'</td><td>'+(x.o.fund_count??"—")+'</td><td>'+(valid(x.o.total_position_value)?fmt(x.o.total_position_value):"—")+'</td><td>'+(valid(x.o.foreign_custody_pct)?fmt(x.o.foreign_custody_pct)+"%":"—")+'</td><td>'+esc(x.a.as_of||x.o.as_of||"—")+'</td><td>Kaynaklı kayıt</td></tr>').join("")||'<tr><td colspan="8">Henüz doğrulanmış kayıt yok; veri uydurulmadı.</td></tr>';
- status.textContent="Analist veri tarihi: "+(at.as_of||"bağlı değil")+" · Fon/yabancı veri tarihi: "+(ow.as_of||"bağlı değil")+" · Kaynaklar bağlandıkça tablo otomatik dolar.";
+ let analystCount=0,ownershipCount=0;
+ body.innerHTML=rows.map(x=>{
+  const hasAnalyst=valid(x.a.average_target)||valid(x.a.analyst_count);
+  const hasOwnership=valid(x.o.fund_count)||valid(x.o.total_position_value)||valid(x.o.foreign_custody_pct);
+  if(hasAnalyst)analystCount++;
+  if(hasOwnership)ownershipCount++;
+  const state=hasAnalyst&&hasOwnership?"ANALİST + SAHİPLİK":hasAnalyst?"ANALİST VERİSİ VAR":hasOwnership?"SAHİPLİK VERİSİ VAR":"VERİ ALANI EKSİK";
+  return '<tr><td><b>'+esc(x.t)+'</b></td><td>'+(valid(x.a.average_target)?fmt(x.a.average_target):"—")+'</td><td>'+(x.a.analyst_count??"—")+'</td><td>'+(x.o.fund_count??"—")+'</td><td>'+(valid(x.o.total_position_value)?fmt(x.o.total_position_value):"—")+'</td><td>'+(valid(x.o.foreign_custody_pct)?fmt(x.o.foreign_custody_pct)+"%":"—")+'</td><td>'+esc(x.a.as_of||x.o.as_of||"—")+'</td><td>'+state+'</td></tr>';
+ }).join("")||'<tr><td colspan="8">Henüz doğrulanmış kayıt yok; veri uydurulmadı.</td></tr>';
+ status.textContent="Kayıt: "+rows.length+" · Analist verisi olan: "+analystCount+" · Fon/yabancı sahiplik verisi olan: "+ownershipCount+" · Analist tarihi: "+(at.as_of||"bağlı değil")+" · Sahiplik tarihi: "+(ow.as_of||"bağlı değil")+". Eksik alanlar boş bırakılır.";
  }catch(e){status.textContent="Sahiplik/analist dosyaları okunamadı: "+e.message;body.innerHTML='<tr><td colspan="8">Veri yüklenemedi.</td></tr>';}
 }
 async function motorlariYukle(){
