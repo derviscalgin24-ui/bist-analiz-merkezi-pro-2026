@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="tr">
 <head>
@@ -207,6 +208,7 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <p id="ownerDataStatus" class="muted small">Veri dosyaları kontrol ediliyor…</p>
 <div class="tablewrap"><table><thead><tr><th>Hisse</th><th>Analist ort. hedef</th><th>Kurum sayısı</th><th>Fon sayısı</th><th>Fon pozisyon değeri</th><th>Yabancı saklama %</th><th>Rapor tarihi</th><th>Durum</th></tr></thead><tbody id="ownerRows"><tr><td colspan="8">Veri yükleniyor…</td></tr></tbody></table></div>
 </div></section>
+
 <section id="xray"><div class="panel">
 <h2>Hisse Sağlık Röntgeni · Derin Finansal Teşhis</h2>
 <p class="muted small">Her hisseyi finansal dayanıklılık, kârlılık kalitesi, nakit üretimi, borç baskısı, bilanço yapısı ve piyasa davranışı açısından tarar. Yalnızca mevcut kaynaklı kalemleri hesaplar; bulunmayan cari oran, faiz karşılama, net borç/FAVÖK, alacak-stok kalitesi gibi verileri uydurmaz.</p>
@@ -218,7 +220,6 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <div class="panel" style="margin-top:12px"><h3>Röntgen nasıl okunur?</h3><div class="result">• <b>Kârlılık:</b> ROE ve ROA, son raporlanan net kârın özkaynak ve aktif büyüklüğüne oranıdır.<br>• <b>Nakit üretimi:</b> Faaliyet nakit akışı eksi yatırım harcaması serbest nakit akışıdır.<br>• <b>Borç baskısı:</b> Net borç = kısa + uzun vadeli borç − nakit. Net borç/özkaynak yükseldikçe kırılganlık artar.<br>• <b>Kâr kalitesi:</b> Faaliyet nakit akışı/net kâr oranı, muhasebe kârının nakde dönüşümüne dair uyarıdır; tek dönem yanıltabilir.<br>• <b>Eksik teşhisler:</b> Cari oran, likidite oranı, faiz karşılama, vade dağılımı, alacak/stok devirleri ve denetçi notları kaynak verisi bağlanana kadar hesaplanmaz.</div></div>
 </div></section>
 
- </div></section>
 <section id="timing">
 <div class="panel">
 <h2>3 · Teknik zamanlama motoru</h2>
@@ -238,6 +239,8 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <thead><tr><th>Hisse</th><th>20g getiri %</th><th>60g getiri %</th><th>120g getiri %</th><th>252g en yüksek</th><th>252g en düşük</th><th>Zirveden düşüş %</th></tr></thead>
 <tbody id="performanceRows"></tbody>
 </table></div>
+</div>
+</section>
 <h3 style="margin-top:20px">Hacim analizi</h3>
 <div class="tablewrap"><table>
 <thead><tr><th>Hisse</th><th>Günlük hacim</th><th>20g ortalama hacim</th><th>Hacim / ortalama</th></tr></thead>
@@ -365,8 +368,9 @@ const ownership=window.ownershipData?.records?.[ticker]||{};
 const targets=window.analystTargetData?.records?.[ticker]||{};
 const bvps=Number(fundamental.book_value_per_share);
 const pb=Number.isFinite(bvps)&&bvps>0?Number(s.price)/bvps:null;
-const fair=Number.isFinite(Number(targets.fair_value))?Number(targets.fair_value):null;
+const fair=valid(targets.fair_value)&&Number(targets.fair_value)>0?Number(targets.fair_value):null;
 const discount=fair!==null&&fair>0?(fair-Number(s.price))/fair*100:null;
+
 document.getElementById("detailBody").insertAdjacentHTML("beforeend",`
 <div class="panel" style="margin-top:12px"><h3>Gerçek değer ve ucuzluk / pahalılık kontrolü</h3>
 <div class="detail-grid">
@@ -425,9 +429,7 @@ box.style.display="block";
 box.scrollIntoView({behavior:"smooth",block:"start"});
 loadAndDrawChart(ticker);
 }
-
-
-function ema(values,period){
+ function ema(values,period){
  const out=[]; const k=2/(period+1); let prev=null;
  values.forEach(v=>{prev=prev===null?v:v*k+prev*(1-k);out.push(prev);});
  return out;
@@ -448,7 +450,7 @@ async function loadAndDrawChart(ticker){
   const raw=historyCache.records?.[ticker];if(!Array.isArray(raw)||raw.length<35)throw Error("Bu hisse için en az 35 günlük mum verisi yok.");
   const all=raw.filter(x=>x.length>=6&&Number.isFinite(Number(x[0]))).map(x=>({time:Number(x[0]),open:+x[1],high:+x[2],low:+x[3],close:+x[4],volume:+x[5]||0}));
   const candles=all.slice(-chartRange),closes=all.map(x=>x.close),e20=ema(closes,20),e50=ema(closes,50),e100=ema(closes,100),e200=ema(closes,200),mid=sma(closes,20),sd=stddev(closes,20,mid),rsi=rsiSeries(closes),mc=macdSeries(closes);
-  const from=all.length-candles.length,cut=a=>a.slice(from),fmtLine=(arr)=>candles.map((c,i)=>({time:c.time,value:arr[from+i]})).filter(x=>Number.isFinite(x.value));
+  const from=all.length-candles.length,fmtLine=(arr)=>candles.map((c,i)=>({time:c.time,value:arr[from+i]})).filter(x=>Number.isFinite(x.value));
   clearCharts();
   const pc=chartBase(host,430),cs=pc.addCandlestickSeries({upColor:"#27c28a",downColor:"#ff6677",borderUpColor:"#27c28a",borderDownColor:"#ff6677",wickUpColor:"#27c28a",wickDownColor:"#ff6677"});
   cs.setData(candles.map(c=>({time:c.time,open:c.open,high:c.high,low:c.low,close:c.close})));
@@ -459,7 +461,7 @@ async function loadAndDrawChart(ticker){
   const ema200=pc.addLineSeries({color:"#ff8f70",lineWidth:2,priceLineVisible:false,lastValueVisible:true});ema200.setData(fmtLine(e200));ema200.applyOptions({visible:showEma200});
   const bbU=pc.addLineSeries({color:"rgba(168,140,255,.9)",lineWidth:1,priceLineVisible:false,lastValueVisible:false});bbU.setData(fmtLine(mid.map((v,i)=>v===null||sd[i]===null?null:v+2*sd[i])));bbU.applyOptions({visible:showBB});
   const bbL=pc.addLineSeries({color:"rgba(168,140,255,.9)",lineWidth:1,priceLineVisible:false,lastValueVisible:false});bbL.setData(fmtLine(mid.map((v,i)=>v===null||sd[i]===null?null:v-2*sd[i])));bbL.applyOptions({visible:showBB});
-   const bbM=pc.addLineSeries({color:"rgba(168,140,255,.45)",lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false});bbM.setData(fmtLine(mid));bbM.applyOptions({visible:showBB});
+  const bbM=pc.addLineSeries({color:"rgba(168,140,255,.45)",lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false});bbM.setData(fmtLine(mid));bbM.applyOptions({visible:showBB});
   const support=Math.min(...candles.slice(-60).map(c=>c.low)),resistance=Math.max(...candles.slice(-60).map(c=>c.high));
   cs.createPriceLine({price:support,color:"#27c28a",lineWidth:1,lineStyle:2,axisLabelVisible:true,title:"Destek"});
   cs.createPriceLine({price:resistance,color:"#ff6677",lineWidth:1,lineStyle:2,axisLabelVisible:true,title:"Direnç"});
@@ -481,7 +483,6 @@ async function loadAndDrawChart(ticker){
   if(!window.__bistChartResizeBound){window.__bistChartResizeBound=true;window.addEventListener("resize",()=>{chartObjects.forEach((c,i)=>{const el=document.getElementById(["priceChart","rsiChart","macdChart"][i]);if(el)c.applyOptions({width:el.clientWidth});});});}
  }catch(e){status.textContent="Grafik yüklenemedi: "+e.message;}
 }
-
 
 function updateQuotePulse(j){
  const q=j.quote_generated_at?new Date(j.quote_generated_at):null;
@@ -512,362 +513,579 @@ setInterval(()=>{
  if(weekday&&mins>=600&&mins<=1095)refreshQuotesNow();
 },60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshQuotesNow();});
-async function loadMarket(){
-const box=document.getElementById("status");
-box.textContent="Piyasa verisi alınıyor…";
-try{
-const r=await fetch("./data/market.json?ts="+Date.now(),{cache:"no-store"});
-if(!r.ok)throw Error("market.json HTTP "+r.status);
-const j=await r.json();
-if(!Array.isArray(j.records))throw Error("Veri dosyasının records alanı bulunamadı.");
-stocks=j.records;
-meta=j;
-render();
-const d=(j.generated_at||"").replace("T"," ").replace("+00:00"," UTC");
-const q=j.quote_generated_at?new Date(j.quote_generated_at).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"}):"—";
-const qstatus=j.quote_status||"GÜNLÜK / GECİKMELİ";
-updateQuotePulse(j);
-box.innerHTML='<b class="good">Veri bağlantısı başarılı.</b> Fiyat akışı: '+esc(qstatus)+' · Son fiyat güncellemesi: '+esc(q)+' · 15 dk sağlayıcı verisi garanti değildir; gecikme ve eksik hisse olabilir. Günlük teknik geçmiş: '+esc(d);
-document.getElementById("dataInfo").textContent=
-`${stocks.length} kayıt okundu. Evren ${j.universe_count??"—"}; veri alınamayan ${j.missing_count??"—"}. Kaynak: ${j.price_source||"—"}. Şema: ${j.schema_version??"—"}.`;
-}catch(e){
-box.innerHTML='<b class="bad">Veri okunamadı:</b> '+esc(e.message);
-document.getElementById("dataInfo").textContent=e.message;
-}
-}
-
-function render(){
-document.getElementById("nStocks").textContent=stocks.length;
-document.getElementById("universe").textContent=meta.universe_count??"—";
-document.getElementById("missing").textContent=meta.missing_count??"—";
-document.getElementById("dataDate").textContent=stocks[0]?.quote_time?new Date(stocks[0].quote_time).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"}):(stocks[0]?.as_of||"—");
-document.getElementById("summary").innerHTML=
-`<b>${stocks.length}</b> hisse için fiyat ve teknik veri yüklendi.<br>
-Şirket evreni: <b>${meta.universe_count??"—"}</b><br>
-Veri alınamayan: <b>${meta.missing_count??"—"}</b><br>
-Veri üretim zamanı: <b>${esc(meta.generated_at||"—")}</b><br>
-Geçmiş dönem: ${esc(meta.history_period||"—")}<br>
-Kaynak: ${esc(meta.price_source||"—")}.`;
-renderTable();
-
-document.getElementById("timingRows").innerHTML=stocks.map(s=>{
-const r=Number(s.rsi),p=Number(s.price),m20=Number(s.ma20),m50=Number(s.ma50),m200=Number(s.ma200),macd=Number(s.macd),sig=Number(s.macd_signal);
-let parts=[];
-if(valid(s.rsi))parts.push(r>=70?"RSI yüksek":r<=30?"RSI düşük":"RSI orta");
-if(valid(s.price)&&valid(s.ma20)&&valid(s.ma50))parts.push(p>m20&&m20>m50?"Kısa trend pozitif":p<m20&&m20<m50?"Kısa trend negatif":"Ortalamalar karışık");
-if(valid(s.price)&&valid(s.ma200))parts.push(p>m200?"MA200 üzerinde":"MA200 altında");
-if(valid(s.macd)&&valid(s.macd_signal))parts.push(macd>sig?"MACD sinyal üzerinde":"MACD sinyal altında");
-return `<tr><td><b>${esc(s.ticker)}</b></td><td>${fmt(s.rsi)}</td><td>${fmt(s.macd)}</td><td>${fmt(s.macd_signal)}</td><td>${fmt(s.macd_histogram)}</td><td>${fmt(s.ma20)}</td><td>${fmt(s.ma50)}</td><td>${fmt(s.ma100)}</td><td>${fmt(s.ma200)}</td><td>${parts.length?parts.join(" · "):"Yetersiz veri"}</td></tr>`;
-}).join("");
-
-document.getElementById("volatilityRows").innerHTML=stocks.map(s=>`
-<tr><td><b>${esc(s.ticker)}</b></td><td>${fmt(s.atr14)}</td><td>${fmt(s.atr_pct)}</td><td>${fmt(s.bb_lower)}</td><td>${fmt(s.bb_middle)}</td><td>${fmt(s.bb_upper)}</td><td>${fmt(s.volatility20_annualized_pct)}</td></tr>`).join("");
-
-document.getElementById("performanceRows").innerHTML=stocks.map(s=>`
-<tr><td><b>${esc(s.ticker)}</b></td><td>${fmt(s.return_20d_pct)}</td><td>${fmt(s.return_60d_pct)}</td><td>${fmt(s.return_120d_pct)}</td><td>${fmt(s.high252)}</td><td>${fmt(s.low252)}</td><td>${fmt(s.drawdown252_pct)}</td></tr>`).join("");
-
-document.getElementById("volumeRows").innerHTML=stocks.map(s=>{
-let ratio=valid(s.volume)&&valid(s.avg_volume20)&&Number(s.avg_volume20)>0?Number(s.volume)/Number(s.avg_volume20):null;
-return `<tr><td><b>${esc(s.ticker)}</b></td><td>${fmt(s.volume)}</td><td>${fmt(s.avg_volume20)}</td><td>${ratio===null?"—":fmt(ratio)+" kat"}</td></tr>`;
-}).join("");
-}
-
-function renderTable(){
-const term=(document.getElementById("search")?.value||"").toUpperCase();
-const arr=stocks.filter(s=>String(s.ticker).toUpperCase().includes(term));
-document.getElementById("stockRows").innerHTML=arr.map(s=>`
-<tr class="stock-row" data-ticker="${esc(s.ticker)}">
-<td><b>${esc(s.ticker)}</b></td><td>${fmt(s.price)}</td>
-<td class="${Number(s.change_pct)>=0?"good":"bad"}">${fmt(s.change_pct)}%</td>
-<td>${fmt(s.volume)}</td><td>${fmt(s.rsi)}</td><td>${fmt(s.macd)}</td>
-<td>${fmt(s.ma20)}</td><td>${fmt(s.ma50)}</td><td>${fmt(s.ma200)}</td><td>${esc(s.quote_time?new Date(s.quote_time).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"}):(s.as_of||"—"))}</td>
-</tr>`).join("")||'<tr><td colspan="10">Eşleşme yok</td></tr>';
-}
-
-
-function buildXray(ticker){
- const f=window.fundamentalData?.companies?.[ticker],s=stocks.find(z=>z.ticker===ticker);
- if(!f||!s)return null;
- const n=k=>valid(f[k])?Number(f[k]):null;
- const ni=n("net_income"),eq=n("equity"),assets=n("total_assets"),ocf=n("operating_cash_flow"),capex=n("capex"),cash=n("cash"),st=n("short_term_debt"),lt=n("long_term_debt");
- const debt=st!==null&&lt!==null?st+lt:null,netDebt=debt!==null&&cash!==null?debt-cash:null;
- const roe=ni!==null&&eq>0?ni/eq*100:null,roa=ni!==null&&assets>0?ni/assets*100:null;
- const fcf=ocf!==null&&capex!==null?ocf-Math.abs(capex):null;
- const nde=netDebt!==null&&eq>0?netDebt/eq:null,cashDebt=debt!==null&&debt>0&&cash!==null?cash/debt:null;
- const conversion=ni!==null&&ni>0&&ocf!==null?ocf/ni:null;
- let flags=[],missing=[];
- if(ni===null)missing.push("Net kâr");if(eq===null)missing.push("Özkaynak");if(assets===null)missing.push("Aktif toplamı");
- if(ocf===null||capex===null)missing.push("Serbest nakit akışı bileşenleri");
- if(st===null||lt===null||cash===null)missing.push("Borç/nakit bileşenleri");
- if(eq!==null&&eq<=0)flags.push("Özkaynak negatif veya sıfır: sermaye yapısı kritik.");
- if(ni!==null&&ni<0)flags.push("Son rapor döneminde net zarar var.");
- if(roe!==null&&roe<0)flags.push("Özkaynak kârlılığı negatif.");
- if(roe!==null&&roe<5&&roe>=0)flags.push("ROE %5 altında: özkaynak verimliliği zayıf.");
- if(roa!==null&&roa<2)flags.push("ROA %2 altında: aktiflerden kâr üretimi düşük.");
- if(fcf!==null&&fcf<0)flags.push("Yatırım harcamaları sonrası serbest nakit akışı negatif.");
- if(nde!==null&&nde>1)flags.push("Net borç özkaynağın üzerinde.");
- if(nde!==null&&nde>2)flags.push("Net borç/özkaynak 2x üzerinde: yüksek bilanço baskısı.");
- if(cashDebt!==null&&cashDebt<.2)flags.push("Nakit, finansal borcun %20'sinden az.");
- if(conversion!==null&&conversion<.5)flags.push("Faaliyet nakdi net kârın yarısından az: kârın nakde dönüşümü zayıf.");
- if(conversion!==null&&conversion<0)flags.push("Net kâr pozitifken faaliyet nakit akışı negatif.");
- if(ocf!==null&&ni!==null&&ni>0&&ocf<0)flags.push("Muhasebe kârına rağmen faaliyetlerden nakit çıkışı var.");
- let score=50,used=0;
- const add=(v,fn)=>{if(v!==null){score+=fn(v);used++;}};
- add(roe,v=>v>=20?15:v>=12?8:v>=5?0:-15);
- add(roa,v=>v>=8?10:v>=4?5:v>=2?0:-10);
- add(fcf,v=>v>0?12:-15);
- add(nde,v=>v<=0?10:v<.5?5:v<1?0:v<2?-10:-18);
- add(cashDebt,v=>v>=.5?8:v>=.2?0:-8);
- add(conversion,v=>v>=1?8:v>=.5?0:-8);
- score=Math.max(0,Math.min(100,Math.round(score)));
- const label=used<3?"VERİ YETERSİZ":score>=70?"SAĞLAM":score>=45?"İZLE":"KRİTİK";
- return {ticker,score:used<3?null:score,label,roe,roa,fcf,netDebt,netDebtEquity:nde,cashDebt,cashConversion:conversion,flags,missing,period:f.period||f.period_label,source:f.source};
-}
-function renderXray(){
- const rows=stocks.map(s=>buildXray(s.ticker)).filter(Boolean);
- const count=fn=>rows.filter(fn).length;
- document.getElementById("xrTotal").textContent=rows.length;
- document.getElementById("xrHealthy").textContent=count(x=>x.label==="SAĞLAM");
- document.getElementById("xrWatch").textContent=count(x=>x.label==="İZLE");
- document.getElementById("xrCritical").textContent=count(x=>x.label==="KRİTİK"||x.label==="VERİ YETERSİZ");
- const filter=document.getElementById("xrayFilter").value,term=document.getElementById("xraySearch").value.trim().toUpperCase(),sort=document.getElementById("xraySort").value;
- let list=rows.filter(x=>(!term||x.ticker.includes(term))&&(filter==="ALL"||(filter==="HEALTHY"&&x.label==="SAĞLAM")||(filter==="WATCH"&&x.label==="İZLE")||(filter==="CRITICAL"&&x.label==="KRİTİK")||(filter==="MISSING"&&x.label==="VERİ YETERSİZ")));
- list.sort((a,b)=>sort==="debt"?(b.netDebtEquity??-999)-(a.netDebtEquity??-999):sort==="roe"?(b.roe??-999)-(a.roe??-999):sort==="fcf"?(a.fcf??Infinity)-(b.fcf??Infinity):(a.score??-1)-(b.score??-1));
- document.getElementById("xrayRows").innerHTML=list.map(x=>'<tr class="stock-row" data-xray="'+esc(x.ticker)+'"><td><b>'+esc(x.ticker)+'</b></td><td>'+ (x.score===null?"—":x.score+"/100 · "+x.label)+'</td><td>'+fmt(x.roe)+'%</td><td>'+fmt(x.roa)+'%</td><td>'+fmt(x.fcf)+'</td><td>'+(x.netDebtEquity===null?"—":fmt(x.netDebtEquity)+"x")+'</td><td>'+(x.cashDebt===null?"—":fmt(x.cashDebt*100)+"%")+'</td><td>'+(x.cashConversion===null?"—":fmt(x.cashConversion)+"x")+'</td><td title="'+esc(x.flags.join(" · "))+'">'+esc(x.flags.length?x.flags.join(" · "):"Belirgin uyarı yok")+'</td><td>'+esc(x.period||"—")+'</td></tr>').join("")||'<tr><td colspan="10">Bu filtrede sonuç yok.</td></tr>';
- document.getElementById("xrayStatus").textContent=rows.length+" hisse tarandı · Finansal kaynak: İş Yatırım MaliTablo · Son rapor dönemleri hisse bazında gösterilir. Eksik kalemler puana sıfır yazılmaz.";
-}
-
-document.getElementById("xraySearch").addEventListener("input",renderXray);
-document.getElementById("xrayFilter").addEventListener("change",renderXray);
-document.getElementById("xraySort").addEventListener("change",renderXray);
-document.getElementById("xrayRows").addEventListener("click",e=>{const row=e.target.closest("tr[data-xray]");if(row)openStock(row.dataset.xray);});
-
-function proComposite(x){
- const m=x.motors||{},q=m.quality?.score,t=m.timing?.score,r=m.risk?.score;
- if(!valid(q)||!valid(t)||!valid(r))return null;
- return Math.round(Number(q)*.35+Number(t)*.30+Number(r)*.35);
-}
-
-/* Motor karar adlarını ekrandaki filtrelerle ortaklaştır. */
-function normalizeDecision(value){
- const d=String(value||"KARAR_YOK").toUpperCase();
- if(d==="IZLE")return "IZLE_BEKLE";
- if(d==="SAT_INCELE")return "SAT_INCELE";
- return d;
-}
-
-function renderProScan(){
- const rows=motorData||[];
- const decision=x=>normalizeDecision(x.decision);
- const count=k=>rows.filter(x=>decision(x)===k).length;
- document.getElementById("proTotal").textContent=rows.length;
- document.getElementById("proBuy").textContent=count("AL_ADAYI");
- document.getElementById("proWatch").textContent=count("IZLE_BEKLE");
- document.getElementById("proMissing").textContent=count("VERI_BEKLE");
- const filter=document.getElementById("proFilter").value,sort=document.getElementById("proSort").value,term=document.getElementById("proSearch").value.trim().toUpperCase();
- let list=rows.filter(x=>(filter==="ALL"||decision(x)===filter)&&String(x.ticker).toUpperCase().includes(term));
- const score=x=>{const m=x.motors||{};if(sort==="quality")return m.quality?.score??-1;if(sort==="timing")return m.timing?.score??-1;if(sort==="risk")return m.risk?.score??-1;if(sort==="upside")return m.valuation?.discount_pct??-999;return proComposite(x)??-1;};
- list.sort((a,b)=>score(b)-score(a));
- document.getElementById("proRows").innerHTML=list.map(x=>{
-  const m=x.motors||{},p=proComposite(x),v=m.valuation?.discount_pct,s=decision(x);
-  const cls=s==="AL_ADAYI"?"good":(s==="UZAK_DUR"||s==="SAT_INCELE")?"bad":s==="VERI_BEKLE"?"warn":"";
-  const d=(x.blockers||[]).join(" · ")||x.quote_freshness||"Kontrol edildi";
-  return '<tr class="stock-row" data-pro-ticker="'+esc(x.ticker)+'"><td><b>'+esc(x.ticker)+'</b></td><td>'+(p===null?"—":p+"/100")+'</td><td>'+fmt(m.quality?.score)+'</td><td>'+fmt(m.timing?.score)+'</td><td>'+fmt(m.risk?.score)+'</td><td>'+(valid(v)?fmt(v)+"%":"—")+'</td><td class="'+cls+'"><b>'+esc(s)+'</b></td><td title="'+esc(d)+'">'+esc(d.length>64?d.slice(0,61)+"…":d)+'</td></tr>';
- }).join("")||'<tr><td colspan="8">Bu filtrede hisse yok.</td></tr>';
-}
-document.getElementById("proFilter").addEventListener("change",renderProScan);
-document.getElementById("proSort").addEventListener("change",renderProScan);
-document.getElementById("proSearch").addEventListener("input",renderProScan);
-document.getElementById("proRows").addEventListener("click",e=>{const row=e.target.closest("tr[data-pro-ticker]");if(row)openStock(row.dataset.proTicker);});
-
+ document.getElementById("proRows").addEventListener("click",e=>{
+ const row=e.target.closest("tr[data-pro-ticker]");
+ if(row)openStock(row.dataset.proTicker);
+});
 
 let techScanResults=[];
+
 function renderSignalCenter(){
  const tech=new Map(techScanResults.map(x=>[x.ticker,x]));
  const base=motorData||[];
+
  const rows=base.map(x=>{
-  const m=x.motors||{},t=tech.get(x.ticker),q=m.quality?.score,tm=m.timing?.score,r=m.risk?.score;
+  const m=x.motors||{},t=tech.get(x.ticker);
+  const q=m.quality?.score,tm=m.timing?.score,r=m.risk?.score;
   const ready=[q,tm,r,t?.score].every(valid);
   const decision=normalizeDecision(x.decision);
-  const blocked=decision==="UZAK_DUR"||decision==="VERI_BEKLE"||!ready;
-  const score=ready?Math.round(Number(q)*.30+Number(tm)*.20+Number(r)*.20+Math.max(0,Math.min(100,(Number(t.score)+6)/12*100))*.30):null;
+
+  const blocked=
+   decision==="UZAK_DUR"||
+   decision==="SAT_INCELE"||
+   decision==="VERI_BEKLE"||
+   !ready;
+
+  const technicalScore=ready
+   ?Math.max(0,Math.min(100,(Number(t.score)+10)/19*100))
+   :null;
+
+  const score=ready
+   ?Math.round(
+     Number(q)*.30+
+     Number(tm)*.20+
+     Number(r)*.20+
+     technicalScore*.30
+    )
+   :null;
+
   const shortlist=!blocked&&score>=65&&t.direction==="BULL";
-  const reason=[...(x.blockers||[]),...(m.quality?.reasons||[]).slice(0,2),...(t?.reasons||[]).slice(0,2)];
+
+  const reason=[
+   ...(x.blockers||[]),
+   ...(m.quality?.reasons||[]).slice(0,2),
+   ...(t?.reasons||[]).slice(0,2)
+  ];
+
   return {...x,decision,tech:t,score,ready,blocked,shortlist,reason};
  });
- const count=(fn)=>rows.filter(fn).length;
+
+ const count=fn=>rows.filter(fn).length;
+
  document.getElementById("scReady").textContent=count(x=>x.ready);
  document.getElementById("scBull").textContent=count(x=>x.tech?.direction==="BULL");
  document.getElementById("scRisk").textContent=count(x=>valid(x.motors?.risk?.score)&&Number(x.motors.risk.score)<35);
  document.getElementById("scBlocked").textContent=count(x=>x.blocked);
- const filter=document.getElementById("scFilter")?.value||"ALL",term=(document.getElementById("scSearch")?.value||"").trim().toUpperCase();
- let list=rows.filter(x=>(!term||x.ticker.includes(term))&&(filter==="ALL"||(filter==="SHORTLIST"&&x.shortlist)||(filter==="BULL"&&x.tech?.direction==="BULL")||(filter==="BEAR"&&x.tech?.direction==="BEAR")||(filter==="BLOCKED"&&x.blocked)));
+
+ const filter=document.getElementById("scFilter")?.value||"ALL";
+ const term=(document.getElementById("scSearch")?.value||"").trim().toUpperCase();
+
+ let list=rows.filter(x=>
+  (!term||x.ticker.includes(term))&&
+  (
+   filter==="ALL"||
+   (filter==="SHORTLIST"&&x.shortlist)||
+   (filter==="BULL"&&x.tech?.direction==="BULL")||
+   (filter==="BEAR"&&x.tech?.direction==="BEAR")||
+   (filter==="BLOCKED"&&x.blocked)
+  )
+ );
+
  list.sort((a,b)=>(b.score??-1)-(a.score??-1));
+
  document.getElementById("scRows").innerHTML=list.map(x=>{
-  const m=x.motors||{},t=x.tech,v=m.valuation||{},label=x.blocked?"ENGELLİ":x.shortlist?"ÖNCELİKLİ İZLEME":t?.signal||"TEKNİK VERİ YOK";
+  const m=x.motors||{},t=x.tech,v=m.valuation||{};
+  const label=x.blocked?"ENGELLİ":x.shortlist?"ÖNCELİKLİ İZLEME":t?.signal||"TEKNİK VERİ YOK";
   const why=x.reason.join(" · ")||"Ek uyarı yok";
-  return '<tr class="stock-row" data-sc-ticker="'+esc(x.ticker)+'"><td><b>'+esc(x.ticker)+'</b></td><td>'+(x.score===null?"—":x.score+"/100")+'</td><td>'+fmt(m.quality?.score)+'</td><td>'+fmt(m.timing?.score)+'</td><td>'+fmt(m.risk?.score)+'</td><td>'+(t?fmt(t.score):"—")+'</td><td>'+esc(t?.signal||"Veri yok")+'</td><td>'+esc(x.decision||"—")+'</td><td>'+(valid(v.fair_value)?fmt(v.fair_value)+" TL":"Doğrulanmadı")+'</td><td title="'+esc(why)+'">'+esc(why.length>90?why.slice(0,87)+"…":why)+'</td></tr>';
+
+  return '<tr class="stock-row" data-sc-ticker="'+esc(x.ticker)+'">'+
+   '<td><b>'+esc(x.ticker)+'</b></td>'+
+   '<td>'+(x.score===null?"—":x.score+"/100")+'</td>'+
+   '<td>'+fmt(m.quality?.score)+'</td>'+
+   '<td>'+fmt(m.timing?.score)+'</td>'+
+   '<td>'+fmt(m.risk?.score)+'</td>'+
+   '<td>'+(t?fmt(t.score):"—")+'</td>'+
+   '<td>'+esc(t?.signal||"Veri yok")+'</td>'+
+   '<td>'+esc(x.decision||"—")+'</td>'+
+   '<td>'+(valid(v.fair_value)?fmt(v.fair_value)+" TL":"Doğrulanmadı")+'</td>'+
+   '<td title="'+esc(why)+'">'+esc(why.length>90?why.slice(0,87)+"…":why)+'</td>'+
+   '</tr>';
  }).join("")||'<tr><td colspan="10">Bu filtrede sonuç yok.</td></tr>';
- document.getElementById("scStatus").textContent=rows.length+" hisse motor verisiyle eşleştirildi · "+techScanResults.length+" teknik tarama sonucu · "+rows.filter(x=>!x.ready).length+" hissede ortak puan için veri eksik.";
+
+ document.getElementById("scStatus").textContent=
+  rows.length+" hisse motor verisiyle eşleştirildi · "+
+  techScanResults.length+" teknik tarama sonucu · "+
+  rows.filter(x=>!x.ready).length+
+  " hissede ortak puan için veri eksik.";
 }
 
 function scanTechOne(ticker,raw){
  if(!Array.isArray(raw)||raw.length<55)return null;
- const a=raw.filter(x=>Array.isArray(x)&&x.length>=6&&x.slice(0,5).every(v=>Number.isFinite(Number(v)))).map(x=>({ts:Number(x[0]),o:Number(x[1]),h:Number(x[2]),l:Number(x[3]),c:Number(x[4]),v:Number(x[5])||0}));
+
+ const a=raw
+  .filter(x=>Array.isArray(x)&&x.length>=6&&x.slice(0,5).every(v=>Number.isFinite(Number(v))))
+  .map(x=>({
+   ts:Number(x[0]),
+   o:Number(x[1]),
+   h:Number(x[2]),
+   l:Number(x[3]),
+   c:Number(x[4]),
+   v:Number(x[5])||0
+  }));
+
  if(a.length<55)return null;
- const n=a.length,last=a[n-1],prev=a[n-2],cl=a.map(x=>x.c),vol=a.map(x=>x.v);
- const avg=(arr)=>arr.reduce((s,v)=>s+v,0)/arr.length;
- const ema=(vals,p)=>{let z=vals[0],k=2/(p+1);for(let i=1;i<vals.length;i++)z=vals[i]*k+z*(1-k);return z;};
- const changes=cl.slice(1).map((v,i)=>v-cl[i]),g=changes.slice(-14).reduce((s,v)=>s+Math.max(v,0),0)/14,l=changes.slice(-14).reduce((s,v)=>s+Math.max(-v,0),0)/14;
+
+ const n=a.length,last=a[n-1],prev=a[n-2];
+ const cl=a.map(x=>x.c),vol=a.map(x=>x.v);
+ const avg=arr=>arr.reduce((s,v)=>s+v,0)/arr.length;
+
+ const changes=cl.slice(1).map((v,i)=>v-cl[i]);
+ const g=changes.slice(-14).reduce((s,v)=>s+Math.max(v,0),0)/14;
+ const l=changes.slice(-14).reduce((s,v)=>s+Math.max(-v,0),0)/14;
  const rsi=l===0?100:100-100/(1+g/l);
- const emaSeries=(v,p)=>{const out=[],k=2/(p+1);let z=v[0];out.push(z);for(let i=1;i<v.length;i++){z=v[i]*k+z*(1-k);out.push(z);}return out;};
- const fast=emaSeries(cl,12),slow=emaSeries(cl,26),ml=cl.map((_,i)=>fast[i]-slow[i]),ms=emaSeries(ml,9),hist=ml[n-1]-ms[n-1],prevHist=ml[n-2]-ms[n-2];
- const body=Math.abs(last.c-last.o),range=Math.max(last.h-last.l,1e-9),upper=last.h-Math.max(last.o,last.c),lower=Math.min(last.o,last.c)-last.l;
+
+ const emaSeries=(v,p)=>{
+  const out=[],k=2/(p+1);
+  let z=v[0];
+  out.push(z);
+  for(let i=1;i<v.length;i++){
+   z=v[i]*k+z*(1-k);
+   out.push(z);
+  }
+  return out;
+ };
+
+ const fast=emaSeries(cl,12);
+ const slow=emaSeries(cl,26);
+ const ml=cl.map((_,i)=>fast[i]-slow[i]);
+ const ms=emaSeries(ml,9);
+ const hist=ml[n-1]-ms[n-1];
+ const prevHist=ml[n-2]-ms[n-2];
+
+ const body=Math.abs(last.c-last.o);
+ const range=Math.max(last.h-last.l,1e-9);
+ const upper=last.h-Math.max(last.o,last.c);
+ const lower=Math.min(last.o,last.c)-last.l;
  const prevBody=Math.abs(prev.c-prev.o);
+
  let patterns=[];
- if(last.c>last.o&&prev.c<prev.o&&last.o<=prev.c&&last.c>=prev.o&&body>prevBody*.8)patterns.push("Boğa yutan");
- if(last.c<last.o&&prev.c>prev.o&&last.o>=prev.c&&last.c<=prev.o&&body>prevBody*.8)patterns.push("Ayı yutan");
+
+ if(last.c>last.o&&prev.c<prev.o&&last.o<=prev.c&&last.c>=prev.o&&body>prevBody*.8)
+  patterns.push("Boğa yutan");
+
+ if(last.c<last.o&&prev.c>prev.o&&last.o>=prev.c&&last.c<=prev.o&&body>prevBody*.8)
+  patterns.push("Ayı yutan");
+
  if(body/range<.12)patterns.push("Doji");
- if(lower>=body*2&&upper<=body*.8&&body/range<.4)patterns.push("Çekiç");
- if(upper>=body*2&&lower<=body*.8&&body/range<.4)patterns.push("Asılan adam / yıldız");
+
+ if(lower>=body*2&&upper<=body*.8&&body/range<.4)
+  patterns.push("Çekiç");
+
+ if(upper>=body*2&&lower<=body*.8&&body/range<.4)
+  patterns.push("Asılan adam / yıldız");
+
  const prev2=a[n-3];
- if(prev2.c<prev2.o&&prev.c<prev2.c&&last.c>last.o&&last.c>(prev2.o+prev2.c)/2)patterns.push("Sabah yıldızı benzeri");
- if(prev2.c>prev2.o&&prev.c>prev2.c&&last.c<last.o&&last.c<(prev2.o+prev2.c)/2)patterns.push("Akşam yıldızı benzeri");
- const prior=a.slice(-21,-1),res=Math.max(...prior.map(x=>x.h)),sup=Math.min(...prior.map(x=>x.l));
- const breakout=last.c>res,breakdown=last.c<sup;
- const volAvg=avg(vol.slice(-21,-1)),volRatio=volAvg>0?last.v/volAvg:null;
+
+ if(prev2.c<prev2.o&&prev.c<prev2.c&&last.c>last.o&&last.c>(prev2.o+prev2.c)/2)
+  patterns.push("Sabah yıldızı benzeri");
+
+ if(prev2.c>prev2.o&&prev.c>prev2.c&&last.c<last.o&&last.c<(prev2.o+prev2.c)/2)
+  patterns.push("Akşam yıldızı benzeri");
+
+ const prior=a.slice(-21,-1);
+ const res=Math.max(...prior.map(x=>x.h));
+ const sup=Math.min(...prior.map(x=>x.l));
+ const breakout=last.c>res;
+ const breakdown=last.c<sup;
+
+ const volAvg=avg(vol.slice(-21,-1));
+ const volRatio=volAvg>0?last.v/volAvg:null;
+
  let score=0,reasons=[];
- if(last.c>ema(cl.slice(-Math.min(120,n)),20)){score++;reasons.push("Kapanış EMA20 üzerinde");}else{score--;reasons.push("Kapanış EMA20 altında");}
- const e20=ema(cl.slice(-Math.min(120,n)),20),e50=ema(cl.slice(-Math.min(180,n)),50);
- if(e20>e50){score++;reasons.push("EMA20 > EMA50");}else{score--;reasons.push("EMA20 < EMA50");}
- if(hist>0){score++;reasons.push("MACD histogram pozitif");}else{score--;reasons.push("MACD histogram negatif");}
- if(hist>prevHist){score++;reasons.push("MACD momentumu artıyor");}else if(hist<prevHist){score--;reasons.push("MACD momentumu zayıflıyor");}
- if(rsi>=50&&rsi<=68){score++;reasons.push("RSI pozitif bölgede");}else if(rsi<35){score++;reasons.push("RSI aşırı satıma yakın");}else if(rsi>75){score-=2;reasons.push("RSI aşırı alım riski");}else if(rsi<45){score--;reasons.push("RSI zayıf");}
- if(breakout){score+=2;reasons.push("20 günlük tepe yukarı kırıldı");}
- if(breakdown){score-=2;reasons.push("20 günlük dip aşağı kırıldı");}
- if(volRatio!==null&&volRatio>=1.5&&(breakout||breakdown)){score+=breakout?1:-1;reasons.push("Kırılımda yüksek hacim");}
- if(patterns.some(x=>["Boğa yutan","Çekiç","Sabah yıldızı benzeri"].includes(x)))score++;
- if(patterns.some(x=>["Ayı yutan","Asılan adam / yıldız","Akşam yıldızı benzeri"].includes(x)))score--;
- const signal=score>=4?"GÜÇLÜ YÜKSELİŞ":score>=2?"YÜKSELİŞ ADAYI":score<=-4?"GÜÇLÜ DÜŞÜŞ":score<=-2?"DÜŞÜŞ UYARISI":"NÖTR / KARMA";
+
+ const e20=emaSeries(cl.slice(-Math.min(120,n)),20).at(-1);
+ const e50=emaSeries(cl.slice(-Math.min(180,n)),50).at(-1);
+
+ if(last.c>e20){
+  score++;
+  reasons.push("Kapanış EMA20 üzerinde");
+ }else{
+  score--;
+  reasons.push("Kapanış EMA20 altında");
+ }
+
+ if(e20>e50){
+  score++;
+  reasons.push("EMA20 > EMA50");
+ }else{
+  score--;
+  reasons.push("EMA20 < EMA50");
+ }
+
+ if(hist>0){
+  score++;
+  reasons.push("MACD histogram pozitif");
+ }else{
+  score--;
+  reasons.push("MACD histogram negatif");
+ }
+
+ if(hist>prevHist){
+  score++;
+  reasons.push("MACD momentumu artıyor");
+ }else if(hist<prevHist){
+  score--;
+  reasons.push("MACD momentumu zayıflıyor");
+ }
+
+ if(rsi>=50&&rsi<=68){
+  score++;
+  reasons.push("RSI pozitif bölgede");
+ }else if(rsi<35){
+  score++;
+  reasons.push("RSI aşırı satıma yakın");
+ }else if(rsi>75){
+  score-=2;
+  reasons.push("RSI aşırı alım riski");
+ }else if(rsi<45){
+  score--;
+  reasons.push("RSI zayıf");
+ }
+
+ if(breakout){
+  score+=2;
+  reasons.push("20 günlük tepe yukarı kırıldı");
+ }
+
+ if(breakdown){
+  score-=2;
+  reasons.push("20 günlük dip aşağı kırıldı");
+ }
+
+ if(volRatio!==null&&volRatio>=1.5&&(breakout||breakdown)){
+  score+=breakout?1:-1;
+  reasons.push("Kırılımda yüksek hacim");
+ }
+
+ if(patterns.some(x=>["Boğa yutan","Çekiç","Sabah yıldızı benzeri"].includes(x)))
+  score++;
+
+ if(patterns.some(x=>["Ayı yutan","Asılan adam / yıldız","Akşam yıldızı benzeri"].includes(x)))
+  score--;
+
+ const signal=
+  score>=4?"GÜÇLÜ YÜKSELİŞ":
+  score>=2?"YÜKSELİŞ ADAYI":
+  score<=-4?"GÜÇLÜ DÜŞÜŞ":
+  score<=-2?"DÜŞÜŞ UYARISI":
+  "NÖTR / KARMA";
+
  const direction=score>=2?"BULL":score<=-2?"BEAR":"NEUTRAL";
- return {ticker,date:new Date(last.ts*1000).toISOString().slice(0,10),price:last.c,score,signal,direction,patterns,trend:last.c>e20&&e20>e50?"Yükselen EMA trendi":last.c<e20&&e20<e50?"Düşen EMA trendi":"Karışık trend",breakout,breakdown,rsi,hist,volRatio,reasons};
+
+ return {
+  ticker,
+  date:new Date(last.ts*1000).toISOString().slice(0,10),
+  price:last.c,
+  score,
+  signal,
+  direction,
+  patterns,
+  trend:last.c>e20&&e20>e50?"Yükselen EMA trendi":last.c<e20&&e20<e50?"Düşen EMA trendi":"Karışık trend",
+  breakout,
+  breakdown,
+  rsi,
+  hist,
+  volRatio,
+  reasons
+ };
 }
+
 async function runTechnicalScan(){
- const status=document.getElementById("techScanStatus"),body=document.getElementById("techScanRows");
- status.textContent="Tarihsel mum verileri yükleniyor…";body.innerHTML='<tr><td colspan="10">Veri yükleniyor…</td></tr>';
+ const status=document.getElementById("techScanStatus");
+ const body=document.getElementById("techScanRows");
+
+ status.textContent="Tarihsel mum verileri yükleniyor…";
+ body.innerHTML='<tr><td colspan="10">Veri yükleniyor…</td></tr>';
+
  try{
-  if(!historyCache){if(!historyPromise)historyPromise=fetch("./data/history.json?ts="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("history.json HTTP "+r.status);return r.json();});historyCache=await historyPromise;}
-  const source=historyCache.records||{},keys=Object.keys(source);
+  if(!historyCache){
+   if(!historyPromise){
+    historyPromise=fetch("./data/history.json?ts="+Date.now(),{cache:"no-store"})
+     .then(r=>{
+      if(!r.ok)throw Error("history.json HTTP "+r.status);
+      return r.json();
+     });
+   }
+   historyCache=await historyPromise;
+  }
+
+  const source=historyCache.records||{};
+  const keys=Object.keys(source);
+
   techScanResults=keys.map(k=>scanTechOne(k,source[k])).filter(Boolean);
+
   document.getElementById("techScanned").textContent=techScanResults.length;
   document.getElementById("techBull").textContent=techScanResults.filter(x=>x.direction==="BULL").length;
   document.getElementById("techBear").textContent=techScanResults.filter(x=>x.direction==="BEAR").length;
   document.getElementById("techPattern").textContent=techScanResults.filter(x=>x.patterns.length).length;
-  status.textContent=techScanResults.length+" hisse tarandı · Mum verisi: "+(historyCache.generated_at||"—")+" · Kaynak: "+(historyCache.source||"—")+" · Günlük kapanış verisi.";
-  renderTechnicalScan();renderSignalCenter();
- }catch(e){status.textContent="Tarama hatası: "+e.message;body.innerHTML='<tr><td colspan="10">Tarihsel veri okunamadı.</td></tr>';}
+
+  status.textContent=
+   techScanResults.length+" hisse tarandı · Mum verisi: "+
+   (historyCache.generated_at||"—")+" · Kaynak: "+
+   (historyCache.source||"—")+" · Günlük kapanış verisi.";
+
+  renderTechnicalScan();
+  renderSignalCenter();
+
+ }catch(e){
+  status.textContent="Tarama hatası: "+e.message;
+  body.innerHTML='<tr><td colspan="10">Tarihsel veri okunamadı.</td></tr>';
+ }
 }
+
 function renderTechnicalScan(){
- const f=document.getElementById("techFilter").value,s=document.getElementById("techSort").value;
- let rows=techScanResults.filter(x=>f==="ALL"||(f==="BULL"&&x.direction==="BULL")||(f==="BEAR"&&x.direction==="BEAR")||(f==="PATTERN"&&x.patterns.length)||(f==="BREAKOUT"&&(x.breakout||x.breakdown)));
- rows.sort((a,b)=>s==="rsi"?a.rsi-b.rsi:s==="volume"?(b.volRatio??0)-(a.volRatio??0):b.score-a.score);
+ const f=document.getElementById("techFilter").value;
+ const s=document.getElementById("techSort").value;
+
+ let rows=techScanResults.filter(x=>
+  f==="ALL"||
+  (f==="BULL"&&x.direction==="BULL")||
+  (f==="BEAR"&&x.direction==="BEAR")||
+  (f==="PATTERN"&&x.patterns.length)||
+  (f==="BREAKOUT"&&(x.breakout||x.breakdown))
+ );
+
+ rows.sort((a,b)=>
+  s==="rsi"?a.rsi-b.rsi:
+  s==="volume"?(b.volRatio??0)-(a.volRatio??0):
+  b.score-a.score
+ );
+
  document.getElementById("techScanRows").innerHTML=rows.map(x=>{
- const cls=x.direction==="BULL"?"good":x.direction==="BEAR"?"bad":"";
- const pat=x.patterns.join(", ")||"Belirgin formasyon yok";
- const trend=x.breakout?"20g direnç kırılımı":x.breakdown?"20g destek kırılımı":x.trend;
- return '<tr class="stock-row" data-tech-ticker="'+esc(x.ticker)+'"><td><b>'+esc(x.ticker)+'</b></td><td>'+esc(x.date)+'</td><td>'+x.score+'</td><td class="'+cls+'"><b>'+esc(x.signal)+'</b></td><td>'+esc(pat)+'</td><td>'+esc(trend)+'</td><td>'+fmt(x.rsi)+'</td><td>'+fmt(x.hist)+'</td><td>'+(x.volRatio===null?"—":fmt(x.volRatio)+"x")+'</td><td title="'+esc(x.reasons.join(" · "))+'">'+esc(x.reasons.join(" · "))+'</td></tr>';
+  const cls=x.direction==="BULL"?"good":x.direction==="BEAR"?"bad":"";
+  const pat=x.patterns.join(", ")||"Belirgin formasyon yok";
+  const trend=x.breakout?"20g direnç kırılımı":x.breakdown?"20g destek kırılımı":x.trend;
+
+  return '<tr class="stock-row" data-tech-ticker="'+esc(x.ticker)+'">'+
+   '<td><b>'+esc(x.ticker)+'</b></td>'+
+   '<td>'+esc(x.date)+'</td>'+
+   '<td>'+x.score+'</td>'+
+   '<td class="'+cls+'"><b>'+esc(x.signal)+'</b></td>'+
+   '<td>'+esc(pat)+'</td>'+
+   '<td>'+esc(trend)+'</td>'+
+   '<td>'+fmt(x.rsi)+'</td>'+
+   '<td>'+fmt(x.hist)+'</td>'+
+   '<td>'+(x.volRatio===null?"—":fmt(x.volRatio)+"x")+'</td>'+
+   '<td title="'+esc(x.reasons.join(" · "))+'">'+esc(x.reasons.join(" · "))+'</td>'+
+   '</tr>';
  }).join("")||'<tr><td colspan="10">Bu filtrede sonuç yok.</td></tr>';
 }
+
 document.getElementById("runTechScan").addEventListener("click",runTechnicalScan);
+
 document.getElementById("launchTechScanner").addEventListener("click",()=>{
  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab==="techscan"));
  document.querySelectorAll("section").forEach(x=>x.classList.toggle("active",x.id==="techscan"));
  runTechnicalScan();
  document.getElementById("techscan").scrollIntoView({behavior:"smooth",block:"start"});
 });
+
 document.getElementById("techFilter").addEventListener("change",renderTechnicalScan);
 document.getElementById("scFilter").addEventListener("change",renderSignalCenter);
 document.getElementById("scSearch").addEventListener("input",renderSignalCenter);
-document.getElementById("scRows").addEventListener("click",e=>{const row=e.target.closest("tr[data-sc-ticker]");if(row)openStock(row.dataset.scTicker);});
-document.getElementById("techSort").addEventListener("change",renderTechnicalScan);
-document.getElementById("techScanRows").addEventListener("click",e=>{const row=e.target.closest("tr[data-tech-ticker]");if(row)openStock(row.dataset.techTicker);});
 
-/* ANALİZ MOTORLARINI EKRANA BAĞLA */
-async function loadOwnershipTable(){
- const body=document.getElementById("ownerRows"),status=document.getElementById("ownerDataStatus");
- try{
- const [a,o]=await Promise.all([fetch("./data/analyst_targets.json?x="+Date.now()),fetch("./data/ownership.json?x="+Date.now())]);
- const at=a.ok?await a.json():{records:{}},ow=o.ok?await o.json():{records:{}};
- const tickers=new Set([...Object.keys(at.records||{}),...Object.keys(ow.records||{})]);
- const rows=[...tickers].map(t=>({t,a:at.records?.[t]||{},o:ow.records?.[t]||{}}));
- let analystCount=0,ownershipCount=0;
- body.innerHTML=rows.map(x=>{
-  const hasAnalyst=valid(x.a.average_target)||valid(x.a.analyst_count);
-  const hasOwnership=valid(x.o.fund_count)||valid(x.o.total_position_value)||valid(x.o.foreign_custody_pct);
-  if(hasAnalyst)analystCount++;
-  if(hasOwnership)ownershipCount++;
-  const state=hasAnalyst&&hasOwnership?"ANALİST + SAHİPLİK":hasAnalyst?"ANALİST VERİSİ VAR":hasOwnership?"SAHİPLİK VERİSİ VAR":"VERİ ALANI EKSİK";
-  return '<tr><td><b>'+esc(x.t)+'</b></td><td>'+(valid(x.a.average_target)?fmt(x.a.average_target):"—")+'</td><td>'+(x.a.analyst_count??"—")+'</td><td>'+(x.o.fund_count??"—")+'</td><td>'+(valid(x.o.total_position_value)?fmt(x.o.total_position_value):"—")+'</td><td>'+(valid(x.o.foreign_custody_pct)?fmt(x.o.foreign_custody_pct)+"%":"—")+'</td><td>'+esc(x.a.as_of||x.o.as_of||"—")+'</td><td>'+state+'</td></tr>';
- }).join("")||'<tr><td colspan="8">Henüz doğrulanmış kayıt yok; veri uydurulmadı.</td></tr>';
- status.textContent="Kayıt: "+rows.length+" · Analist verisi olan: "+analystCount+" · Fon/yabancı sahiplik verisi olan: "+ownershipCount+" · Analist tarihi: "+(at.as_of||"bağlı değil")+" · Sahiplik tarihi: "+(ow.as_of||"bağlı değil")+". Eksik alanlar boş bırakılır.";
- }catch(e){status.textContent="Sahiplik/analist dosyaları okunamadı: "+e.message;body.innerHTML='<tr><td colspan="8">Veri yüklenemedi.</td></tr>';}
-}
-async function motorlariYukle(){
-setAnalysisStatus("Analiz dosyaları yükleniyor…");
-try{
-const [a,f,at,ow]=await Promise.all([
-fetch("./data/analysis.json?x="+Date.now(),{cache:"no-store"}),
-fetch("./data/fundamentals.json?x="+Date.now(),{cache:"no-store"}),
-fetch("./data/analyst_targets.json?x="+Date.now(),{cache:"no-store"}),
-fetch("./data/ownership.json?x="+Date.now(),{cache:"no-store"})
-]);
-if(!a.ok)throw Error("analysis.json HTTP "+a.status);
-if(!f.ok)throw Error("fundamentals.json HTTP "+f.status);
-const analiz=await a.json();
-const temel=await f.json();
-window.fundamentalData=temel;window.analystTargetData=at.ok?await at.json():{records:{}};window.ownershipData=ow.ok?await ow.json():{records:{}};
-motorData=analiz.records||[];
-if(!motorData.length)throw Error("Analiz kaydı bulunamadı.");
-
-function tablo(id,baslik,aciklama,basliklar,satirlar){
-document.getElementById(id).innerHTML=`
-<div class="panel"><h2>${baslik}</h2>
-<p class="muted small">${aciklama}</p>
-<p class="small">Analiz edilen hisse: ${motorData.length} · Finansal dönem: ${temel.as_of||"—"}</p>
-<div class="tablewrap"><table>
-<thead><tr>${basliklar.map(x=>`<th>${x}</th>`).join("")}</tr></thead>
-<tbody>${satirlar}</tbody></table></div></div>`;
-}
-
-function satir(x,hucreler){
-return `<tr class="stock-row" data-motor-ticker="${esc(x.ticker)}">${hucreler.map(v=>`<td>${v??"—"}</td>`).join("")}</tr>`;
-}
-
-const kalite=motorData.filter(x=>x.motors?.quality?.score!=null).sort((a,b)=>b.motors.quality.score-a.motors.quality.score);
-tablo("qualityBody","Kalite motoru","ROE, ROA, serbest nakit akışı ve net borç göstergeleri.",
-["Hisse","Puan","ROE %","ROA %","Serbest nakit akışı","Net borç","Gerekçe"],
-kalite.map(x=>satir(x,[x.ticker,x.motors.quality.score+"/100",fmt(x.motors.quality.roe_pct),fmt(x.motors.quality.roa_pct),fmt(x.motors.quality.free_cash_flow),fmt(x.motors.quality.net_debt),esc((x.motors.quality.reasons||[]).join(" · "))])).join(""));
-
-const deger=motorData.filter(x=>x.motors?.valuation?.fair_value!=null).sort((a,b)=>(b.motors.valuation.upside_pct??-999)-(a.motors.valuation.upside_pct??-999));
-tablo("valueBody","Gerçek değer motoru","HBK × referans F/K tahminidir; kesin hedef fiyat değildir.",
-["Hisse","Fiyat","Model değeri","Alt senaryo","Üst senaryo","Potansiyel %","Güven","Yöntem"],
-deger.map(x=>satir(x,[x.ticker,fmt(x.price),fmt(x.motors.valuation.fair_value),fmt(x.motors.valuation.range_low),fmt(x.motors.valuation.range_high),fmt(x.motors.valuation.upside_pct),esc(x.motors.valuation.confidence||"—"),esc(x.motors.valuation.method||"—")])).join(""));
-
-const risk=motorData.filter(x=>x.motors?.risk?.score!=null).sort((a,b)=>b.motors.risk.score-a.motors.risk.score);
-tablo("riskBody","Risk kontrol motoru","Modelin hesapladığı risk puanı ve gerekçeler.",
-["Hisse","Risk puanı","Durum","Gerekçeler"],
-risk.map(x=>satir(x,[x.ticker,x.motors.risk.score+"/100",esc(x.motors.risk.status),esc((x.motors.risk.reasons||[]).join(" · "))])).join(""));
-
-document.querySelectorAll("[data-motor-ticker]").forEach(row=>{
-row.addEventListener("click",()=>openStock(row.dataset.motorTicker));
+document.getElementById("scRows").addEventListener("click",e=>{
+ const row=e.target.closest("tr[data-sc-ticker]");
+ if(row)openStock(row.dataset.scTicker);
 });
-renderProScan();renderSignalCenter();
-loadOwnershipTable();
-renderXray();
-setAnalysisStatus("Analiz bağlantısı başarılı · "+motorData.length+" hisse · PRO Tarama, Sinyal ve Sağlık Röntgeni hazır.");
-}catch(e){
-setAnalysisStatus("Analiz bağlantı hatası: "+e.message);
+
+document.getElementById("techSort").addEventListener("change",renderTechnicalScan);
+
+document.getElementById("techScanRows").addEventListener("click",e=>{
+ const row=e.target.closest("tr[data-tech-ticker]");
+ if(row)openStock(row.dataset.techTicker);
+});
+ /* ANALİZ MOTORLARINI EKRANA BAĞLA */
+
+async function loadOwnershipTable(){
+ const body=document.getElementById("ownerRows");
+ const status=document.getElementById("ownerDataStatus");
+
+ try{
+  const [a,o]=await Promise.all([
+   fetch("./data/analyst_targets.json?x="+Date.now()),
+   fetch("./data/ownership.json?x="+Date.now())
+  ]);
+
+  const at=a.ok?await a.json():{records:{}};
+  const ow=o.ok?await o.json():{records:{}};
+
+  const tickers=new Set([
+   ...Object.keys(at.records||{}),
+   ...Object.keys(ow.records||{})
+  ]);
+
+  const rows=[...tickers].map(t=>({
+   t,
+   a:at.records?.[t]||{},
+   o:ow.records?.[t]||{}
+  }));
+
+  let analystCount=0,ownershipCount=0;
+
+  body.innerHTML=rows.map(x=>{
+   const hasAnalyst=valid(x.a.average_target)||valid(x.a.analyst_count);
+   const hasOwnership=valid(x.o.fund_count)||valid(x.o.total_position_value)||valid(x.o.foreign_custody_pct);
+
+   if(hasAnalyst)analystCount++;
+   if(hasOwnership)ownershipCount++;
+
+   const state=
+    hasAnalyst&&hasOwnership?"ANALİST + SAHİPLİK":
+    hasAnalyst?"ANALİST VERİSİ VAR":
+    hasOwnership?"SAHİPLİK VERİSİ VAR":
+    "VERİ ALANI EKSİK";
+
+   return '<tr>'+
+    '<td><b>'+esc(x.t)+'</b></td>'+
+    '<td>'+(valid(x.a.average_target)?fmt(x.a.average_target):"—")+'</td>'+
+    '<td>'+(x.a.analyst_count??"—")+'</td>'+
+    '<td>'+(x.o.fund_count??"—")+'</td>'+
+    '<td>'+(valid(x.o.total_position_value)?fmt(x.o.total_position_value):"—")+'</td>'+
+    '<td>'+(valid(x.o.foreign_custody_pct)?fmt(x.o.foreign_custody_pct)+"%":"—")+'</td>'+
+    '<td>'+esc(x.a.as_of||x.o.as_of||"—")+'</td>'+
+    '<td>'+state+'</td>'+
+    '</tr>';
+  }).join("")||'<tr><td colspan="8">Henüz doğrulanmış kayıt yok; veri uydurulmadı.</td></tr>';
+
+  status.textContent=
+   "Kayıt: "+rows.length+
+   " · Analist verisi olan: "+analystCount+
+   " · Fon/yabancı sahiplik verisi olan: "+ownershipCount+
+   " · Analist tarihi: "+(at.as_of||"bağlı değil")+
+   " · Sahiplik tarihi: "+(ow.as_of||"bağlı değil")+
+   ". Eksik alanlar boş bırakılır.";
+
+ }catch(e){
+  status.textContent="Sahiplik/analist dosyaları okunamadı: "+e.message;
+  body.innerHTML='<tr><td colspan="8">Veri yüklenemedi.</td></tr>';
+ }
 }
+
+async function motorlariYukle(){
+ setAnalysisStatus("Analiz dosyaları yükleniyor…");
+
+ try{
+  const [a,f,at,ow]=await Promise.all([
+   fetch("./data/analysis.json?x="+Date.now(),{cache:"no-store"}),
+   fetch("./data/fundamentals.json?x="+Date.now(),{cache:"no-store"}),
+   fetch("./data/analyst_targets.json?x="+Date.now(),{cache:"no-store"}),
+   fetch("./data/ownership.json?x="+Date.now(),{cache:"no-store"})
+  ]);
+
+  if(!a.ok)throw Error("analysis.json HTTP "+a.status);
+  if(!f.ok)throw Error("fundamentals.json HTTP "+f.status);
+
+  const analiz=await a.json();
+  const temel=await f.json();
+
+  window.fundamentalData=temel;
+  window.analystTargetData=at.ok?await at.json():{records:{}};
+  window.ownershipData=ow.ok?await ow.json():{records:{}};
+
+  motorData=analiz.records||[];
+
+  if(!motorData.length)throw Error("Analiz kaydı bulunamadı.");
+
+  function tablo(id,baslik,aciklama,basliklar,satirlar){
+   document.getElementById(id).innerHTML=`
+    <div class="panel">
+     <h2>${baslik}</h2>
+     <p class="muted small">${aciklama}</p>
+     <p class="small">Analiz edilen hisse: ${motorData.length} · Finansal dönem: ${temel.as_of||"—"}</p>
+     <div class="tablewrap">
+      <table>
+       <thead><tr>${basliklar.map(x=>`<th>${x}</th>`).join("")}</tr></thead>
+       <tbody>${satirlar}</tbody>
+      </table>
+     </div>
+    </div>`;
+  }
+
+  function satir(x,hucreler){
+   return `<tr class="stock-row" data-motor-ticker="${esc(x.ticker)}">
+    ${hucreler.map(v=>`<td>${v??"—"}</td>`).join("")}
+   </tr>`;
+  }
+
+  const kalite=motorData
+   .filter(x=>x.motors?.quality?.score!=null)
+   .sort((a,b)=>b.motors.quality.score-a.motors.quality.score);
+
+  tablo(
+   "qualityBody",
+   "Kalite motoru",
+   "ROE, ROA, serbest nakit akışı ve net borç göstergeleri.",
+   ["Hisse","Puan","ROE %","ROA %","Serbest nakit akışı","Net borç","Gerekçe"],
+   kalite.map(x=>satir(x,[
+    x.ticker,
+    x.motors.quality.score+"/100",
+    fmt(x.motors.quality.roe_pct),
+    fmt(x.motors.quality.roa_pct),
+    fmt(x.motors.quality.free_cash_flow),
+    fmt(x.motors.quality.net_debt),
+    esc((x.motors.quality.reasons||[]).join(" · "))
+   ])).join("")
+  );
+
+  const deger=motorData
+   .filter(x=>x.motors?.valuation?.fair_value!=null)
+   .sort((a,b)=>(b.motors.valuation.upside_pct??-999)-(a.motors.valuation.upside_pct??-999));
+
+  tablo(
+   "valueBody",
+   "Gerçek değer motoru",
+   "HBK × referans F/K tahminidir; kesin hedef fiyat değildir.",
+   ["Hisse","Fiyat","Model değeri","Alt senaryo","Üst senaryo","Potansiyel %","Güven","Yöntem"],
+   deger.map(x=>satir(x,[
+    x.ticker,
+    fmt(x.price),
+    fmt(x.motors.valuation.fair_value),
+    fmt(x.motors.valuation.range_low),
+    fmt(x.motors.valuation.range_high),
+    fmt(x.motors.valuation.upside_pct),
+    esc(x.motors.valuation.confidence||"—"),
+    esc(x.motors.valuation.method||"—")
+   ])).join("")
+  );
+
+  const risk=motorData
+   .filter(x=>x.motors?.risk?.score!=null)
+   .sort((a,b)=>b.motors.risk.score-a.motors.risk.score);
+
+  tablo(
+   "riskBody",
+   "Risk kontrol motoru",
+   "Modelin hesapladığı risk puanı ve gerekçeler.",
+   ["Hisse","Risk puanı","Durum","Gerekçeler"],
+   risk.map(x=>satir(x,[
+    x.ticker,
+    x.motors.risk.score+"/100",
+    esc(x.motors.risk.status),
+    esc((x.motors.risk.reasons||[]).join(" · "))
+   ])).join("")
+  );
+
+  document.querySelectorAll("[data-motor-ticker]").forEach(row=>{
+   row.addEventListener("click",()=>{
+    openStock(row.dataset.motorTicker);
+   });
+  });
+
+  renderProScan();
+  renderSignalCenter();
+  loadOwnershipTable();
+  renderXray();
+
+  setAnalysisStatus(
+   "Analiz bağlantısı başarılı · "+
+   motorData.length+
+   " hisse · PRO Tarama, Sinyal ve Sağlık Röntgeni hazır."
+  );
+
+ }catch(e){
+  setAnalysisStatus("Analiz bağlantı hatası: "+e.message);
+ }
 }
 
 loadMarket();
@@ -875,10 +1093,11 @@ motorlariYukle();
 runTechnicalScan();
 
 if("serviceWorker"in navigator){
-window.addEventListener("load",()=>{
-navigator.serviceWorker.register("./sw.js").catch(()=>{});
-});
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+ });
 }
+
 </script>
 </body>
 </html>
