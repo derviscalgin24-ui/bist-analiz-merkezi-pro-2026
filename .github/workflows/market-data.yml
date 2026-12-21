@@ -28,6 +28,8 @@ jobs:
     steps:
       - name: Depodan çıkış
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Python kurulumu
         uses: actions/setup-python@v5
@@ -41,7 +43,7 @@ jobs:
           pip install -r ingest/requirements-playwright.txt
           pip install pytest
 
-      - name: Motor testleri
+      - name: Başlangıç motor testleri
         run: pytest -q
 
       - name: Piyasa verilerini topla
@@ -54,16 +56,31 @@ jobs:
           from pathlib import Path
 
           p = Path("data/market.json")
+
           if not p.exists() or p.stat().st_size == 0:
               raise SystemExit("HATA: market.json oluşturulmadı veya boş.")
 
           data = json.loads(p.read_text(encoding="utf-8"))
-          records = data.get("records", data.get("stocks", [])) if isinstance(data, dict) else data
+
+          if isinstance(data, dict):
+              records = data.get("records", data.get("stocks", []))
+          else:
+              records = data
 
           if not isinstance(records, list) or not records:
               raise SystemExit("HATA: Piyasa verisinde hisse kaydı bulunamadı.")
 
+          tickers = [
+              r.get("ticker")
+              for r in records
+              if isinstance(r, dict) and r.get("ticker")
+          ]
+
+          if not tickers:
+              raise SystemExit("HATA: Geçerli hisse kodu bulunamadı.")
+
           print("Piyasa kayıt sayısı:", len(records))
+          print("Geçerli hisse sayısı:", len(tickers))
           PY
 
       - name: Sınırlı finansal veri testi
@@ -73,6 +90,28 @@ jobs:
             --market data/market.json \
             --output data/fundamentals-test.json \
             --limit "${{ inputs.test_limit }}"
+
+      - name: Test finansal verisini doğrula
+        if: github.event_name == 'workflow_dispatch' && inputs.test_limit != '0'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          p = Path("data/fundamentals-test.json")
+
+          if not p.exists() or p.stat().st_size == 0:
+              raise SystemExit("HATA: Test finansal dosyası oluşturulmadı.")
+
+          data = json.loads(p.read_text(encoding="utf-8"))
+          companies = data.get("companies", {})
+
+          if not isinstance(companies, dict) or not companies:
+              raise SystemExit("HATA: Test finansal kayıtları bulunamadı.")
+
+          print("Test finansal kayıt sayısı:", len(companies))
+          print("Koleksiyon tamamlandı:", data.get("collection_complete"))
+          PY
 
       - name: Tarihi mum koleksiyonu
         if: github.event_name != 'workflow_dispatch' || inputs.test_limit == '0'
@@ -93,12 +132,42 @@ jobs:
           from pathlib import Path
 
           p = Path("data/fundamentals.json")
+
           if not p.exists() or p.stat().st_size == 0:
               raise SystemExit("HATA: fundamentals.json oluşturulmadı veya boş.")
 
           data = json.loads(p.read_text(encoding="utf-8"))
-          print("Finansal veri dosyası geçerli.")
-          print("Üst seviye alanlar:", list(data)[:20] if isinstance(data, dict) else type(data).__name__)
+
+          if not isinstance(data, dict):
+              raise SystemExit("HATA: Finansal veri yapısı geçersiz.")
+
+          companies = data.get("companies")
+
+          if not isinstance(companies, dict) or not companies:
+              raise SystemExit("HATA: Finansal şirket kayıtları bulunamadı.")
+
+          print("Finansal kayıt sayısı:", len(companies))
+          print("Güncellenen:", data.get("updated_count"))
+          print("Başarısız:", data.get("failed_count"))
+          print("Eski kayıt korunan:", data.get("preserved_count"))
+          print("Tam koleksiyon:", data.get("collection_complete"))
+
+          stale = [
+              ticker for ticker, record in companies.items()
+              if isinstance(record, dict)
+              and record.get("data_status") == "STALE_PRESERVED"
+          ]
+
+          if stale:
+              print("Eski finansal verisi korunan hisseler:", len(stale))
+              print("Örnekler:", ", ".join(stale[:15]))
+
+          if data.get("failed_count", 0) > 0:
+              raise SystemExit("HATA: Finansal veri toplama başarısız hisseler içeriyor.")
+
+          if stale:
+              raise SystemExit("HATA: Eski finansal kayıtlar mevcut.")
+
           PY
 
       - name: Beş motor analizini çalıştır
@@ -126,35 +195,46 @@ jobs:
           from collections import Counter
 
           p = Path("data/analysis.json")
+
           if not p.exists() or p.stat().st_size == 0:
               raise SystemExit("HATA: analysis.json oluşturulmadı veya boş.")
 
           data = json.loads(p.read_text(encoding="utf-8"))
+
+          if not isinstance(data, dict):
+              raise SystemExit("HATA: Analiz dosyası yapısı geçersiz.")
+
           records = data.get("records", [])
 
           if not isinstance(records, list) or not records:
               raise SystemExit("HATA: Analiz kaydı bulunamadı.")
 
           decisions = Counter(
-              r.get("decision", "KARAR_YOK") for r in records
+              r.get("decision", "KARAR_YOK")
+              for r in records
+              if isinstance(r, dict)
           )
 
           print("Motor sürümü:", data.get("engine_version"))
           print("Toplam hisse:", len(records))
           print("Karar dağılımı:")
+
           for decision, count in sorted(decisions.items()):
               print(f"{decision}: {count}")
 
           errors = [
               r for r in records
-              if r.get("decision") == "VERI_BEKLE"
+              if isinstance(r, dict)
+              and r.get("decision") == "VERI_BEKLE"
               and "ANALIZ_HATASI" in r.get("blockers", [])
           ]
 
           print("Analiz hatalı kayıt:", len(errors))
+
           if errors:
               for item in errors[:10]:
                   print(item.get("ticker"), item.get("error"))
+
               raise SystemExit("HATA: Analiz motorunda kayıt bazlı hatalar var.")
           PY
 
@@ -168,12 +248,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          git fetch origin main
+          git rebase origin/main
+
           git add data/market.json
           git add data/history.json
           git add data/fundamentals.json
           git add data/analysis.json
 
-          git diff --cached --quiet || git commit -m "Update all BIST analysis data"
-
-          git pull --rebase origin main
-          git push origin HEAD:main
+          if git diff --cached --quiet; then
+            echo "Kaydedilecek yeni veri değişikliği yok."
+          else
+            git commit -m "Update all BIST analysis data"
+            git push origin HEAD:main
+          fi
