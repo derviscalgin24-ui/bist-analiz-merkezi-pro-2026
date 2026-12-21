@@ -319,6 +319,7 @@ def freshness(record, market, moment):
     }
 
 
+
 def quality_motor(company):
     values = {
         key: get_number(company, key)
@@ -340,17 +341,8 @@ def quality_motor(company):
     cash = values["cash"]
     capital = values["paid_in_capital"]
 
-    roe = (
-        ratio(ni, equity)
-        if equity is not None and equity > 0
-        else None
-    )
-
-    roa = (
-        ratio(ni, assets)
-        if assets is not None and assets > 0
-        else None
-    )
+    roe = ratio(ni, equity) if equity is not None and equity > 0 else None
+    roa = ratio(ni, assets) if assets is not None and assets > 0 else None
 
     fcf = (
         ocf - abs(capex)
@@ -366,9 +358,7 @@ def quality_motor(company):
 
     net_debt_equity = (
         ratio(net_debt, equity)
-        if net_debt is not None
-        and equity is not None
-        and equity > 0
+        if net_debt is not None and equity is not None and equity > 0
         else None
     )
 
@@ -380,9 +370,7 @@ def quality_motor(company):
 
     book_value = (
         ratio(equity, capital)
-        if equity is not None
-        and capital is not None
-        and capital > 0
+        if equity is not None and capital is not None and capital > 0
         else None
     )
 
@@ -398,6 +386,11 @@ def quality_motor(company):
         "book_value_per_share": book_value,
     }
 
+    coverage = (
+        (len(QUALITY_REQUIRED) - len(missing))
+        / len(QUALITY_REQUIRED)
+    )
+
     if equity is not None and equity <= 0:
         return {
             "status": "SERMAYE_RISKI",
@@ -405,116 +398,102 @@ def quality_motor(company):
             "metrics": metrics,
             **metrics,
             "missing_fields": missing,
-            "coverage": (
-                (len(QUALITY_REQUIRED) - len(missing))
-                / len(QUALITY_REQUIRED)
-            ),
+            "coverage": round(coverage, 4),
+            "available_weight": None,
             "reasons": ["Özsermaye negatif veya sıfır."],
         }
 
-    # Her ölçüt kendi ağırlığıyla hesaplanır.
-    # Eksik veri sıfır puan olarak değerlendirilmez.
-    components = []
-    reasons = []
-
-    if roe is not None:
-        score = (
-            25 if roe >= .25
-            else 20 if roe >= .15
-            else 12 if roe >= .08
-            else 5 if roe > 0
-            else 0
-        )
-        components.append((score, 25))
-
-        if roe <= 0:
-            reasons.append("Negatif ROE")
-
-    if roa is not None:
-        score = (
-            15 if roa >= .12
-            else 12 if roa >= .06
-            else 6 if roa > 0
-            else 0
-        )
-        components.append((score, 15))
-
-        if roa <= 0:
-            reasons.append("Negatif ROA")
-
-    if fcf is not None:
-        components.append((15 if fcf > 0 else 0, 15))
-
-        if fcf <= 0:
-            reasons.append("Serbest nakit akışı pozitif değil")
-
-    if cash_conversion is not None:
-        score = (
-            15 if cash_conversion >= 1
-            else 10 if cash_conversion >= .7
-            else 5 if cash_conversion >= .3
-            else 0
-        )
-        components.append((score, 15))
-
-        if cash_conversion < .3:
-            reasons.append("Nakit dönüşümü zayıf")
-
-    if net_debt_equity is not None:
-        score = (
-            15 if net_debt_equity <= 0
-            else 12 if net_debt_equity <= .3
-            else 7 if net_debt_equity <= .7
-            else 0
-        )
-        components.append((score, 15))
-
-        if net_debt_equity > 1.5:
-            reasons.append("Net borç yüksek")
-
-    if ni is not None:
-        components.append((15 if ni > 0 else 0, 15))
-
-        if ni <= 0:
-            reasons.append("Net kâr negatif veya sıfır")
-
-    available_weight = sum(weight for _, weight in components)
-    raw_score = sum(score for score, _ in components)
-
-    coverage = available_weight / 100
-
-    # Yetersiz veriyle güvenilir kalite puanı üretme.
-    if available_weight < 50:
+    if missing:
         return {
             "status": "VERI_EKSIK",
             "score": None,
             "metrics": metrics,
             **metrics,
             "missing_fields": missing,
-            "coverage": coverage,
-            "available_weight": available_weight,
+            "coverage": round(coverage, 4),
+            "available_weight": None,
             "reasons": [
-                "Güvenilir kalite puanı için yeterli finansal veri yok."
+                "Zorunlu finansal alanlar eksik.",
+                "Eksik veriler tamamlanmadan kalite puanı üretilmedi.",
             ],
         }
 
-    normalized_score = (
-        raw_score / available_weight * 100
+    roe_score = (
+        25 if roe >= .25
+        else 20 if roe >= .15
+        else 12 if roe >= .08
+        else 5 if roe > 0
+        else 0
     )
 
-    if missing:
-        reasons.append("Bazı finansal alanlar eksik; puan mevcut verilerle hesaplandı.")
+    roa_score = (
+        15 if roa >= .12
+        else 12 if roa >= .06
+        else 6 if roa > 0
+        else 0
+    )
+
+    fcf_score = 15 if fcf > 0 else 0
+
+    cash_score = (
+        15 if cash_conversion is not None and cash_conversion >= 1
+        else 10 if cash_conversion is not None and cash_conversion >= .7
+        else 5 if cash_conversion is not None and cash_conversion >= .3
+        else 0
+    )
+
+    debt_score = (
+        15 if net_debt_equity <= 0
+        else 12 if net_debt_equity <= .3
+        else 7 if net_debt_equity <= .7
+        else 0
+    )
+
+    profit_score = 15 if ni > 0 else 0
+
+    score = (
+        roe_score
+        + roa_score
+        + fcf_score
+        + cash_score
+        + debt_score
+        + profit_score
+    )
+
+    reasons = []
+
+    if roe <= 0:
+        reasons.append("Negatif ROE")
+
+    if roa <= 0:
+        reasons.append("Negatif ROA")
+
+    if fcf <= 0:
+        reasons.append("Serbest nakit akışı pozitif değil")
+
+    if cash_conversion is None:
+        reasons.append("Nakit dönüşümü hesaplanamadı")
+    elif cash_conversion < .3:
+        reasons.append("Nakit dönüşümü zayıf")
+
+    if net_debt_equity > 1.5:
+        reasons.append("Net borç yüksek")
+
+    if ni <= 0:
+        reasons.append("Net kâr negatif veya sıfır")
 
     return {
-        "status": "KISMI_VERI" if missing else "HESAPLANDI",
-        "score": round(clamp(normalized_score), 2),
+        "status": "HESAPLANDI",
+        "score": round(clamp(score), 2),
         "metrics": metrics,
         **metrics,
-        "missing_fields": missing,
-        "coverage": round(coverage, 4),
-        "available_weight": available_weight,
+        "missing_fields": [],
+        "coverage": 1.0,
+        "available_weight": 100,
         "reasons": reasons,
     }
+
+
 
 
 def market_valuation_multiples(market, fundamentals):
@@ -581,39 +560,18 @@ def valuation_motor(record, company, multiples=None):
     multiples = multiples or {}
 
     price = get_number(record, "price", "last", "close")
+    eps = get_number(company, "reported_eps", "eps", "earnings_per_share", "ttm_eps")
+    eps_source = first(company, "reported_eps_source", "eps_source")
 
-    eps = get_number(
-        company,
-        "reported_eps",
-        "eps",
-        "earnings_per_share",
-        "ttm_eps",
-    )
-
-    eps_source = first(
-        company,
-        "reported_eps_source",
-        "eps_source",
-    )
-
-    reference_pe = get_number(
-        company,
-        "reference_pe",
-        "sector_pe",
-        "target_pe",
-    )
-
-    pe_source = first(
-        company,
-        "reference_pe_source",
-        "sector_pe_source",
-    )
+    reference_pe = get_number(company, "reference_pe", "sector_pe", "target_pe")
+    pe_source = first(company, "reference_pe_source", "sector_pe_source")
 
     fair = None
     method = None
     confidence = "YOK"
     status = "VERI_EKSIK"
     assumptions = []
+    missing_inputs = []
 
     if price is None or price <= 0:
         return {
@@ -629,45 +587,58 @@ def valuation_motor(record, company, multiples=None):
             "missing_inputs": ["price"],
         }
 
-    # Gerçek değer yalnızca kaynaklı HBK ve kaynaklı çarpanla hesaplanır.
     if (
-        eps is not None
-        and eps > 0
-        and eps_source
-        and reference_pe is not None
-        and reference_pe > 0
-        and pe_source
+        eps is not None and eps > 0 and eps_source
+        and reference_pe is not None and reference_pe > 0 and pe_source
     ):
         fair = eps * reference_pe
         method = "KAYNAKLI_HBK_X_REFERANS_FK"
         confidence = "ORTA"
         status = "HESAPLANDI_DOGRULANMIS_GIRDILER"
 
-    else:
-        missing_inputs = []
+    elif (
+        get_number(company, "net_income") is not None
+        and get_number(company, "net_income") > 0
+        and get_number(company, "paid_in_capital") is not None
+        and get_number(company, "paid_in_capital") > 0
+        and multiples.get("status") == "CALCULATED_BIST_WIDE"
+        and num(multiples.get("median_pe")) is not None
+        and num(multiples.get("median_pe")) > 0
+        and num(multiples.get("sample_count")) is not None
+        and num(multiples.get("sample_count")) >= 30
+    ):
+        proxy_eps = (
+            get_number(company, "net_income")
+            / get_number(company, "paid_in_capital")
+        )
+        fair = proxy_eps * num(multiples.get("median_pe"))
+        method = "BIST_MEDYAN_FK_ILE_TAHMINI"
+        confidence = "DUSUK"
+        status = "HESAPLANDI_TAHMIN"
+        assumptions = [
+            "Raporlanmış HBK yerine net kâr / ödenmiş sermaye vekili kullanıldı.",
+            "BIST geneli medyan F/K kullanıldı; sektör çarpanı değildir.",
+            "Bu sonuç doğrulanmış gerçek değer değildir, düşük güvenli tahmindir.",
+        ]
 
+    else:
         if eps is None or eps <= 0:
             missing_inputs.append("Pozitif raporlanmış HBK")
-
         if not eps_source:
             missing_inputs.append("HBK kaynak bilgisi")
-
         if reference_pe is None or reference_pe <= 0:
             missing_inputs.append("Kaynaklı referans F/K")
-
         if not pe_source:
             missing_inputs.append("Referans F/K kaynak bilgisi")
 
     upside = (
         (fair / price - 1) * 100
-        if fair is not None and fair > 0
-        else None
+        if fair is not None and fair > 0 else None
     )
 
     discount = (
-        (fair - price) / fair * 100
-        if fair is not None and fair > 0
-        else None
+        (fair - price) / price * 100
+        if fair is not None and fair > 0 else None
     )
 
     label = (
@@ -693,10 +664,9 @@ def valuation_motor(record, company, multiples=None):
         "reported_eps_source": eps_source,
         "reference_pe_source": pe_source,
         "missing_inputs": missing_inputs if fair is None else [],
-        "market_median_pe_context": num(
-            multiples.get("median_pe")
-        ),
+        "market_median_pe_context": num(multiples.get("median_pe")),
     }
+
 
 
 def timing_motor(record):
