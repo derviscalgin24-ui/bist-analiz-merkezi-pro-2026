@@ -56,31 +56,32 @@ jobs:
           from pathlib import Path
 
           p = Path("data/market.json")
-
           if not p.exists() or p.stat().st_size == 0:
-              raise SystemExit("HATA: market.json oluşturulmadı veya boş.")
+              raise SystemExit("HATA: market.json yok veya boş.")
 
           data = json.loads(p.read_text(encoding="utf-8"))
+          if not isinstance(data, dict):
+              raise SystemExit("HATA: market.json yapısı geçersiz.")
 
-          if isinstance(data, dict):
-              records = data.get("records", data.get("stocks", []))
-          else:
-              records = data
-
+          records = data.get("records", data.get("stocks", []))
           if not isinstance(records, list) or not records:
-              raise SystemExit("HATA: Piyasa verisinde hisse kaydı bulunamadı.")
+              raise SystemExit("HATA: Piyasa kayıtları bulunamadı.")
 
-          tickers = [
-              r.get("ticker")
-              for r in records
+          valid = [
+              r for r in records
               if isinstance(r, dict) and r.get("ticker")
           ]
 
-          if not tickers:
+          if not valid:
               raise SystemExit("HATA: Geçerli hisse kodu bulunamadı.")
 
-          print("Piyasa kayıt sayısı:", len(records))
-          print("Geçerli hisse sayısı:", len(tickers))
+          print("Piyasa kayıtları:", len(records))
+          print("Geçerli hisseler:", len(valid))
+          print("Veri durumu:", data.get("market_data_status"))
+          print("Veri kaynağı:", data.get("price_source"))
+          print("Güncel kayıt:", data.get("fresh_count"))
+          print("Eski kayıt:", data.get("stale_count"))
+          print("Eksik kayıt:", data.get("missing_count"))
           PY
 
       - name: Sınırlı finansal veri testi
@@ -99,7 +100,6 @@ jobs:
           from pathlib import Path
 
           p = Path("data/fundamentals-test.json")
-
           if not p.exists() or p.stat().st_size == 0:
               raise SystemExit("HATA: Test finansal dosyası oluşturulmadı.")
 
@@ -107,15 +107,60 @@ jobs:
           companies = data.get("companies", {})
 
           if not isinstance(companies, dict) or not companies:
-              raise SystemExit("HATA: Test finansal kayıtları bulunamadı.")
+              raise SystemExit("HATA: Finansal şirket kayıtları yok.")
 
-          print("Test finansal kayıt sayısı:", len(companies))
-          print("Koleksiyon tamamlandı:", data.get("collection_complete"))
+          print("Test kayıt sayısı:", len(companies))
+          print("Güncellenen:", data.get("updated_count"))
+          print("Başarısız:", data.get("failed_count"))
+          print("Eski kayıt korunan:", data.get("preserved_count"))
+          print("Tam koleksiyon:", data.get("collection_complete"))
           PY
 
       - name: Tarihi mum koleksiyonu
         if: github.event_name != 'workflow_dispatch' || inputs.test_limit == '0'
         run: python ingest/update_history.py
+
+      - name: Tarihi mum verisini doğrula
+        if: github.event_name != 'workflow_dispatch' || inputs.test_limit == '0'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          p = Path("data/history.json")
+          if not p.exists() or p.stat().st_size == 0:
+              raise SystemExit("HATA: history.json yok veya boş.")
+
+          data = json.loads(p.read_text(encoding="utf-8"))
+          if not isinstance(data, dict):
+              raise SystemExit("HATA: Tarihî veri yapısı geçersiz.")
+
+          records = data.get("records")
+          if not isinstance(records, dict) or not records:
+              raise SystemExit("HATA: Tarihî mum kayıtları bulunamadı.")
+
+          valid = 0
+          invalid = 0
+
+          for ticker, candles in records.items():
+              if not isinstance(candles, list):
+                  invalid += 1
+                  continue
+
+              if candles:
+                  valid += 1
+              else:
+                  invalid += 1
+
+          if valid == 0:
+              raise SystemExit("HATA: Kullanılabilir mum kaydı yok.")
+
+          print("Tarihî kayıt:", len(records))
+          print("Mum verisi bulunan:", valid)
+          print("Boş veya geçersiz:", invalid)
+          print("Taze kayıt:", data.get("fresh_count"))
+          print("Eski kayıt:", data.get("stale_count"))
+          PY
 
       - name: Finansal verileri topla
         if: github.event_name != 'workflow_dispatch' || inputs.test_limit == '0'
@@ -132,42 +177,56 @@ jobs:
           from pathlib import Path
 
           p = Path("data/fundamentals.json")
-
           if not p.exists() or p.stat().st_size == 0:
-              raise SystemExit("HATA: fundamentals.json oluşturulmadı veya boş.")
+              raise SystemExit("HATA: fundamentals.json yok veya boş.")
 
           data = json.loads(p.read_text(encoding="utf-8"))
-
           if not isinstance(data, dict):
               raise SystemExit("HATA: Finansal veri yapısı geçersiz.")
 
           companies = data.get("companies")
-
           if not isinstance(companies, dict) or not companies:
-              raise SystemExit("HATA: Finansal şirket kayıtları bulunamadı.")
+              raise SystemExit("HATA: Finansal şirket kayıtları yok.")
 
-          print("Finansal kayıt sayısı:", len(companies))
-          print("Güncellenen:", data.get("updated_count"))
-          print("Başarısız:", data.get("failed_count"))
-          print("Eski kayıt korunan:", data.get("preserved_count"))
+          stale = []
+          missing = []
+          updated = 0
+
+          for ticker, record in companies.items():
+              if not isinstance(record, dict):
+                  missing.append(ticker)
+                  continue
+
+              status = record.get("data_status", "")
+
+              if status == "STALE_PRESERVED":
+                  stale.append(ticker)
+
+              if status not in ("STALE_PRESERVED", "MISSING", "ERROR"):
+                  updated += 1
+
+          print("Toplam finansal kayıt:", len(companies))
+          print("Güncellenen veya kullanılabilir:", updated)
+          print("Eski kayıt korunan:", len(stale))
+          print("Geçersiz kayıt:", len(missing))
+          print("Başarısız toplama:", data.get("failed_count"))
           print("Tam koleksiyon:", data.get("collection_complete"))
 
-          stale = [
-              ticker for ticker, record in companies.items()
-              if isinstance(record, dict)
-              and record.get("data_status") == "STALE_PRESERVED"
-          ]
-
           if stale:
-              print("Eski finansal verisi korunan hisseler:", len(stale))
-              print("Örnekler:", ", ".join(stale[:15]))
+              print("Eski kayıt örnekleri:", ", ".join(stale[:15]))
 
-          if data.get("failed_count", 0) > 0:
-              raise SystemExit("HATA: Finansal veri toplama başarısız hisseler içeriyor.")
+          if missing:
+              print("Geçersiz kayıt örnekleri:", ", ".join(missing[:15]))
 
-          if stale:
-              raise SystemExit("HATA: Eski finansal kayıtlar mevcut.")
+          if updated == 0:
+              raise SystemExit(
+                  "HATA: Kullanılabilir finansal kayıt bulunamadı."
+              )
 
+          print(
+              "UYARI: Eksik veya eski finansal kayıtlar "
+              "analiz motoruna durum bilgileriyle aktarılacak."
+          )
           PY
 
       - name: Beş motor analizini çalıştır
@@ -195,47 +254,52 @@ jobs:
           from collections import Counter
 
           p = Path("data/analysis.json")
-
           if not p.exists() or p.stat().st_size == 0:
-              raise SystemExit("HATA: analysis.json oluşturulmadı veya boş.")
+              raise SystemExit("HATA: analysis.json yok veya boş.")
 
           data = json.loads(p.read_text(encoding="utf-8"))
-
           if not isinstance(data, dict):
               raise SystemExit("HATA: Analiz dosyası yapısı geçersiz.")
 
-          records = data.get("records", [])
-
+          records = data.get("records")
           if not isinstance(records, list) or not records:
               raise SystemExit("HATA: Analiz kaydı bulunamadı.")
 
+          valid = [
+              r for r in records
+              if isinstance(r, dict) and r.get("ticker")
+          ]
+
+          if not valid:
+              raise SystemExit("HATA: Geçerli analiz kaydı yok.")
+
           decisions = Counter(
               r.get("decision", "KARAR_YOK")
-              for r in records
-              if isinstance(r, dict)
+              for r in valid
           )
 
           print("Motor sürümü:", data.get("engine_version"))
-          print("Toplam hisse:", len(records))
+          print("Toplam analiz:", len(valid))
           print("Karar dağılımı:")
 
           for decision, count in sorted(decisions.items()):
               print(f"{decision}: {count}")
 
           errors = [
-              r for r in records
-              if isinstance(r, dict)
-              and r.get("decision") == "VERI_BEKLE"
-              and "ANALIZ_HATASI" in r.get("blockers", [])
+              r for r in valid
+              if r.get("decision") == "VERI_BEKLE"
+              and "ANALIZ_HATASI" in (r.get("blockers") or [])
           ]
 
-          print("Analiz hatalı kayıt:", len(errors))
+          print("Motor hatalı kayıt:", len(errors))
 
           if errors:
               for item in errors[:10]:
                   print(item.get("ticker"), item.get("error"))
 
-              raise SystemExit("HATA: Analiz motorunda kayıt bazlı hatalar var.")
+              raise SystemExit(
+                  "HATA: Analiz motorunda gerçek kayıt hataları var."
+              )
           PY
 
       - name: Son motor testleri
