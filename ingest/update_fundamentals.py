@@ -27,7 +27,6 @@ CARD_URL = (
     "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/"
     "Sayfalar/sirket-karti.aspx"
 )
-
 API_URL = (
     "https://www.isyatirim.com.tr/_layouts/15/"
     "IsYatirim.Website/Common/Data.aspx/MaliTablo"
@@ -47,7 +46,6 @@ LEGACY_GROUP_MAP = {
     "3": "UFRS_K",
 }
 
-
 FIELD_ALIASES = {
     "cash": [
         "nakit ve nakit benzerleri",
@@ -63,35 +61,36 @@ FIELD_ALIASES = {
     "short_term_debt": [
         "kisa vadeli finansal borclar",
         "kisa vadeli borclanmalar",
-        "kisa vadeli borc",
+        "kisa vadeli finansal yukumlulukler",
         "short term borrowings",
         "current financial liabilities",
     ],
     "long_term_debt": [
         "uzun vadeli finansal borclar",
         "uzun vadeli borclanmalar",
-        "uzun vadeli borc",
+        "uzun vadeli finansal yukumlulukler",
         "long term borrowings",
         "non current financial liabilities",
     ],
     "equity": [
-        "ozkaynaklar",
-        "toplam ozkaynaklar",
         "ana ortakliga ait ozkaynaklar",
+        "toplam ozkaynaklar",
+        "ozkaynaklar",
         "total shareholders equity",
         "total equity",
     ],
     "paid_in_capital": [
         "odenmis sermaye",
-        "sermaye",
         "paid in capital",
     ],
     "net_income": [
-        "donem net kari",
+        "ana ortaklik paylari net donem kari",
+        "ana ortakliga ait net donem kari",
         "donem net kari zarari",
+        "donem net kari",
         "net donem kari",
-        "net income",
         "profit for the period",
+        "net income",
     ],
     "operating_cash_flow": [
         "isletme faaliyetlerinden nakit akislar",
@@ -101,8 +100,8 @@ FIELD_ALIASES = {
         "net cash from operating activities",
     ],
     "capex": [
-        "maddi duran varlik alimlari",
         "maddi duran varlik ve maddi olmayan duran varlik alimlari",
+        "maddi duran varlik alimlari",
         "maddi duran varlik edinimi",
         "maddi duran varlik satin alimlari",
         "purchase of property plant and equipment",
@@ -124,13 +123,26 @@ def clean_number(value):
         return number if math.isfinite(number) else None
 
     s = str(value).strip()
-    s = s.replace("₺", "").replace("TL", "")
-    s = s.replace("%", "").replace(" ", "")
 
     if not s or s.lower() in {
         "-", "—", "none", "null", "nan", "n/a", ""
     }:
         return None
+
+    negative = (
+        s.startswith("(") and s.endswith(")")
+    )
+
+    s = (
+        s.replace("₺", "")
+        .replace("TL", "")
+        .replace("%", "")
+        .replace(" ", "")
+        .replace("\u00a0", "")
+    )
+
+    if negative:
+        s = s[1:-1]
 
     if "," in s and "." in s:
         if s.rfind(",") > s.rfind("."):
@@ -144,6 +156,9 @@ def clean_number(value):
         number = float(s)
     except (ValueError, TypeError):
         return None
+
+    if negative:
+        number = -abs(number)
 
     return number if math.isfinite(number) else None
 
@@ -221,7 +236,7 @@ def request_get(url, params=None):
             last_error = exc
 
             if attempt < 2:
-                time.sleep(attempt + 1)
+                time.sleep(2 ** attempt)
 
     raise RuntimeError(
         f"HTTP istegi basarisiz: {last_error}"
@@ -301,6 +316,26 @@ def load_tickers(path, limit=0):
     return tickers
 
 
+def parse_period(value):
+    text = str(value or "").strip()
+
+    match = re.search(
+        r"(20\d{2})\s*[/.-]\s*(\d{1,2})",
+        text,
+    )
+
+    if not match:
+        return None
+
+    year = match.group(1)
+    period = match.group(2)
+
+    if int(period) not in (3, 6, 9, 12):
+        return None
+
+    return year, period
+
+
 def get_periods_and_groups(ticker):
     response = request_get(
         CARD_URL,
@@ -335,31 +370,15 @@ def get_periods_and_groups(ticker):
     periods = []
 
     for option in period_select.find_all("option"):
-        raw = (
-            option.get("value")
-            or option.get_text(" ", strip=True)
-            or ""
-        ).strip()
+        pair = parse_period(option.get("value"))
 
-        match = re.search(
-            r"(20\d{2})\s*/\s*(\d{1,2})",
-            raw,
-        )
-
-        if not match:
-            match = re.search(
-                r"(20\d{2})\s*/\s*(\d{1,2})",
-                option.get_text(" ", strip=True),
+        if pair is None:
+            pair = parse_period(
+                option.get_text(" ", strip=True)
             )
 
-        if match:
-            pair = (
-                match.group(1),
-                match.group(2),
-            )
-
-            if pair not in periods:
-                periods.append(pair)
+        if pair and pair not in periods:
+            periods.append(pair)
 
     if len(periods) < 4:
         raise RuntimeError(
@@ -380,9 +399,7 @@ def get_periods_and_groups(ticker):
             continue
 
         if raw.lower() in {
-            "select",
-            "seciniz",
-            "seçiniz",
+            "select", "seciniz", "seçiniz"
         }:
             continue
 
@@ -413,6 +430,37 @@ def get_periods_and_groups(ticker):
     return periods[:4], groups
 
 
+def unpack_api_rows(payload):
+    if isinstance(payload, list):
+        return payload
+
+    if not isinstance(payload, dict):
+        return None
+
+    rows = payload.get("value")
+
+    if rows is None:
+        rows = payload.get("Value")
+
+    if rows is None:
+        rows = payload.get("d")
+
+    if isinstance(rows, str):
+        try:
+            rows = json.loads(rows)
+        except Exception:
+            return None
+
+    if isinstance(rows, dict):
+        rows = (
+            rows.get("value")
+            or rows.get("Value")
+            or rows.get("data")
+        )
+
+    return rows if isinstance(rows, list) else None
+
+
 def fetch_rows(ticker, periods, group):
     params = {
         "companyCode": ticker,
@@ -434,19 +482,14 @@ def fetch_rows(ticker, periods, group):
 
     try:
         payload = response.json()
-
     except Exception as exc:
         raise RuntimeError(
             f"{ticker}: API JSON yaniti okunamadi: {exc}"
         )
 
-    rows = (
-        payload.get("value")
-        if isinstance(payload, dict)
-        else None
-    )
+    rows = unpack_api_rows(payload)
 
-    if not isinstance(rows, list) or not rows:
+    if not rows:
         detail = None
 
         if isinstance(payload, dict):
@@ -482,10 +525,6 @@ def fetch_rows(ticker, periods, group):
 
 
 def row_values(row):
-    """
-    Donem sutunlarinin konumunu korur.
-    Bos value1 yerine eski donem degeri kullanilmaz.
-    """
     if not isinstance(row, dict):
         return {
             "value1": None,
@@ -526,39 +565,44 @@ def find_metric(rows, field):
             name for name in names if name
         ]
 
-        matched_aliases = [
+        if not names:
+            continue
+
+        exact_aliases = [
+            alias
+            for alias in aliases
+            if alias in names
+        ]
+
+        partial_aliases = [
             alias
             for alias in aliases
             if any(
-                alias == name or alias in name
+                alias in name
                 for name in names
             )
         ]
 
-        if not matched_aliases:
+        if not partial_aliases:
             continue
 
-        values = row_values(row)
-        latest_value = values["value1"]
+        latest_value = row_values(row)["value1"]
 
         if latest_value is None:
             continue
 
-        exact_match = any(
-            alias == name
-            for alias in aliases
-            for name in names
-        )
-
-        best_alias_length = max(
-            (len(alias) for alias in matched_aliases),
-            default=0,
-        )
-
         matches.append({
             "value": latest_value,
-            "exact": exact_match,
-            "alias_length": best_alias_length,
+            "exact": bool(exact_aliases),
+            "alias_length": max(
+                len(alias)
+                for alias in partial_aliases
+            ),
+            "name_length": min(
+                len(name)
+                for name in names
+                if any(alias in name for alias in partial_aliases)
+            ),
         })
 
     if not matches:
@@ -568,6 +612,7 @@ def find_metric(rows, field):
         key=lambda item: (
             item["exact"],
             item["alias_length"],
+            -item["name_length"],
         ),
         reverse=True,
     )
@@ -581,12 +626,22 @@ def build_record(ticker, periods, group, rows):
         for field in FIELD_ALIASES
     }
 
+    # Capex nakit akis tablosunda genellikle negatif yazilir.
+    # FCF hesabinda kullanilabilmesi icin pozitif harcama tutari tutulur.
+    if result.get("capex") is not None:
+        result["capex"] = abs(result["capex"])
+
     net_income = result.get("net_income")
     capital = result.get("paid_in_capital")
     equity = result.get("equity")
+    cash = result.get("cash")
+    short_debt = result.get("short_term_debt")
+    long_debt = result.get("long_term_debt")
+    operating_cash_flow = result.get("operating_cash_flow")
+    capex = result.get("capex")
 
-    # Gercek raporlanmis HBK olmadigi icin eps bos birakilir.
-    # Tahmini HBK ayri alanda tutulur.
+    # Raporlanmis hisse basi kazanc API'den dogrudan alinmadigi icin
+    # eps bos tutulur. Sermayeye bolunen kar yalnizca tahmindir.
     result["eps"] = None
     result["eps_is_approximate"] = True
 
@@ -610,15 +665,64 @@ def build_record(ticker, periods, group, rows):
         else None
     )
 
+    result["total_debt"] = (
+        short_debt + long_debt
+        if short_debt is not None and long_debt is not None
+        else None
+    )
+
+    result["net_debt"] = (
+        result["total_debt"] - cash
+        if (
+            result["total_debt"] is not None
+            and cash is not None
+        )
+        else None
+    )
+
+    result["net_debt_to_equity"] = (
+        result["net_debt"] / equity
+        if (
+            result["net_debt"] is not None
+            and equity is not None
+            and equity > 0
+        )
+        else None
+    )
+
+    result["cash_to_debt"] = (
+        cash / result["total_debt"]
+        if (
+            cash is not None
+            and result["total_debt"] is not None
+            and result["total_debt"] > 0
+        )
+        else None
+    )
+
+    result["free_cash_flow"] = (
+        operating_cash_flow - capex
+        if (
+            operating_cash_flow is not None
+            and capex is not None
+        )
+        else None
+    )
+
     result["period"] = (
         f"{periods[0][0]}/{periods[0][1]}"
     )
-
     result["period_label"] = result["period"]
+    result["periods_requested"] = [
+        f"{year}/{period}"
+        for year, period in periods
+    ]
+
     result["financial_group"] = group
     result["source"] = SOURCE
     result["source_url"] = API_URL
     result["collected_at"] = now_text()
+    result["ticker"] = ticker
 
     result["missing_fields"] = [
         key
@@ -715,7 +819,6 @@ def collect_one(ticker):
             + " || ".join(errors)
         )
 
-    # En fazla zorunlu finansal alan sunan grup secilir.
     candidates.sort(
         key=lambda item: (
             item.get("quality_data_complete", False),
@@ -732,6 +835,9 @@ def collect_one(ticker):
         "En yuksek finansal veri kapsamina sahip grup secildi."
     )
 
+    if errors:
+        best["other_group_errors"] = errors[:10]
+
     return best
 
 
@@ -742,7 +848,6 @@ def preserve_previous(ticker, previous, error):
         return None
 
     preserved = dict(old)
-
     preserved["data_status"] = "STALE_PRESERVED"
     preserved["preserved_at"] = now_text()
     preserved["last_attempt_error"] = str(error)[:500]
@@ -781,24 +886,20 @@ def main():
         "--market",
         default=str(DEFAULT_MARKET),
     )
-
     parser.add_argument(
         "--output",
         default=str(DEFAULT_OUTPUT),
     )
-
     parser.add_argument(
         "--limit",
         type=int,
         default=0,
     )
-
     parser.add_argument(
         "--workers",
         type=int,
         default=DEFAULT_WORKERS,
     )
-
     parser.add_argument(
         "--checkpoint-every",
         type=int,
@@ -941,10 +1042,18 @@ def main():
         and companies[ticker].get("data_status") == "PARTIAL"
     )
 
+    stale_count = sum(
+        1
+        for ticker in tickers
+        if isinstance(companies.get(ticker), dict)
+        and companies[ticker].get("data_status") == "STALE_PRESERVED"
+    )
+
     complete = (
         completed == len(tickers)
         and failed == 0
         and partial_count == 0
+        and stale_count == 0
         and all(
             isinstance(companies.get(ticker), dict)
             and companies[ticker].get("data_status") == "OK"
