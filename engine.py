@@ -556,6 +556,7 @@ def market_multiples(market, fundamentals):
     return market_valuation_multiples(market, fundamentals)
 
 
+
 def valuation_motor(record, company, multiples=None):
     multiples = multiples or {}
 
@@ -572,6 +573,7 @@ def valuation_motor(record, company, multiples=None):
     status = "VERI_EKSIK"
     assumptions = []
     missing_inputs = []
+    estimated_eps = None
 
     if price is None or price <= 0:
         return {
@@ -585,6 +587,7 @@ def valuation_motor(record, company, multiples=None):
             "method": None,
             "assumptions": [],
             "missing_inputs": ["price"],
+            "estimated_eps": None,
         }
 
     if (
@@ -607,14 +610,16 @@ def valuation_motor(record, company, multiples=None):
         and num(multiples.get("sample_count")) is not None
         and num(multiples.get("sample_count")) >= 30
     ):
-        proxy_eps = (
+        estimated_eps = (
             get_number(company, "net_income")
             / get_number(company, "paid_in_capital")
         )
-        fair = proxy_eps * num(multiples.get("median_pe"))
+
+        fair = estimated_eps * num(multiples.get("median_pe"))
         method = "BIST_MEDYAN_FK_ILE_TAHMINI"
         confidence = "DUSUK"
         status = "HESAPLANDI_TAHMIN"
+
         assumptions = [
             "Raporlanmış HBK yerine net kâr / ödenmiş sermaye vekili kullanıldı.",
             "BIST geneli medyan F/K kullanıldı; sektör çarpanı değildir.",
@@ -663,10 +668,10 @@ def valuation_motor(record, company, multiples=None):
         "assumptions": assumptions,
         "reported_eps_source": eps_source,
         "reference_pe_source": pe_source,
+        "estimated_eps": estimated_eps,
         "missing_inputs": missing_inputs if fair is None else [],
         "market_median_pe_context": num(multiples.get("median_pe")),
     }
-
 
 
 def timing_motor(record):
