@@ -610,22 +610,17 @@ def valuation_motor(record, company, multiples=None):
         and num(multiples.get("sample_count")) is not None
         and num(multiples.get("sample_count")) >= 30
     ):
-        estimated_eps = (
-            get_number(company, "net_income")
-            / get_number(company, "paid_in_capital")
-        )
+ fair = estimated_eps * num(multiples.get("median_pe"))
+            method = "BIST_MEDYAN_FK_ILE_TAHMINI"
+            confidence = "DUSUK"
+            status = "HESAPLANDI_TAHMIN"
 
-        fair = estimated_eps * num(multiples.get("median_pe"))
-        method = "BIST_MEDYAN_FK_ILE_TAHMINI"
-        confidence = "DUSUK"
-        status = "HESAPLANDI_TAHMIN"
-
-        assumptions = [
-            "Raporlanmış HBK yerine net kâr / ödenmiş sermaye vekili kullanıldı.",
-            "BIST geneli medyan F/K kullanıldı; sektör çarpanı değildir.",
-            "Bu sonuç doğrulanmış gerçek değer değildir, düşük güvenli tahmindir.",
-        ]
-
+            assumptions = [
+                "Raporlanmış HBK yerine net kâr / ödenmiş sermaye vekili kullanıldı.",
+                "Net kâr / ödenmiş sermaye üzerinden hesaplanan HBK tahminidir; raporlanmış seyreltilmiş HBK değildir.",
+                "BIST geneli medyan F/K kullanıldı; sektör çarpanı değildir.",
+                "Bu sonuç doğrulanmış gerçek değer değildir, düşük güvenli tahmindir.",
+            ]
     else:
         if eps is None or eps <= 0:
             missing_inputs.append("Pozitif raporlanmış HBK")
