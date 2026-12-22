@@ -10,7 +10,7 @@ import statistics
 from datetime import datetime, timezone
 from pathlib import Path
 
-ENGINE_VERSION = "2.6.0"
+ENGINE_VERSION = "2.7.0"
 
 QUALITY_REQUIRED = (
     "net_income",
@@ -116,15 +116,42 @@ def ticker_of(record):
 
 
 def records_of(market):
+    """
+    Piyasa verisini liste veya sembol anahtarlı sözlükten okur.
+    """
     if isinstance(market, list):
-        return market
+        return [
+            item for item in market
+            if isinstance(item, dict)
+        ]
 
     if not isinstance(market, dict):
         return []
 
     for key in ("records", "stocks", "data"):
-        if isinstance(market.get(key), list):
-            return market[key]
+        data = market.get(key)
+
+        if isinstance(data, list):
+            return [
+                item for item in data
+                if isinstance(item, dict)
+            ]
+
+        if isinstance(data, dict):
+            result = []
+
+            for ticker, record in data.items():
+                if not isinstance(record, dict):
+                    continue
+
+                item = dict(record)
+
+                if not ticker_of(item):
+                    item["ticker"] = str(ticker)
+
+                result.append(item)
+
+            return result
 
     return []
 
@@ -134,10 +161,12 @@ def companies_of(fundamentals):
         return {}
 
     companies = fundamentals.get("companies")
+
     if isinstance(companies, dict):
         return companies
 
     records = fundamentals.get("records")
+
     if isinstance(records, dict):
         return records
 
@@ -171,8 +200,7 @@ def ratio(a, b):
 
 def normalize_volatility(value):
     """
-    Kaynak yüzde biçiminde 32.81 veya oran biçiminde 0.3281
-    gönderebilir. Çıktı her zaman oran biçimindedir.
+    Yüzde 32.81 veya oran 0.3281 biçimini oran biçimine dönüştürür.
     """
     value = num(value)
 
@@ -199,14 +227,11 @@ def freshness(record, market, moment):
         )
     )
 
+    # Yalnızca açıkça fiyat zamanı olarak tanımlanan piyasa alanı kullanılır.
+    # Genel generated_at veya updated_at fiyat zamanı kabul edilmez.
     if stamp is None:
         stamp = parse_time(
-            first(
-                market,
-                "quote_generated_at",
-                "generated_at",
-                "updated_at",
-            )
+            first(market, "quote_generated_at")
         )
 
     if age is None and stamp is not None:
@@ -308,16 +333,17 @@ def freshness(record, market, moment):
             "reason": "Seans sırasında fiyat güncel değil.",
         }
 
+    usable = age <= 4320
+
     return {
         "status": "SEANS_DISI_SON_FIYAT",
         "age_minutes": age,
         "usable_for_intraday_signal": False,
-        "usable_for_daily_signal": age <= 4320,
-        "usable_for_context": age <= 4320,
-        "signal_basis": "SON_FIYAT",
+        "usable_for_daily_signal": usable,
+        "usable_for_context": usable,
+        "signal_basis": "SON_FIYAT" if usable else None,
         "reason": "Seans dışı son fiyat; güncel işlem sinyali değildir.",
     }
-
 
 
 def quality_motor(company):
@@ -341,8 +367,17 @@ def quality_motor(company):
     cash = values["cash"]
     capital = values["paid_in_capital"]
 
-    roe = ratio(ni, equity) if equity is not None and equity > 0 else None
-    roa = ratio(ni, assets) if assets is not None and assets > 0 else None
+    roe = (
+        ratio(ni, equity)
+        if equity is not None and equity > 0
+        else None
+    )
+
+    roa = (
+        ratio(ni, assets)
+        if assets is not None and assets > 0
+        else None
+    )
 
     fcf = (
         ocf - abs(capex)
@@ -358,7 +393,9 @@ def quality_motor(company):
 
     net_debt_equity = (
         ratio(net_debt, equity)
-        if net_debt is not None and equity is not None and equity > 0
+        if net_debt is not None
+        and equity is not None
+        and equity > 0
         else None
     )
 
@@ -370,7 +407,9 @@ def quality_motor(company):
 
     book_value = (
         ratio(equity, capital)
-        if equity is not None and capital is not None and capital > 0
+        if equity is not None
+        and capital is not None
+        and capital > 0
         else None
     )
 
@@ -400,7 +439,10 @@ def quality_motor(company):
             "missing_fields": missing,
             "coverage": round(coverage, 4),
             "available_weight": None,
-            "reasons": ["Özsermaye negatif veya sıfır."],
+            "component_scores": {},
+            "reasons": [
+                "Özsermaye negatif veya sıfır."
+            ],
         }
 
     if missing:
@@ -412,6 +454,7 @@ def quality_motor(company):
             "missing_fields": missing,
             "coverage": round(coverage, 4),
             "available_weight": None,
+            "component_scores": {},
             "reasons": [
                 "Zorunlu finansal alanlar eksik.",
                 "Eksik veriler tamamlanmadan kalite puanı üretilmedi.",
@@ -451,14 +494,16 @@ def quality_motor(company):
 
     profit_score = 15 if ni > 0 else 0
 
-    score = (
-        roe_score
-        + roa_score
-        + fcf_score
-        + cash_score
-        + debt_score
-        + profit_score
-    )
+    component_scores = {
+        "roe": roe_score,
+        "roa": roa_score,
+        "free_cash_flow": fcf_score,
+        "cash_conversion": cash_score,
+        "debt": debt_score,
+        "profitability": profit_score,
+    }
+
+    score = sum(component_scores.values())
 
     reasons = []
 
@@ -478,37 +523,24 @@ def quality_motor(company):
 
     if net_debt_equity > 1.5:
         reasons.append("Net borç yüksek")
-def records_of(market):
-    if isinstance(market, list):
-        return market
 
-    if not isinstance(market, dict):
-        return []
+    if not reasons:
+        reasons.append("Temel finansal göstergeler olumlu.")
 
-    for key in ("records", "stocks", "data"):
-        data = market.get(key)
-
-        if isinstance(data, list):
-            return data
-
-        if isinstance(data, dict):
-            result = []
-
-            for ticker, record in data.items():
-                if not isinstance(record, dict):
-                    continue
-
-                item = dict(record)
-
-                if not ticker_of(item):
-                    item["ticker"] = str(ticker)
-
-                result.append(item)
-
-            return result
-
-    return []
-
+    # KRİTİK DÜZELTME:
+    # Önceki dosyada bu return eksikti. Tam veri bulunduğunda
+    # kalite motoru artık hesaplanan puanı geri döndürür.
+    return {
+        "status": "HESAPLANDI",
+        "score": round(clamp(score), 2),
+        "metrics": metrics,
+        **metrics,
+        "missing_fields": [],
+        "coverage": round(coverage, 4),
+        "available_weight": 100,
+        "component_scores": component_scores,
+        "reasons": reasons,
+    }
 
 
 def market_valuation_multiples(market, fundamentals):
@@ -530,9 +562,12 @@ def market_valuation_multiples(market, fundamentals):
         ):
             continue
 
-        # Ödenmiş sermaye nominal pay sayısına vekil olarak kullanılır.
-        # Bu değer raporlanmış HBK değildir.
+        # Net kâr / ödenmiş sermaye raporlanmış HBK değildir.
         eps_proxy = ni / capital
+
+        if eps_proxy <= 0:
+            continue
+
         pe = price / eps_proxy
 
         if 1 <= pe <= 50:
@@ -562,7 +597,7 @@ def market_valuation_multiples(market, fundamentals):
         "warning": (
             "Sektör medyanı değildir. "
             "HBK yerine net kâr/ödenmiş sermaye vekili kullanılır. "
-            "Tek başına gerçek değer hesabında kullanılmaz."
+            "Tek başına doğrulanmış gerçek değer değildir."
         ),
     }
 
@@ -571,16 +606,37 @@ def market_multiples(market, fundamentals):
     return market_valuation_multiples(market, fundamentals)
 
 
-
 def valuation_motor(record, company, multiples=None):
     multiples = multiples or {}
 
     price = get_number(record, "price", "last", "close")
-    eps = get_number(company, "reported_eps", "eps", "earnings_per_share", "ttm_eps")
-    eps_source = first(company, "reported_eps_source", "eps_source")
 
-    reference_pe = get_number(company, "reference_pe", "sector_pe", "target_pe")
-    pe_source = first(company, "reference_pe_source", "sector_pe_source")
+    eps = get_number(
+        company,
+        "reported_eps",
+        "eps",
+        "earnings_per_share",
+        "ttm_eps",
+    )
+
+    eps_source = first(
+        company,
+        "reported_eps_source",
+        "eps_source",
+    )
+
+    reference_pe = get_number(
+        company,
+        "reference_pe",
+        "sector_pe",
+        "target_pe",
+    )
+
+    pe_source = first(
+        company,
+        "reference_pe_source",
+        "sector_pe_source",
+    )
 
     fair = None
     method = None
@@ -606,13 +662,18 @@ def valuation_motor(record, company, multiples=None):
         }
 
     if (
-        eps is not None and eps > 0 and eps_source
-        and reference_pe is not None and reference_pe > 0 and pe_source
+        eps is not None
+        and eps > 0
+        and eps_source
+        and reference_pe is not None
+        and reference_pe > 0
+        and pe_source
     ):
         fair = eps * reference_pe
         method = "KAYNAKLI_HBK_X_REFERANS_FK"
         confidence = "ORTA"
         status = "HESAPLANDI_DOGRULANMIS_GIRDILER"
+
     elif (
         get_number(company, "net_income") is not None
         and get_number(company, "net_income") > 0
@@ -636,28 +697,40 @@ def valuation_motor(record, company, multiples=None):
 
         assumptions = [
             "Raporlanmış HBK yerine net kâr / ödenmiş sermaye vekili kullanıldı.",
-            "Net kâr / ödenmiş sermaye üzerinden hesaplanan HBK tahminidir; raporlanmış seyreltilmiş HBK değildir.",
+            "Bu değer raporlanmış seyreltilmiş HBK değildir.",
             "BIST geneli medyan F/K kullanıldı; sektör çarpanı değildir.",
             "Bu sonuç doğrulanmış gerçek değer değildir, düşük güvenli tahmindir.",
         ]
+
     else:
         if eps is None or eps <= 0:
             missing_inputs.append("Pozitif raporlanmış HBK")
+
         if not eps_source:
             missing_inputs.append("HBK kaynak bilgisi")
+
         if reference_pe is None or reference_pe <= 0:
             missing_inputs.append("Kaynaklı referans F/K")
+
         if not pe_source:
             missing_inputs.append("Referans F/K kaynak bilgisi")
-    
+
+        if (
+            get_number(company, "net_income") is None
+            or get_number(company, "paid_in_capital") is None
+        ):
+            missing_inputs.append("Net kâr veya ödenmiş sermaye")
+
     upside = (
         (fair / price - 1) * 100
-        if fair is not None and fair > 0 else None
+        if fair is not None and fair > 0
+        else None
     )
 
     discount = (
         (fair - price) / price * 100
-        if fair is not None and fair > 0 else None
+        if fair is not None and fair > 0
+        else None
     )
 
     label = (
@@ -684,7 +757,9 @@ def valuation_motor(record, company, multiples=None):
         "reference_pe_source": pe_source,
         "estimated_eps": estimated_eps,
         "missing_inputs": missing_inputs if fair is None else [],
-        "market_median_pe_context": num(multiples.get("median_pe")),
+        "market_median_pe_context": num(
+            multiples.get("median_pe")
+        ),
     }
 
 
@@ -692,6 +767,7 @@ def timing_motor(record):
     rsi = get_number(record, "rsi", "RSI")
     macd = get_number(record, "macd", "MACD")
     signal = get_number(record, "macd_signal", "signal")
+
     histogram = get_number(
         record,
         "macd_histogram",
@@ -702,6 +778,7 @@ def timing_motor(record):
     ma20 = get_number(record, "ma20", "sma20", "MA20")
     ma50 = get_number(record, "ma50", "sma50", "MA50")
     ma200 = get_number(record, "ma200", "sma200", "MA200")
+
     price = get_number(record, "price", "last", "close")
 
     parts = []
@@ -723,12 +800,16 @@ def timing_motor(record):
 
     if macd is not None and signal is not None:
         parts.append(20 if macd > signal else 5)
+
         reasons.append(
-            "MACD olumlu" if macd > signal else "MACD olumsuz"
+            "MACD olumlu"
+            if macd > signal
+            else "MACD olumsuz"
         )
 
     elif histogram is not None:
         parts.append(15 if histogram > 0 else 5)
+
         reasons.append(
             "MACD histogram pozitif"
             if histogram > 0
@@ -785,7 +866,9 @@ def risk_motor(record, company):
 
     atr_pct = (
         atr / price * 100
-        if atr is not None and price is not None and price > 0
+        if atr is not None
+        and price is not None
+        and price > 0
         else None
     )
 
@@ -803,7 +886,6 @@ def risk_motor(record, company):
         else None
     )
 
-    # Başlangıç 50: eksik borç verisi otomatik 100 risk puanı üretmez.
     score = 50
     reasons = []
     available = 0
@@ -860,25 +942,45 @@ def risk_motor(record, company):
             reasons.append("Net nakit pozisyonu")
 
     else:
-        reasons.append("Net borç verisi eksik; borç riski puanlanamadı.")
+        reasons.append(
+            "Net borç verisi eksik; borç riski puanlanamadı."
+        )
 
-    if equity is not None:
-        available += 1
+    if equity is not None and equity <= 0:
+        score = min(score, 10)
+        reasons.append("Özsermaye negatif veya sıfır")
 
-        if equity <= 0:
-            score = min(score, 10)
-            reasons.append("Özsermaye negatif veya sıfır")
+        return {
+            "status": "SERMAYE_RISKI",
+            "score": round(clamp(score), 2),
+            "metrics": {
+                "atr_pct": atr_pct,
+                "annualized_volatility": volatility,
+                "annualized_volatility_pct": (
+                    volatility * 100
+                    if volatility is not None
+                    else None
+                ),
+                "drawdown_pct": drawdown,
+                "net_debt": net_debt,
+                "net_debt_equity": None,
+            },
+            "reasons": reasons,
+            "available_indicators": available,
+        }
 
     if available == 0:
         status = "VERI_EKSIK"
         final_score = None
         reasons.append("Risk hesaplaması için yeterli veri yok.")
+
     else:
         status = (
             "KISMI_VERI"
-            if net_debt_equity is None or available < 5
+            if net_debt_equity is None or available < 4
             else "HESAPLANDI"
         )
+
         final_score = round(clamp(score), 2)
 
     return {
@@ -995,13 +1097,12 @@ def analyze_one(record, company, market, multiples, ownership, moment):
     if fresh["status"] in {
         "ZAMAN_BILGISI_YOK",
         "ZAMAN_HATASI",
-        "ESKI_FIYAT",
         "GECIKMIS_SEANS_ICI",
     }:
         blockers.append("FIYAT_GUNCELLIGI_YETERSIZ")
 
-    # AKD/takas ve yabancı sahiplik eksikliği bloklayıcı değildir.
-    # Bu veriler yoksa yalnızca flow motoru VERI_YOK döndürür.
+    # Günlük kapanış verisi canlı AL sinyali oluşturamaz.
+    # AKD/takas ve yabancı sahiplik eksikliği diğer motorları durdurmaz.
 
     decision = "VERI_BEKLE"
 
@@ -1142,8 +1243,8 @@ def analyze(market, fundamentals, ownership=None, now=None, now_utc=None):
     counts = {
         "total": len(results),
         "analyzed": sum(
-            1 for x in results
-            if x.get("decision") != "VERI_BEKLE"
+            1 for item in results
+            if item.get("decision") != "VERI_BEKLE"
         ),
         "waiting": distribution.get("VERI_BEKLE", 0),
         "buy_candidates": distribution.get("AL_ADAYI", 0),
@@ -1176,6 +1277,7 @@ def analyze(market, fundamentals, ownership=None, now=None, now_utc=None):
             "ownership_data_blocks_other_motors": False,
             "valuation_requires_sourced_eps_and_pe": True,
             "volatility_internal_format": "ratio",
+            "generic_generated_at_is_quote_time": False,
         },
     }
 
