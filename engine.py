@@ -478,21 +478,36 @@ def quality_motor(company):
 
     if net_debt_equity > 1.5:
         reasons.append("Net borç yüksek")
+def records_of(market):
+    if isinstance(market, list):
+        return market
 
-    if ni <= 0:
-        reasons.append("Net kâr negatif veya sıfır")
+    if not isinstance(market, dict):
+        return []
 
-    return {
-        "status": "HESAPLANDI",
-        "score": round(clamp(score), 2),
-        "metrics": metrics,
-        **metrics,
-        "missing_fields": [],
-        "coverage": 1.0,
-        "available_weight": 100,
-        "reasons": reasons,
-    }
+    for key in ("records", "stocks", "data"):
+        data = market.get(key)
 
+        if isinstance(data, list):
+            return data
+
+        if isinstance(data, dict):
+            result = []
+
+            for ticker, record in data.items():
+                if not isinstance(record, dict):
+                    continue
+
+                item = dict(record)
+
+                if not ticker_of(item):
+                    item["ticker"] = str(ticker)
+
+                result.append(item)
+
+            return result
+
+    return []
 
 
 
