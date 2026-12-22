@@ -1,5 +1,9 @@
+
 #!/usr/bin/env python3
-# KAP finansal veri toplayici
+# -*- coding: utf-8 -*-
+
+"""BIST PRO - KAP finansal veri toplayici."""
+
 import argparse
 import json
 import re
@@ -11,6 +15,7 @@ from urllib.parse import quote
 import requests
 from bs4 import BeautifulSoup
 
+
 BASE = "https://www.kap.org.tr"
 COMPANY_URL = f"{BASE}/tr/api/company/items/IGS/A"
 BY_CRITERIA_URL = f"{BASE}/tr/api/disclosure/members/byCriteria"
@@ -21,43 +26,75 @@ HEADERS = {
     "Content-Type": "application/json",
 }
 
+
 LABELS = {
     "net_income": [
         "Dönem Net Karı (Zararı)",
         "Dönem Net Karı",
         "Net Dönem Karı",
+        "Ana Ortaklık Payları Dönem Karı",
+        "Ana Ortaklığa Ait Net Dönem Karı",
     ],
-    "equity": ["Özkaynaklar", "Toplam Özkaynaklar"],
-    "total_assets": ["Toplam Varlıklar", "Toplam Aktifler"],
-    "cash": ["Nakit ve Nakit Benzerleri"],
+    "equity": [
+        "Özkaynaklar",
+        "Toplam Özkaynaklar",
+        "Ana Ortaklığa Ait Özkaynaklar",
+    ],
+    "total_assets": [
+        "Toplam Varlıklar",
+        "Toplam Aktifler",
+        "Varlıklar Toplamı",
+    ],
+    "cash": [
+        "Nakit ve Nakit Benzerleri",
+        "Nakit ve Nakit Benzerleri Toplamı",
+    ],
     "operating_cash_flow": [
         "İşletme Faaliyetlerinden Nakit Akışları",
+        "İşletme Faaliyetlerinden Kaynaklanan Net Nakit",
+        "İşletme Faaliyetlerinden Sağlanan Nakit Akışları",
     ],
     "capex": [
         "Maddi ve Maddi Olmayan Duran Varlıkların Alımından Kaynaklanan Nakit Çıkışları",
+        "Maddi Duran Varlık Alımlarından Kaynaklanan Nakit Çıkışları",
+        "Maddi ve Maddi Olmayan Duran Varlık Alımları",
     ],
     "short_term_debt": [
         "Kısa Vadeli Borçlanmalar",
         "Kısa Vadeli Finansal Borçlar",
+        "Kısa Vadeli Krediler",
     ],
     "long_term_debt": [
         "Uzun Vadeli Borçlanmalar",
         "Uzun Vadeli Finansal Borçlar",
+        "Uzun Vadeli Krediler",
+    ],
+    "paid_in_capital": [
+        "Ödenmiş Sermaye",
+        "Sermaye",
     ],
 }
 
 
 def norm(value):
-    value = (value or "").replace("\xa0", " ")
-    return re.sub(r"\s+", " ", value).strip().casefold()
+    value = str(value or "").replace("\xa0", " ")
+    value = re.sub(r"\s+", " ", value)
+    return value.strip().casefold()
 
 
 def number_tr(value):
-    value = (value or "").strip()
+    value = str(value or "").strip()
     value = value.replace(" ", "").replace("\xa0", "")
 
-    if not value or value in {"-", "—", "–"}:
+    if not value or value in {"-", "—", "–", ""}:
         return None
+
+    # Parantez içindeki değerler negatif olabilir.
+    negative = value.startswith("(") and value.endswith(")")
+    if negative:
+        value = value[1:-1]
+
+    value = value.replace("%", "")
 
     if "," in value:
         value = value.replace(".", "").replace(",", ".")
@@ -65,8 +102,9 @@ def number_tr(value):
         value = value.replace(".", "")
 
     try:
-        return float(value)
-    except ValueError:
+        result = float(value)
+        return -abs(result) if negative else result
+    except (ValueError, TypeError):
         return None
 
 
@@ -77,7 +115,9 @@ def get_json(session, url, payload=None):
                 response = session.get(url, timeout=35)
             else:
                 response = session.post(
-                    url, json=payload, timeout=35
+                    url,
+                    json=payload,
+                    timeout=35,
                 )
 
             response.raise_for_status()
@@ -86,18 +126,38 @@ def get_json(session, url, payload=None):
         except Exception:
             if attempt == 2:
                 raise
-            time.sleep(2 * (attempt + 1))def get_companies(session):
+            time.sleep(2 * (attempt + 1))
+
+    raise RuntimeError("KAP API isteği başarısız.")
+
+
+def get_companies(session):
     data = get_json(session, COMPANY_URL)
 
     if isinstance(data, list):
         items = data
+    elif isinstance(data, dict):
+        items = (
+            data.get("items")
+            or data.get("data")
+            or data.get("companies")
+            or []
+        )
     else:
-        items = data.get("items", data.get("data", []))
+        items = []
 
     companies = {}
 
     for item in items:
-        code = str(item.get("stockCode") or "").strip().upper()
+        if not isinstance(item, dict):
+            continue
+
+        code = str(
+            item.get("stockCode")
+            or item.get("stockCodes")
+            or ""
+        ).strip().upper()
+
         oid = item.get("mkkMemberOid")
 
         if code and oid:
@@ -120,7 +180,11 @@ def find_disclosure(session, oid):
         "ruleType": "all",
     }
 
-    data = get_json(session, BY_CRITERIA_URL, payload)
+    data = get_json(
+        session,
+        BY_CRITERIA_URL,
+        payload,
+    )
 
     if isinstance(data, dict):
         rows = (
@@ -136,7 +200,10 @@ def find_disclosure(session, oid):
     if not isinstance(rows, list):
         return None
 
-    rows = [row for row in rows if isinstance(row, dict)]
+    rows = [
+        row for row in rows
+        if isinstance(row, dict)
+    ]
 
     if not rows:
         return None
@@ -155,23 +222,21 @@ def find_disclosure(session, oid):
 
 
 def disclosure_id(row):
-    if not row:
+    if not isinstance(row, dict):
         return None
 
-    for key in ("disclosureIndex", "disclosureId", "id"):
+    for key in (
+        "disclosureIndex",
+        "disclosureId",
+        "id",
+    ):
         if row.get(key) is not None:
             return str(row[key])
 
     return None
 
 
-def parse_report(session, index):
-    url = f"{BASE}/tr/Bildirim/{quote(str(index))}"
-
-    response = session.get(url, timeout=35)
-    response.raise_for_status()
-
-    soup = BeautifulSoup(response.text, "html.parser")
+def extract_table_rows(soup):
     rows = {}
 
     for tr in soup.select("tr"):
@@ -180,38 +245,104 @@ def parse_report(session, index):
             for cell in tr.select("th, td")
         ]
 
-        if len(cells) >= 2:
-            label = norm(cells[0])
-            value = number_tr(cells[1])
+        if len(cells) < 2:
+            continue
 
-            if label and value is not None:
-                rows[label] = value
+        label = norm(cells[0])
 
-    facts = {key: None for key in LABELS}
+        if not label:
+            continue
+
+        values = []
+
+        for cell in cells[1:]:
+            value = number_tr(cell)
+            if value is not None:
+                values.append(value)
+
+        if values:
+            rows[label] = values
+
+    return rows
+
+
+def find_value(rows, candidates):
+    normalized_candidates = [
+        norm(candidate)
+        for candidate in candidates
+    ]
+
+    for candidate in normalized_candidates:
+        # Önce tam eşleşme.
+        for label, values in rows.items():
+            if label == candidate and values:
+                return values[0], label
+
+    for candidate in normalized_candidates:
+        # Sonra kontrollü içerik eşleşmesi.
+        matches = []
+
+        for label, values in rows.items():
+            if not values:
+                continue
+
+            if candidate in label or label in candidate:
+                matches.append((label, values))
+
+        if len(matches) == 1:
+            label, values = matches[0]
+            return values[0], label
+
+    return None, None
+
+
+def parse_report(session, index):
+    url = f"{BASE}/tr/Bildirim/{quote(str(index))}"
+
+    response = session.get(
+        url,
+        timeout=35,
+    )
+    response.raise_for_status()
+
+    soup = BeautifulSoup(
+        response.text,
+        "html.parser",
+    )
+
+    rows = extract_table_rows(soup)
+
+    facts = {
+        key: None
+        for key in LABELS
+    }
+
     raw_labels = {}
 
     for field, candidates in LABELS.items():
-        for candidate in candidates:
-            target = norm(candidate)
+        value, matched_label = find_value(
+            rows,
+            candidates,
+        )
 
-            match = next(
-                (
-                    value
-                    for label, value in rows.items()
-                    if target in label or label in target
-                ),
-                None,
-            )
+        facts[field] = value
 
-            if match is not None:
-                facts[field] = match
-                raw_labels[field] = candidate
-                break
+        if matched_label:
+            raw_labels[field] = matched_label
 
-    # Kısmi dönemden EPS uydurulmaz.
+    # KAP tablosunda doğrulanmış HBK bulunmadan
+    # EPS/HBK üretilmez.
     facts["eps"] = None
+    facts["eps_source"] = None
 
-    return facts, raw_labels, urldef main():
+    # Serbest nakit akışı motor tarafından
+    # faaliyet nakdi - yatırım harcaması şeklinde hesaplanır.
+    facts["free_cash_flow"] = None
+
+    return facts, raw_labels, url
+
+
+def main():
     parser = argparse.ArgumentParser()
 
     parser.add_argument(
@@ -229,14 +360,24 @@ def parse_report(session, index):
     market_path = Path(args.market)
     output_path = Path(args.output)
 
+    if not market_path.exists():
+        raise FileNotFoundError(
+            f"Market dosyası bulunamadı: {market_path}"
+        )
+
     market = json.loads(
         market_path.read_text(encoding="utf-8")
     )
 
-    records = market.get("records", market.get("data", {}))
+    records = market.get(
+        "records",
+        market.get("data", {}),
+    )
 
     if not isinstance(records, dict):
-        raise RuntimeError("Market verisi beklenen formatta değil.")
+        raise RuntimeError(
+            "Market verisi beklenen formatta değil."
+        )
 
     tickers = list(records.keys())
 
@@ -254,22 +395,44 @@ def parse_report(session, index):
     errors = {}
 
     for i, ticker in enumerate(tickers, 1):
-        code = ticker.replace(".IS", "").upper()
+        code = (
+            str(ticker)
+            .replace(".IS", "")
+            .upper()
+        )
+
         oid = companies.get(code)
 
         if not oid:
-            errors[code] = "KAP şirket kodu bulunamadı"
+            errors[code] = (
+                "KAP şirket kodu bulunamadı"
+            )
             continue
 
         try:
-            row = find_disclosure(session, oid)
+            row = find_disclosure(
+                session,
+                oid,
+            )
+
             index = disclosure_id(row)
 
             if not index:
-                errors[code] = "Finansal rapor bulunamadı"
+                errors[code] = (
+                    "Finansal rapor bulunamadı"
+                )
                 continue
 
-            facts, labels, url = parse_report(session, index)
+            facts, labels, url = parse_report(
+                session,
+                index,
+            )
+
+            missing = [
+                key
+                for key in LABELS
+                if facts.get(key) is None
+            ]
 
             facts.update({
                 "source": "KAP public disclosure page",
@@ -280,12 +443,16 @@ def parse_report(session, index):
                     or row.get("disclosureDate")
                     or row.get("date")
                 ),
-                "period": row.get("period") or row.get("year"),
-                "data_quality": (
-                    "PARTIAL"
-                    if any(facts[k] is None for k in LABELS)
-                    else "PARSED"
+                "period": (
+                    row.get("period")
+                    or row.get("year")
                 ),
+                "data_quality": (
+                    "PARSED"
+                    if not missing
+                    else "PARTIAL"
+                ),
+                "missing_fields": missing,
                 "raw_labels": labels,
             })
 
@@ -315,7 +482,9 @@ def parse_report(session, index):
     )
 
     payload = {
-        "as_of": datetime.now(timezone.utc).isoformat(),
+        "as_of": datetime.now(
+            timezone.utc
+        ).isoformat(),
         "source": "KAP public disclosure pages",
         "companies": result,
         "errors": errors,
@@ -331,7 +500,11 @@ def parse_report(session, index):
     )
 
     temp.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2),
+        json.dumps(
+            payload,
+            ensure_ascii=False,
+            indent=2,
+        ),
         encoding="utf-8",
     )
 
