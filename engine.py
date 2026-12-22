@@ -598,7 +598,6 @@ def valuation_motor(record, company, multiples=None):
         method = "KAYNAKLI_HBK_X_REFERANS_FK"
         confidence = "ORTA"
         status = "HESAPLANDI_DOGRULANMIS_GIRDILER"
-
     elif (
         get_number(company, "net_income") is not None
         and get_number(company, "net_income") > 0
@@ -610,17 +609,16 @@ def valuation_motor(record, company, multiples=None):
         and num(multiples.get("sample_count")) is not None
         and num(multiples.get("sample_count")) >= 30
     ):
- fair = estimated_eps * num(multiples.get("median_pe"))
-            method = "BIST_MEDYAN_FK_ILE_TAHMINI"
-            confidence = "DUSUK"
-            status = "HESAPLANDI_TAHMIN"
-
-            assumptions = [
-                "Raporlanmış HBK yerine net kâr / ödenmiş sermaye vekili kullanıldı.",
-                "Net kâr / ödenmiş sermaye üzerinden hesaplanan HBK tahminidir; raporlanmış seyreltilmiş HBK değildir.",
-                "BIST geneli medyan F/K kullanıldı; sektör çarpanı değildir.",
-                "Bu sonuç doğrulanmış gerçek değer değildir, düşük güvenli tahmindir.",
-            ]
+        fair = estimated_eps * num(multiples.get("median_pe"))
+        method = "BIST_MEDYAN_FK_ILE_TAHMINI"
+        confidence = "DUSUK"
+        status = "HESAPLANDI_TAHMIN"
+        assumptions = [
+            "Raporlanmış HBK yerine net kâr / ödenmiş sermaye vekili kullanıldı.",
+            "Net kâr / ödenmiş sermaye üzerinden hesaplanan HBK tahminidir; raporlanmış seyreltilmiş HBK değildir.",
+            "BIST geneli medyan F/K kullanıldı; sektör çarpanı değildir.",
+            "Bu sonuç doğrulanmış gerçek değer değildir, düşük güvenli tahmindir.",
+        ]
     else:
         if eps is None or eps <= 0:
             missing_inputs.append("Pozitif raporlanmış HBK")
@@ -630,7 +628,7 @@ def valuation_motor(record, company, multiples=None):
             missing_inputs.append("Kaynaklı referans F/K")
         if not pe_source:
             missing_inputs.append("Referans F/K kaynak bilgisi")
-
+    
     upside = (
         (fair / price - 1) * 100
         if fair is not None and fair > 0 else None
