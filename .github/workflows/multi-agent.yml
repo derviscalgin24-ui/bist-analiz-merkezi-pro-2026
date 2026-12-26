@@ -1,0 +1,110 @@
+name: BIST Çoklu Yapay Zeka Ajanları
+
+on:
+  workflow_dispatch:
+
+  workflow_run:
+    workflows:
+      - "BIST Günlük Piyasa Verileri ve PRO Analizi"
+    types:
+      - completed
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bist-multi-agent
+  cancel-in-progress: false
+
+jobs:
+  multi-agent-analysis:
+    name: Çoklu Ajan Analizi
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
+
+    steps:
+      - name: Projeyi indir
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Python kurulumu
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Veri dosyalarını kontrol et
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          files = [
+              "multi_agent.py",
+              "data/market.json",
+              "data/analysis.json",
+              "data/fundamentals.json",
+          ]
+
+          for file in files:
+              path = Path(file)
+
+              if path.exists():
+                  print(f"OK: {file}")
+              else:
+                  print(f"EKSİK: {file}")
+
+          if not Path("multi_agent.py").exists():
+              raise SystemExit(
+                  "multi_agent.py bulunamadı"
+              )
+          PY
+
+      - name: Çoklu ajan sistemini çalıştır
+        run: python multi_agent.py
+
+      - name: Üretilen sonucu kontrol et
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("data/agents.json")
+
+          if not path.exists():
+              raise SystemExit(
+                  "data/agents.json oluşturulamadı"
+              )
+
+          with path.open(
+              "r",
+              encoding="utf-8"
+          ) as file:
+              data = json.load(file)
+
+          print("JSON geçerli")
+          print(f"Dosya boyutu: {path.stat().st_size} byte")
+          print(f"Ana yapı: {type(data).__name__}")
+          PY
+
+      - name: Sonuçları GitHub'a kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/agents.json
+
+          if git diff --cached --quiet; then
+              echo "Kaydedilecek yeni değişiklik yok."
+              exit 0
+          fi
+
+          git commit -m "Çoklu ajan analiz sonuçları güncellendi"
+
+          BRANCH="${{ github.event.repository.default_branch }}"
+
+          git pull --rebase origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"
