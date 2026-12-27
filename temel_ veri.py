@@ -82,6 +82,13 @@ def periods_groups(t):
     return per[:4], grp
 
 
+def has(n, *w):
+    return all(x in n for x in w)
+
+
+DBG = {}
+
+
 def extract(rows):
     best, sec = {}, None
 
@@ -91,24 +98,28 @@ def extract(rows):
 
     for r in rows:
         n, e = norm(r.get("itemDescTr")), norm(r.get("itemDescEng"))
-        if n in ("kisavadeliyukumlulukler", "currentliabilities"): sec = "st"
-        elif n in ("uzunvadeliyukumlulukler", "noncurrentliabilities"): sec = "lt"
-        elif n in ("ozkaynaklar", "equity"): sec = "eq"
+        if (has(n, "kisavadeli", "yukumluluk") and len(n) < 40) or e in ("currentliabilities", "totalcurrentliabilities"): sec = "st"
+        elif (has(n, "uzunvadeli", "yukumluluk") and len(n) < 40) or e in ("noncurrentliabilities", "totalnoncurrentliabilities"): sec = "lt"
+        elif n in ("ozkaynaklar", "toplamozkaynaklar"): sec = "eq"
         v = num(r.get("value1"))
         if v is None:
             continue
-        if n in ("nakitvenakitbenzerleri",) or e == "cashandcashequivalents": put("cash", 0, v)
-        if n in ("toplamvarliklar", "toplamaktifler") or e == "totalassets": put("total_assets", 0, v)
+        if n.startswith("nakitvenakit") or e.startswith("cashandcash"): put("cash", 0, v)
+        if n in ("toplamvarliklar", "toplamaktifler", "varliklartoplami") or e == "totalassets": put("total_assets", 0, v)
         if n in ("ozkaynaklar", "toplamozkaynaklar") or e in ("totalequity", "totalshareholdersequity"): put("equity", 0, v)
         if n in ("odenmissermaye", "sermaye") or e == "paidincapital": put("paid_in_capital", 0, v)
         for i, a in enumerate(NI):
-            if n == a or e == a:
-                put("net_income", i, v)
+            if n == a or e == a: put("net_income", i, v)
+        if has(n, "donem", "kar") and not any(x in n for x in ("vergi", "oncesi", "dagitim", "azinlik", "kontrol", "ortaklik", "faaliyet", "diger", "kapsamli")):
+            put("net_income", 20, v)
         if n.startswith("isletmefaaliyetlerinden") or e.startswith("cashflowsfromoperating"): put("operating_cash_flow", 0, v)
+        elif has(n, "isletmefaaliyet", "nakit") or (has(n, "faaliyetlerden", "nakit", "akis") and not any(x in n for x in ("yatirim", "finansman"))): put("operating_cash_flow", 5, v)
         if "duranvarlik" in n and "alim" in n:
             put("capex", 0 if ("maddi" in n and "olmayan" not in n) else 1, abs(v))
-        if n == "finansalborclar" and sec == "st" or n.startswith("kisavadelifinansalborc"): put("short_term_debt", 0, v)
-        if n == "finansalborclar" and sec == "lt" or n.startswith("uzunvadelifinansalborc"): put("long_term_debt", 0, v)
+        if "finansalborc" in n or "borclanma" in n:
+            exact = n in ("finansalborclar", "kisavadelifinansalborclar", "uzunvadelifinansalborclar")
+            if sec == "st" or n.startswith("kisavadeli"): put("short_term_debt", 0 if exact else 3, v)
+            if sec == "lt" or n.startswith("uzunvadeli"): put("long_term_debt", 0 if exact else 3, v)
     return {k: best[k][1] if k in best else None for k in FIELDS}
 
 
@@ -124,6 +135,7 @@ def collect(t):
             if not isinstance(rows, list) or not rows:
                 raise RuntimeError("boş")
             x = extract(rows)
+            x["_rows"] = rows
             zero = []
             if x["total_assets"] is not None:  # satır hiç yoksa borç yok say, işaretle
                 for k in ("short_term_debt", "long_term_debt"):
@@ -131,6 +143,10 @@ def collect(t):
                         x[k] = 0.0
                         zero.append(k)
             miss = [k for k in FIELDS if x[k] is None]
+            if miss:  # eşleşmeyen kalemler için teşhis: aday satır adları
+                kw = ("kar", "zarar", "nakit", "borc", "alim", "sermaye")
+                x["debug_rows"] = sorted({str(r.get("itemDescTr"))[:60] for r in rows
+                                          if any(k in norm(r.get("itemDescTr")) for k in kw)})[:25]
             x.update(period=f"{per[0][0]}/{per[0][1]}", period_months=int(per[0][1]), financial_group=g,
                      debt_assumed_zero=zero, missing_fields=miss, data_status="OK" if not miss else "PARTIAL",
                      source="Is Yatirim Mali Tablo API", collected_at=datetime.now(timezone.utc).isoformat())
@@ -139,7 +155,13 @@ def collect(t):
             errs.append(f"{g}: {str(e)[:80]}")
     if not cands:
         raise RuntimeError(" | ".join(errs))
-    return min(cands, key=lambda c: len(c["missing_fields"]))
+    bst = min(cands, key=lambda c: len(c["missing_fields"]))
+    rows = bst.pop("_rows", [])
+    for c in cands:
+        c.pop("_rows", None)
+    if len(DBG) < 2:
+        DBG[t] = (bst["financial_group"], [(r.get("itemCode"), r.get("itemDescTr"), r.get("value1")) for r in rows])
+    return bst
 
 
 def main():
@@ -165,18 +187,26 @@ def main():
                 if t in comp:
                     comp[t] = {**comp[t], "data_status": "STALE_PRESERVED"}
             if n % 50 == 0:
-                print(f"{n}/{len(ts)} | tamam {sum(1 for c in comp.values() if c.get('data_status') == 'OK')}", flush=True)
+                print(f"{n}/{len(ts)} | tam {sum(1 for c in comp.values() if c.get('data_status') == 'OK')} | kısmi {sum(1 for c in comp.values() if c.get('data_status') == 'PARTIAL')} | hata {len(errs)}", flush=True)
     ok = sum(1 for c in comp.values() if c.get("data_status") == "OK")
-    if ok < 30:
-        sys.exit(f"HATA: yalnızca {ok} şirketin bilançosu tam; dosya yazılmadı.")
+    got = sum(1 for c in comp.values() if c.get("data_status") in ("OK", "PARTIAL"))
+    eks = {k: sum(1 for c in comp.values() if c.get(k) is None) for k in FIELDS}
+    print("EKSİK ALAN SAYILARI:", eks)
+    kw = ("kar", "borc", "nakit", "sermaye", "ozkaynak", "varlik", "faaliyet", "yukumluluk", "alim")
+    for t, (g, rr) in DBG.items():
+        print(f"--- ÖRNEK {t} grup={g} (anahtar kelimeli satırlar) ---")
+        for code, name, val in [x for x in rr if x[2] not in (None, "") and any(k in norm(x[1]) for k in kw)][:90]:
+            print(f"{code} | {name} | {val}")
+    if got < 30:
+        sys.exit(f"HATA: yalnızca {got} şirketin bilançosu okunabildi; dosya yazılmadı.")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     tmp = OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps({"as_of": datetime.now(timezone.utc).isoformat(), "source": "Is Yatirim Mali Tablo API",
                                "companies": comp, "errors": errs,
-                               "coverage": {"requested": len(ts), "complete": ok, "errors": len(errs)}},
+                               "coverage": {"requested": len(ts), "complete": ok, "partial": got - ok, "errors": len(errs)}},
                               ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     os.replace(tmp, OUT)
-    print(f"Bitti | istenen {len(ts)} | tam {ok} | hata {len(errs)}")
+    print(f"Bitti | istenen {len(ts)} | tam {ok} | kısmi {got - ok} | hata {len(errs)}")
 
 
 if __name__ == "__main__":
