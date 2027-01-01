@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""BIST analiz motoru 3.1: kalite, değerleme, zamanlama, risk, karar ve kural tabanlı yorum.
+"""BIST analiz motoru 3.2: kalite, değerleme, zamanlama, risk, karar ve kural tabanlı yorum.
 Okur: data/market.json, data/fundamentals.json  ->  Yazar: data/analysis.json
-3.1: TTM/yıllık akışları tekrar yıllandırmaz; finansal kuruluşlar (banka/sigorta) için ayrı kalite puanı;
-     bayram tatillerinde fiyat eskime eşiği 10 gün."""
+3.1: TTM/yıllık akışları tekrar yıllandırmaz; finansal kuruluşlar için ayrı kalite puanı; bayramda fiyat eskime eşiği 10 gün.
+3.2: Finansal kuruluş tespiti (bayrak + bilinen kod listesi + alan eksikliğinden tahmin); finans için ayrı F/K medyanı;
+     genel F/K medyanı finansları hariç tutar; aşırı yüksek değerleme eşiği 150%."""
 import calendar, json, math, statistics, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 D = Path(__file__).resolve().parent / "data"
-VERSION = "3.1"
+VERSION = "3.2"
 STALE_DAYS = 10
 MIN_PE_SAMPLE = 30
+MIN_PE_SAMPLE_FIN = 8
 MIN_TURNOVER_TL = 1_000_000
+UPSIDE_EXTREME = 150
+FIN_TICKERS = {"AKBNK", "GARAN", "ISCTR", "YKBNK", "HALKB", "VAKBN", "TSKB", "SKBNK", "ALBRK", "QNBTR", "ICBCT",
+               "KLNMA", "ANHYT", "ANSGR", "AGESA", "AKGRT", "TURSG", "RAYSG"}
 
 
 def num(x):
@@ -40,9 +45,11 @@ def jread(p):
         return {}
 
 
-def fin(c, events):
+def fin(c, events, ticker=None):
     """Bilançoyu 12 aylık akışa çevirir. Toplayıcı TTM/FY/ANNUALIZED verdiyse tekrar yıllandırmaz;
-    eski (kümülatif) dosyalar için 12/ay ile yıllandırır. Bilanço sonrası bedelsiz/bölünmeyle pay sayısını günceller."""
+    eski (kümülatif) dosyalar için 12/ay ile yıllandırır. Bilanço sonrası bedelsiz/bölünmeyle pay sayısını günceller.
+    Finansal kuruluş: is_financial bayrağı, bilinen kod listesi veya (nakit akışı+borç alanlarının tamamı yok ve
+    özkaynak/aktif var ise) tahmin."""
     try:
         y, m = (int(x) for x in str(c.get("period", "")).split("/"))
         assert 1 <= m <= 12
@@ -58,9 +65,13 @@ def fin(c, events):
             sf /= r
     cap = g("paid_in_capital")
     cap = cap * sf if cap else cap
-    return dict(ni=ni, ocf=ocf, cx=cx, eq=g("equity"), assets=g("total_assets"), sd=g("short_term_debt"),
-                ld=g("long_term_debt"), cash=g("cash"), cap=cap, months=m, zero=c.get("debt_assumed_zero") or [],
-                fin=bool(c.get("is_financial")), basis=c.get("flow_basis"))
+    sd, ld, cash, eq, assets = g("short_term_debt"), g("long_term_debt"), g("cash"), g("equity"), g("total_assets")
+    isfin = bool(c.get("is_financial")) or (ticker in FIN_TICKERS)
+    guess = False
+    if not isfin and all(v is None for v in (ocf, cx, sd, ld, cash)) and eq is not None and assets:
+        isfin, guess = True, True
+    return dict(ni=ni, ocf=ocf, cx=cx, eq=eq, assets=assets, sd=sd, ld=ld, cash=cash, cap=cap, months=m,
+                zero=c.get("debt_assumed_zero") or [], fin=isfin, guess=guess, basis=c.get("flow_basis"))
 
 
 def quality(F):
@@ -102,6 +113,8 @@ def quality(F):
         return {**base, "score": None, "reasons": ["Zorunlu finansal alanlar eksik"] + why}
     if F["fin"]:
         why.append("Finansal kuruluş: nakit akışı/borç ölçüleri kullanılmadı")
+        if F.get("guess"):
+            why.append("Sektör tahmini: nakit akışı ve borç alanları yok, finansal kuruluş varsayıldı")
     if F["zero"]:
         why.append("Borç satırı bulunamadı, 0 varsayıldı")
     return {**base, "score": clamp(sum(a for a, _ in comps) / sum(b for _, b in comps) * 100), "reasons": why}
@@ -179,7 +192,8 @@ def yorum(R):
              if q is not None else "Finansal kalite hesaplanamadı (bilanço verisi eksik).")
     if p["upside"] is not None:
         d = "ucuz" if p["upside"] >= 15 else "pahalı" if p["upside"] <= -15 else "makul"
-        t.append(f"Tahmini F/K değerlemesi BIST medyanına göre {d} ({p['upside']:+.0f}%); güven düşük, kesin hedef değildir.")
+        ref = "finans grubu" if p.get("fin") else "BIST"
+        t.append(f"Tahmini F/K değerlemesi {ref} medyanına göre {d} ({p['upside']:+.0f}%); güven düşük, kesin hedef değildir.")
     if p.get("pb") is not None:
         t.append(f"PD/DD {p['pb']:.2f}x" + (" (defter değerinin altında)." if p["pb"] < 1 else "."))
     if p["t"] is not None:
@@ -205,14 +219,15 @@ def main():
     pre = {}
     for r in recs:
         t = r["ticker"]
-        pre[t] = fin(comp.get(t), r.get("events")) if t in comp else None
-    pes = []
+        pre[t] = fin(comp.get(t), r.get("events"), t) if t in comp else None
+    pes, pes_fin = [], []
     for r in recs:
         F, p = pre[r["ticker"]], num(r.get("price"))
         if F and p and p > 0 and F["ni"] and F["ni"] > 0 and F["cap"] and F["cap"] > 0:
             pe = p / (F["ni"] / F["cap"])
-            if 1 <= pe <= 50: pes.append(pe)
+            if 1 <= pe <= 50: (pes_fin if F["fin"] else pes).append(pe)
     mpe = statistics.median(pes) if len(pes) >= MIN_PE_SAMPLE else None
+    mpe_fin = statistics.median(pes_fin) if len(pes_fin) >= MIN_PE_SAMPLE_FIN else None
     out = []
     for r in recs:
         t, F, p = r["ticker"], pre[r["ticker"]], num(r.get("price"))
@@ -229,16 +244,19 @@ def main():
             pass
         if q["score"] is None: bl.append("KALITE_VERISI_EKSIK")
         if tm["score"] is None: bl.append("TEKNIK_VERI_EKSIK")
+        isfin = bool(F and F["fin"])
+        ref = mpe_fin if isfin else mpe
         pe = fair = up = pb = None
         if F and p and p > 0 and F["cap"] and F["cap"] > 0:
             if F["eq"] and F["eq"] > 0: pb = p / (F["eq"] / F["cap"])
-            if F["ni"] and F["ni"] > 0 and mpe:
+            if F["ni"] and F["ni"] > 0 and ref:
                 eps = F["ni"] / F["cap"]; pe = p / eps
                 if pe >= 2:
-                    fair = eps * mpe; up = (fair / p - 1) * 100
+                    fair = eps * ref; up = (fair / p - 1) * 100
                 else:
                     wn.append("SUPHELI_KAR")
-        if up is not None and up > 300: wn.append("DEGERLEME_ASIRI_YUKSEK")
+        if up is not None and up > UPSIDE_EXTREME: wn.append("DEGERLEME_ASIRI_YUKSEK")
+        if F and F.get("guess"): wn.append("SEKTOR_TAHMINI")
         av = num(r.get("avg_volume20"))
         if av is not None and p and av * p < MIN_TURNOVER_TL: wn.append("DUSUK_LIKIDITE")
         if F and F["basis"] == "ANNUALIZED": wn.append("KISA_GECMIS_BILANCO")
@@ -252,7 +270,7 @@ def main():
             else: dec = "IZLE"
         R = dict(ticker=t, price=p, change_pct=num(r.get("change_pct")), decision=dec, score=score, q=qs, t=ts_, r=rs,
                  fair=fair, upside=up, pe=pe, pb=pb, roe=q.get("roe"), nde=q.get("nde"), conf="DUSUK" if fair else None,
-                 blockers=bl, warnings=sorted(wn + [x for x in w if x == "BOLUNME_DUZELTILDI"]),
+                 fin=isfin, blockers=bl, warnings=sorted(wn + [x for x in w if x == "BOLUNME_DUZELTILDI"]),
                  reasons=q["reasons"] + tm["reasons"] + rk["reasons"], period=(comp.get(t) or {}).get("period"))
         R["motors"] = motors(R, q, tm, rk)
         R["yorum"] = yorum(R)
@@ -262,9 +280,11 @@ def main():
     (D / "analysis.json").write_text(json.dumps({
         "engine_version": VERSION, "generated_at": now.isoformat(), "market_generated_at": mk.get("generated_at"),
         "fundamentals_as_of": fd.get("as_of"), "bist_median_pe": mpe, "pe_sample": len(pes),
+        "fin_median_pe": mpe_fin, "fin_pe_sample": len(pes_fin),
         "counts": {"total": len(out)}, "decision_distribution": dist, "records": out},
         ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
-    print("Motor", VERSION, "| hisse", len(out), "| medyan F/K", mpe and round(mpe, 2), "| örnek", len(pes), "|", dist)
+    print("Motor", VERSION, "| hisse", len(out), "| medyan F/K", mpe and round(mpe, 2), "| finans F/K", mpe_fin and round(mpe_fin, 2),
+          "| örnek", len(pes), "/", len(pes_fin), "|", dist)
 
 
 if __name__ == "__main__":
