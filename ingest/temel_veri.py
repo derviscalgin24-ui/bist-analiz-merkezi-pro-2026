@@ -102,8 +102,6 @@ def extract(rows, months):
             out[k] = None
         if "sermaye" not in desc.get("2OA", ""):
             out["paid_in_capital"] = None
-        if "ozkaynak" not in desc.get("2O", ""):
-            out["equity"] = None
     has_prior = (table.get("1BL") or table.get("2O") or [None, None])[1] not in (None, 0)
     bases = []
     for k, code in FLOW.items():
