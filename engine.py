@@ -6,13 +6,14 @@ Okur: data/market.json, data/fundamentals.json, data/analyst_targets.json  ->  Y
 3.2: Finansal kuruluş tespiti (bayrak + bilinen kod listesi + alan eksikliğinden tahmin); finans için ayrı F/K medyanı;
      genel F/K medyanı finansları hariç tutar; aşırı yüksek değerleme eşiği 150%.
 3.4: Analist hedef ortalaması ile çapraz kontrol (motor değeri hedefin 1,5 katını aşarsa AL_ADAYI verilmez);
-     nakit akışı zayıf şirkete AL_ADAYI verilmez."""
+     nakit akışı zayıf şirkete AL_ADAYI verilmez.
+3.5: Model "pahalı" derken analist hedefi fiyatın üzerindeyse SAT_INCELE verilmez (DEGER_ANALISTLE_CELISIYOR)."""
 import calendar, json, math, statistics, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 D = Path(__file__).resolve().parent / "data"
-VERSION = "3.4"
+VERSION = "3.5"
 STALE_DAYS = 10
 MIN_PE_SAMPLE = 30
 MIN_PE_SAMPLE_FIN = 8
@@ -238,6 +239,8 @@ def yorum(R):
         t.append("Uyarı: tahmini değer analist hedef ortalamasının 1,5 katından yüksek; F/K yöntemi bu hissede güvenilir olmayabilir.")
     if "NAKIT_AKISI_ZAYIF" in p["warnings"]:
         t.append("Uyarı: serbest nakit akışı negatif ve kârın nakde dönüşümü zayıf; alım adayı olarak işaretlenmedi.")
+    if "DEGER_ANALISTLE_CELISIYOR" in p["warnings"]:
+        t.append("Uyarı: model pahalı diyor ama analist hedef ortalaması fiyatın üzerinde; F/K yöntemi bu hissede güvenilir olmayabilir, SAT_INCELE verilmedi.")
     msg = {"AL_ADAYI": "Sonuç: inceleme listesinde öncelikli aday; işlem öncesi bilanço ve haberleri doğrula.",
            "IZLE": "Sonuç: izle; belirgin bir alım avantajı yok.",
            "SAT_INCELE": "Sonuç: değerleme açısından pahalı; mevcut pozisyon varsa gözden geçir.",
@@ -299,6 +302,7 @@ def main():
         if up is not None and up > UPSIDE_EXTREME: wn.append("DEGERLEME_ASIRI_YUKSEK")
         at = AT.get(t)
         if fair and at and fair > at * ANALYST_RATIO_MAX: wn.append("DEGER_ANALIST_HEDEFINDEN_YUKSEK")
+        if up is not None and up <= -25 and at and p and at > p: wn.append("DEGER_ANALISTLE_CELISIYOR")
         if not isfin and q.get("fcf") is not None and q["fcf"] <= 0 and q.get("cc") is not None and q["cc"] < .3:
             wn.append("NAKIT_AKISI_ZAYIF")
         if F and F.get("guess"): wn.append("SEKTOR_TAHMINI")
@@ -311,7 +315,7 @@ def main():
         if not bl:
             if qs < 30 or rs < 20: dec = "UZAK_DUR"
             elif up is not None and up >= 30 and qs >= 65 and ts_ >= 55 and rs >= 40 and not wn: dec = "AL_ADAYI"
-            elif up is not None and up <= -25: dec = "SAT_INCELE"
+            elif up is not None and up <= -25 and "DEGER_ANALISTLE_CELISIYOR" not in wn: dec = "SAT_INCELE"
             else: dec = "IZLE"
         R = dict(ticker=t, price=p, change_pct=num(r.get("change_pct")), decision=dec, score=score, q=qs, t=ts_, r=rs,
                  fair=fair, upside=up, pe=pe, pb=pb, roe=q.get("roe"), nde=q.get("nde"), conf="DUSUK" if fair else None,
@@ -333,7 +337,8 @@ def main():
           "| örnek", len(pes), "/", len(pes_fin), "|", dist)
     print("Analist hedefi okunan:", len(AT), "| eşleşen:", sum(1 for x in out if x["motors"]["valuation"].get("analyst_target")),
           "| analist uyarısı:", sum(1 for x in out if "DEGER_ANALIST_HEDEFINDEN_YUKSEK" in x["warnings"]),
-          "| nakit uyarısı:", sum(1 for x in out if "NAKIT_AKISI_ZAYIF" in x["warnings"]))
+          "| nakit uyarısı:", sum(1 for x in out if "NAKIT_AKISI_ZAYIF" in x["warnings"]),
+          "| çelişki uyarısı:", sum(1 for x in out if "DEGER_ANALISTLE_CELISIYOR" in x["warnings"]))
 
 
 if __name__ == "__main__":
