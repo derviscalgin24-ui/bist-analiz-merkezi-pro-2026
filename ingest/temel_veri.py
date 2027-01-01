@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Is Yatirim MaliTablo bilanco toplayici (itemCode tabanli, 12 aylik TTM).
-Cikti: data/fundamentals.json  (engine.py ile uyumlu)
-Kullanim: python ingest/temel_veri.py [--limit N] [--only THYAO,ASELS] [--workers 4]"""
+"""İş Yatırım MaliTablo bilanço toplayıcı (itemCode tabanlı, 12 aylık TTM).
+Çıktı: data/fundamentals.json  (engine.py 3.1 ile uyumlu)
+Kullanım: python ingest/temel_veri.py [--limit N] [--only THYAO,ASELS] [--workers 4]"""
 import argparse, json, math, os, re, sys, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta, timezone
@@ -22,8 +22,7 @@ FIN_REQUIRED = ("total_assets", "equity", "net_income")
 NAME_FALLBACK = {
     "total_assets": ("toplamvarliklar", "toplamaktifler"),
     "equity": ("toplamozkaynaklar", "ozkaynaklar", "anaortakligaaitozkaynaklar"),
-    "net_income": ("anaortaklikpayları".replace("ı", "i"), "donemnetkarizarari", "donemnetkarzarari",
-                   "donemnetkari", "netdonemkari"),
+    "net_income": ("anaortaklikpaylari", "donemnetkarizarari", "donemnetkarzarari", "donemnetkari", "netdonemkari"),
 }
 S = requests.Session()
 S.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
@@ -32,8 +31,8 @@ S.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Apple
 
 
 def norm(s):
-    t = str(s or "").lower().translate(str.maketrans("\u0131\u015f\u011f\u00fc\u00f6\u00e7\u00e2\u00ee\u00fb", "isguocaiu"))
-    t = t.replace("i\u0307", "i")
+    t = str(s or "").lower().replace("i\u0307", "i")
+    t = t.translate(str.maketrans("ışğüöçâîû", "isguocaiu"))
     return re.sub(r"[^a-z0-9]", "", t)
 
 
@@ -51,7 +50,7 @@ def quarter_candidates(today, n=3, lag_days=25):
     ends = []
     for y in (today.year, today.year - 1, today.year - 2):
         for m in (12, 9, 6, 3):
-            last = (date(y + (m == 12), (m % 12) + 1, 1) - timedelta(days=1))
+            last = date(y + (m == 12), (m % 12) + 1, 1) - timedelta(days=1)
             if last <= today - timedelta(days=lag_days):
                 ends.append((y, m))
     return ends[:n]
@@ -79,16 +78,37 @@ def ttm(vals, months, has_prior_fy):
     return cur * 12.0 / months, "ANNUALIZED"
 
 
+def find_by_name(names, include, exclude=()):
+    best = None
+    for nm, vals in names:
+        if vals[0] is None or vals[0] == 0:
+            continue
+        if any(x in nm for x in include) and not any(x in nm for x in exclude):
+            if best is None or abs(vals[0]) > abs(best):
+                best = vals[0]
+    return best
+
+
 def extract(rows, months):
     table, names = table_from_rows(rows)
+    desc = {str(r.get("itemCode") or "").strip(): norm(r.get("itemDescTr")) for r in rows if r.get("itemCode")}
+    bank = "1BL" not in table
     out = {k: None for k in FIELDS}
     for k, code in STOCK.items():
         if code in table:
             out[k] = table[code][0]
-    prior_assets = table.get("1BL", [None, None])[1]
-    has_prior = prior_assets not in (None, 0)
+    if bank:
+        for k in ("cash", "short_term_debt", "long_term_debt"):
+            out[k] = None
+        if "sermaye" not in desc.get("2OA", ""):
+            out["paid_in_capital"] = None
+        if "ozkaynak" not in desc.get("2O", ""):
+            out["equity"] = None
+    has_prior = (table.get("1BL") or table.get("2O") or [None, None])[1] not in (None, 0)
     bases = []
     for k, code in FLOW.items():
+        if bank and k != "net_income":
+            continue
         if code in table:
             v, b = ttm(table[code], months, has_prior)
             out[k] = abs(v) if (k == "capex" and v is not None) else v
@@ -105,12 +125,17 @@ def extract(rows, months):
                     else:
                         out[k] = vals[0]
                     break
+    if out["total_assets"] in (None, 0):
+        out["total_assets"] = find_by_name(names, ("varliklartoplami", "toplamvarlik", "toplamaktif", "aktiftoplami"),
+                                           ("donen", "duran", "maddi", "finansal", "ticari"))
+    if out["paid_in_capital"] in (None, 0):
+        out["paid_in_capital"] = find_by_name(names, ("odenmissermaye",), ("cikarilmis",)) or out["paid_in_capital"]
     basis = "ANNUALIZED" if "ANNUALIZED" in bases else ("TTM" if "TTM" in bases else ("FY" if bases else None))
     return out, basis, table
 
 
 def build_record(values, basis, group, y, m, table):
-    is_fin = group != "XI_29" and "4C" not in table and "2AA" not in table
+    is_fin = group != "XI_29" and "1BL" not in table
     need = FIN_REQUIRED if is_fin else FIELDS
     miss = [k for k in need if values.get(k) is None]
     rec = dict(values)
@@ -191,7 +216,7 @@ def main():
     if a.limit > 0:
         tickers = tickers[:a.limit]
     if not tickers:
-        sys.exit("Hisse listesi bos; cikti degistirilmedi.")
+        sys.exit("Hisse listesi boş; çıktı değiştirilmedi.")
     out = Path(a.output)
     old = jread(out, {}).get("companies", {})
     comp = dict(old)
@@ -231,9 +256,9 @@ def main():
             if a.checkpoint > 0 and i % a.checkpoint == 0 and upd:
                 save(False)
             if i % 50 == 0 or i == len(tickers):
-                print("%d/%d | guncel %d | hata %d | korunan %d" % (i, len(tickers), upd, failed, kept), flush=True)
+                print("%d/%d | güncel %d | hata %d | korunan %d" % (i, len(tickers), upd, failed, kept), flush=True)
     if upd == 0:
-        sys.exit("HATA: hicbir sirket guncellenemedi; dosya degistirilmedi.")
+        sys.exit("HATA: hiçbir şirket güncellenemedi; dosya değiştirilmedi.")
     save(failed == 0 and a.limit == 0 and not a.only)
     ok = sum(1 for c in comp.values() if c.get("data_status") == "OK")
     print("Bitti | istenen %d | tam %d | hata %d" % (len(tickers), ok, failed))
