@@ -1,15 +1,30 @@
 {
- "generated_at": "2027-01-01T18:30:52.958598+00:00",
+ "generated_at": "2027-01-01T21:31:52.587818+00:00",
  "source": "KAP public company disclosure search",
  "source_url": "https://www.kap.org.tr/tr/bildirim-sorgu",
  "window": {
-  "from": "2026-12-29",
-  "to": "2027-01-01"
+  "from": "2026-12-30",
+  "to": "2027-01-02"
  },
  "status": "OK",
- "count": 1475,
- "new_in_latest_run": 1475,
+ "count": 1476,
+ "new_in_latest_run": 1003,
  "events": [
+  {
+   "id": "1720559",
+   "ticker_codes": [
+    "METEN"
+   ],
+   "company": "METGÜN ENERJİ YATIRIMLARI A.Ş.",
+   "published_at": "2027-01-01T18:37:00+00:00",
+   "subject": "Payların Geri Alınmasına İlişkin Bildirim",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "kind": "GERI_ALIM",
+   "is_late": false,
+   "is_correction": false,
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720559",
+   "source": "KAP"
+  },
   {
    "id": "1720558",
    "ticker_codes": [
