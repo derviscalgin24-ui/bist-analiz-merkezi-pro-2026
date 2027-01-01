@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 D = Path(__file__).resolve().parent / "data"
-VERSION = "3.2"
+VERSION = "3.3"
 STALE_DAYS = 10
 MIN_PE_SAMPLE = 30
 MIN_PE_SAMPLE_FIN = 8
@@ -107,7 +107,7 @@ def quality(F):
         comps.append((15 if ni > 0 else 0, 15))
         if ni <= 0: why.append("Net kâr negatif/sıfır")
     miss = [] if F["fin"] else [n for n, v in (("ROE", roe), ("ROA", roa), ("FCF", fcf), ("nakit dönüşümü", cc), ("net borç", nde)) if v is None]
-    base = dict(roe=roe, roa=roa, fcf=fcf, nde=nde, cc=cc, missing=miss)
+    base = dict(roe=roe, roa=roa, fcf=fcf, nde=nde, cc=cc, nd=nd, missing=miss)
     need = 3 if F["fin"] else 4
     if roe is None or len(comps) < need:
         return {**base, "score": None, "reasons": ["Zorunlu finansal alanlar eksik"] + why}
@@ -174,11 +174,22 @@ def st(x):
 
 
 def motors(R, q, tm, rk):
-    u = R["upside"]
-    return {"quality": {"status": st(R["q"]), "score": R["q"], "reasons": q["reasons"]},
+    u, p, f, pb = R["upside"], R["price"], R["fair"], R["pb"]
+    disc = None if (f is None or not p or f <= 0) else round((f - p) / f * 100, 2)
+    ref = None if f is None else ("Finans grubu medyan F/K" if R.get("fin") else "BIST medyan F/K")
+    pct = lambda v: None if v is None else round(v * 100, 2)
+    return {"quality": {"status": st(R["q"]), "score": R["q"], "reasons": q["reasons"],
+                        "roe_pct": pct(q.get("roe")), "roa_pct": pct(q.get("roa")),
+                        "free_cash_flow": q.get("fcf"), "net_debt": q.get("nd")},
             "valuation": {"status": "VERI_YOK" if u is None else "UCUZ" if u >= 15 else "PAHALI" if u <= -15 else "MAKUL",
-                          "score": None if u is None else round(max(0.0, min(100.0, 50 + u)), 1), "fair_value": R["fair"],
-                          "upside_pct": u, "confidence": R["conf"], "reasons": [] if u is not None else ["F/K medyanı veya kâr verisi yok"]},
+                          "score": None if u is None else round(max(0.0, min(100.0, 50 + u)), 1), "fair_value": f,
+                          "range_low": R.get("lo"), "range_high": R.get("hi"),
+                          "upside_pct": u, "discount_pct": disc, "confidence": R["conf"],
+                          "method": None if f is None else "Medyan F/K x hisse başı kâr (tahmini)",
+                          "eps_source": None if f is None else "Son 12 ay net kâr / pay sayısı",
+                          "reference_pe_source": ref,
+                          "book_value_per_share": None if not pb or not p else round(p / pb, 4),
+                          "reasons": [] if u is not None else ["F/K medyanı veya kâr verisi yok"]},
             "timing": {"status": st(R["t"]), "score": R["t"], "reasons": tm["reasons"]},
             "risk": {"status": st(R["r"]), "score": R["r"], "reasons": rk["reasons"]},
             "flow": {"status": "VERI_YOK", "score": None, "reasons": ["Kurum/yabancı akış verisi bağlı değil"]}}
@@ -228,6 +239,8 @@ def main():
             if 1 <= pe <= 50: (pes_fin if F["fin"] else pes).append(pe)
     mpe = statistics.median(pes) if len(pes) >= MIN_PE_SAMPLE else None
     mpe_fin = statistics.median(pes_fin) if len(pes_fin) >= MIN_PE_SAMPLE_FIN else None
+    qg = statistics.quantiles(pes, n=4) if len(pes) >= MIN_PE_SAMPLE else None
+    qf = statistics.quantiles(pes_fin, n=4) if len(pes_fin) >= MIN_PE_SAMPLE_FIN else None
     out = []
     for r in recs:
         t, F, p = r["ticker"], pre[r["ticker"]], num(r.get("price"))
@@ -246,13 +259,15 @@ def main():
         if tm["score"] is None: bl.append("TEKNIK_VERI_EKSIK")
         isfin = bool(F and F["fin"])
         ref = mpe_fin if isfin else mpe
-        pe = fair = up = pb = None
+        pe = fair = up = pb = lo = hi = None
         if F and p and p > 0 and F["cap"] and F["cap"] > 0:
             if F["eq"] and F["eq"] > 0: pb = p / (F["eq"] / F["cap"])
             if F["ni"] and F["ni"] > 0 and ref:
                 eps = F["ni"] / F["cap"]; pe = p / eps
                 if pe >= 2:
                     fair = eps * ref; up = (fair / p - 1) * 100
+                    rq = qf if isfin else qg
+                    if rq: lo, hi = round(eps * rq[0], 4), round(eps * rq[2], 4)
                 else:
                     wn.append("SUPHELI_KAR")
         if up is not None and up > UPSIDE_EXTREME: wn.append("DEGERLEME_ASIRI_YUKSEK")
@@ -270,7 +285,7 @@ def main():
             else: dec = "IZLE"
         R = dict(ticker=t, price=p, change_pct=num(r.get("change_pct")), decision=dec, score=score, q=qs, t=ts_, r=rs,
                  fair=fair, upside=up, pe=pe, pb=pb, roe=q.get("roe"), nde=q.get("nde"), conf="DUSUK" if fair else None,
-                 fin=isfin, blockers=bl, warnings=sorted(wn + [x for x in w if x == "BOLUNME_DUZELTILDI"]),
+                 fin=isfin, lo=lo, hi=hi, blockers=bl, warnings=sorted(wn + [x for x in w if x == "BOLUNME_DUZELTILDI"]),
                  reasons=q["reasons"] + tm["reasons"] + rk["reasons"], period=(comp.get(t) or {}).get("period"))
         R["motors"] = motors(R, q, tm, rk)
         R["yorum"] = yorum(R)
