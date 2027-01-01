@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""BIST analiz motoru 3.2: kalite, değerleme, zamanlama, risk, karar ve kural tabanlı yorum.
-Okur: data/market.json, data/fundamentals.json  ->  Yazar: data/analysis.json
+"""BIST analiz motoru 3.4: kalite, değerleme, zamanlama, risk, karar ve kural tabanlı yorum.
+Okur: data/market.json, data/fundamentals.json, data/analyst_targets.json  ->  Yazar: data/analysis.json
 3.1: TTM/yıllık akışları tekrar yıllandırmaz; finansal kuruluşlar için ayrı kalite puanı; bayramda fiyat eskime eşiği 10 gün.
 3.2: Finansal kuruluş tespiti (bayrak + bilinen kod listesi + alan eksikliğinden tahmin); finans için ayrı F/K medyanı;
-     genel F/K medyanı finansları hariç tutar; aşırı yüksek değerleme eşiği 150%."""
+     genel F/K medyanı finansları hariç tutar; aşırı yüksek değerleme eşiği 150%.
+3.4: Analist hedef ortalaması ile çapraz kontrol (motor değeri hedefin 1,5 katını aşarsa AL_ADAYI verilmez);
+     nakit akışı zayıf şirkete AL_ADAYI verilmez."""
 import calendar, json, math, statistics, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 D = Path(__file__).resolve().parent / "data"
-VERSION = "3.3"
+VERSION = "3.4"
 STALE_DAYS = 10
 MIN_PE_SAMPLE = 30
 MIN_PE_SAMPLE_FIN = 8
 MIN_TURNOVER_TL = 1_000_000
 UPSIDE_EXTREME = 150
+ANALYST_RATIO_MAX = 1.5
 FIN_TICKERS = {"AKBNK", "GARAN", "ISCTR", "YKBNK", "HALKB", "VAKBN", "TSKB", "SKBNK", "ALBRK", "QNBTR", "ICBCT",
                "KLNMA", "ANHYT", "ANSGR", "AGESA", "AKGRT", "TURSG", "RAYSG"}
 
@@ -43,6 +46,24 @@ def jread(p):
         return json.loads((D / p).read_text(encoding="utf-8"))
     except Exception:
         return {}
+
+
+def analyst_map():
+    """data/analyst_targets.json -> {KOD: ortalama hedef}. Alan okunamazsa boş döner (kontrol devre dışı kalır)."""
+    raw = jread("analyst_targets.json")
+    items = raw.get("records", raw.get("companies", raw.get("targets", raw))) if isinstance(raw, dict) else raw
+    if isinstance(items, dict):
+        items = [dict(v, ticker=v.get("ticker", k)) for k, v in items.items() if isinstance(v, dict)]
+    keys = ("fair_value", "average_target", "mean_target", "target_mean", "target_price", "mean", "average")
+    res = {}
+    for it in items if isinstance(items, list) else []:
+        if not isinstance(it, dict) or it.get("conflict") or str(it.get("status", "")).upper().startswith("UYU"):
+            continue
+        t = it.get("ticker") or it.get("symbol")
+        v = next((num(it[k]) for k in keys if num(it.get(k)) is not None), None)
+        if t and v and v > 0:
+            res[str(t).upper().replace(".IS", "")] = v
+    return res
 
 
 def fin(c, events, ticker=None):
@@ -213,6 +234,10 @@ def yorum(R):
         ks = ("ATR", "oynak", "düşüş", "borç")
         ex = [x for x in p["reasons"] if any(k in x for k in ks)]
         t.append(f"Risk dayanıklılığı {p['r']:.0f}/100" + (" — " + ", ".join(ex).lower() + "." if ex else "."))
+    if "DEGER_ANALIST_HEDEFINDEN_YUKSEK" in p["warnings"]:
+        t.append("Uyarı: tahmini değer analist hedef ortalamasının 1,5 katından yüksek; F/K yöntemi bu hissede güvenilir olmayabilir.")
+    if "NAKIT_AKISI_ZAYIF" in p["warnings"]:
+        t.append("Uyarı: serbest nakit akışı negatif ve kârın nakde dönüşümü zayıf; alım adayı olarak işaretlenmedi.")
     msg = {"AL_ADAYI": "Sonuç: inceleme listesinde öncelikli aday; işlem öncesi bilanço ve haberleri doğrula.",
            "IZLE": "Sonuç: izle; belirgin bir alım avantajı yok.",
            "SAT_INCELE": "Sonuç: değerleme açısından pahalı; mevcut pozisyon varsa gözden geçir.",
@@ -241,6 +266,7 @@ def main():
     mpe_fin = statistics.median(pes_fin) if len(pes_fin) >= MIN_PE_SAMPLE_FIN else None
     qg = statistics.quantiles(pes, n=4) if len(pes) >= MIN_PE_SAMPLE else None
     qf = statistics.quantiles(pes_fin, n=4) if len(pes_fin) >= MIN_PE_SAMPLE_FIN else None
+    AT = analyst_map()
     out = []
     for r in recs:
         t, F, p = r["ticker"], pre[r["ticker"]], num(r.get("price"))
@@ -271,6 +297,10 @@ def main():
                 else:
                     wn.append("SUPHELI_KAR")
         if up is not None and up > UPSIDE_EXTREME: wn.append("DEGERLEME_ASIRI_YUKSEK")
+        at = AT.get(t)
+        if fair and at and fair > at * ANALYST_RATIO_MAX: wn.append("DEGER_ANALIST_HEDEFINDEN_YUKSEK")
+        if not isfin and q.get("fcf") is not None and q["fcf"] <= 0 and q.get("cc") is not None and q["cc"] < .3:
+            wn.append("NAKIT_AKISI_ZAYIF")
         if F and F.get("guess"): wn.append("SEKTOR_TAHMINI")
         av = num(r.get("avg_volume20"))
         if av is not None and p and av * p < MIN_TURNOVER_TL: wn.append("DUSUK_LIKIDITE")
@@ -288,6 +318,7 @@ def main():
                  fin=isfin, lo=lo, hi=hi, blockers=bl, warnings=sorted(wn + [x for x in w if x == "BOLUNME_DUZELTILDI"]),
                  reasons=q["reasons"] + tm["reasons"] + rk["reasons"], period=(comp.get(t) or {}).get("period"))
         R["motors"] = motors(R, q, tm, rk)
+        R["motors"]["valuation"]["analyst_target"] = at
         R["yorum"] = yorum(R)
         out.append(R)
     dist = {}
@@ -300,6 +331,9 @@ def main():
         ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     print("Motor", VERSION, "| hisse", len(out), "| medyan F/K", mpe and round(mpe, 2), "| finans F/K", mpe_fin and round(mpe_fin, 2),
           "| örnek", len(pes), "/", len(pes_fin), "|", dist)
+    print("Analist hedefi okunan:", len(AT), "| eşleşen:", sum(1 for x in out if x["motors"]["valuation"].get("analyst_target")),
+          "| analist uyarısı:", sum(1 for x in out if "DEGER_ANALIST_HEDEFINDEN_YUKSEK" in x["warnings"]),
+          "| nakit uyarısı:", sum(1 for x in out if "NAKIT_AKISI_ZAYIF" in x["warnings"]))
 
 
 if __name__ == "__main__":

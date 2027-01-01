@@ -198,7 +198,7 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <section id="owners"><div class="panel">
 <h2>Fon sahipliği · Analist hedefleri · Yabancı saklama</h2>
 <p class="muted small">Bu ekran üç farklı veriyi birbirinden ayırır: fonların açıklanan portföy pozisyonları, aracı kurumların yayımladığı hedef fiyatlar ve MKK yerli/yabancı saklama oranları. Rapor tarihi ile gösterilir; açıklanmamış yatırımcı isimleri tahmin edilmez.</p>
-<div class="notice">Şu an bu üç veri akışı uygulamaya bağlanmış değil. Boş veri dosyaları oluşturuldu; hisse veya fon ismi uydurulmayacak. MKK saklama verisi aracı kurum adıyla aynı şey değildir: yabancı saklamacı kuruluş üzerinden nihai fon/beneficial owner her zaman belirlenemez.</div>
+<div class="notice">Analist hedefi (Yahoo Finance, borsapy ile çapraz kontrol) ve yabancı oranı (borsapy/İş Yatırım) bağlıdır; fon sahipliği henüz bağlı değildir. Kaynaklar %25'ten fazla ayrışırsa hedef gösterilmez; hisse veya fon ismi uydurulmaz. MKK saklama verisi aracı kurum adıyla aynı şey değildir: yabancı saklamacı kuruluş üzerinden nihai fon/beneficial owner her zaman belirlenemez.</div>
 <div class="grid">
 <div class="panel"><h3>Analist hedef fiyatı</h3><p>Ortalama, en düşük/en yüksek hedef, kurum sayısı, AL/TUT/SAT dağılımı ve rapor tarihi.</p><p><a href="https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/Takip-Listesi.aspx" target="_blank" rel="noopener">İş Yatırım takip listesi ↗</a></p><p><a href="https://borsahedef.app/hisseler" target="_blank" rel="noopener">Borsa Hedef konsensüs ↗</a></p></div>
 <div class="panel"><h3>Hangi fonda var?</h3><p>Fon kodu/adı, hisse adedi veya portföy değeri, fon içindeki ağırlığı ve son rapor tarihi.</p><p><a href="https://www.tefas.gov.tr/" target="_blank" rel="noopener">TEFAS ↗</a></p><p><a href="https://www.kap.org.tr/" target="_blank" rel="noopener">KAP portföy raporları ↗</a></p></div>
@@ -376,14 +376,14 @@ document.getElementById("detailBody").insertAdjacentHTML("beforeend",`
 <div class="detail-item"><small>Defter değerine göre prim/iskonto</small><strong>${pb===null?"—":fmt((Number(s.price)/bvps-1)*100)+"%"}</strong></div>
 <div class="detail-item"><small>Analist hedef fiyat ortalaması</small><strong>${fair===null?"Veri bağlı değil":fmt(fair)+" TL"}</strong></div>
 <div class="detail-item"><small>Analist hedefe göre potansiyel</small><strong>${discount===null?"—":fmt((fair/Number(s.price)-1)*100)+"%"}</strong></div>
-<div class="detail-item"><small>Adil değer iskontosu</small><strong>${discount!==null?fmt(discount)+"%":mdisc!==null?fmt(mdisc)+"% (tahmini, düşük güven)":"Hesaplanamadı"}</strong></div>
+<div class="detail-item"><small>İskonto (analist hedefi; yoksa tahmini F/K)</small><strong>${discount!==null?fmt(discount)+"%":mdisc!==null?fmt(mdisc)+"% (tahmini, düşük güven)":"Hesaplanamadı"}</strong></div>
 </div>
-<p class="muted small">Defter değeri İş Yatırım 2026/09 finansal tablosundan alınmıştır. PD/DD yalnızca defter değerine göre çarpandır; tek başına gerçek eder veya ucuzluk hükmü değildir. Sektör medyanı, normalize edilmiş HBK/FCF ve doğrulanmış hedef fiyat verisi olmadan adil değer üretilmez.</p>
+<p class="muted small">${Number.isFinite(bvps)&&bvps>0?"Defter değeri İş Yatırım finansal tablosundan alınmıştır (dönem: "+esc(fundamental.period||"belirtilmemiş")+").":"Defter değeri verisi yok."} PD/DD yalnızca defter değerine göre çarpandır; tek başına gerçek eder veya ucuzluk hükmü değildir. Sektör medyanı, normalize edilmiş HBK/FCF ve doğrulanmış hedef fiyat verisi olmadan adil değer üretilmez.</p>
 <h3>Fonlar ve yabancı sahiplik</h3>
 <div class="detail-grid">
 <div class="detail-item"><small>Hisseyi taşıyan fon sayısı</small><strong>${ownership.fund_count??"Veri bağlı değil"}</strong></div>
 <div class="detail-item"><small>Fon toplam pozisyonu</small><strong>${ownership.total_position_value?fmt(ownership.total_position_value)+" TL":"—"}</strong></div>
-<div class="detail-item"><small>Yabancı saklama oranı</small><strong>${ownership.foreign_custody_pct!=null?fmt(ownership.foreign_custody_pct)+"%":"Veri bağlı değil"}</strong></div>
+<div class="detail-item"><small>Yabancı oranı (borsapy/İş Yatırım; MKK doğrulaması yok, hisseler arası kıyaslamayın)</small><strong>${ownership.foreign_custody_pct!=null?fmt(ownership.foreign_custody_pct)+"%":"Veri bağlı değil"}</strong></div>
 <div class="detail-item"><small>Açıklanmış saklamacı</small><strong>${Array.isArray(ownership.custodians)&&ownership.custodians.length?esc(ownership.custodians.join(", ")):"Veri bağlı değil"}</strong></div>
 <div class="detail-item"><small>Analist kurum sayısı</small><strong>${targets.analyst_count??"Veri bağlı değil"}</strong></div>
 <div class="detail-item"><small>Son rapor tarihi</small><strong>${esc(targets.as_of||ownership.as_of||"—")}</strong></div>
@@ -420,7 +420,7 @@ document.getElementById("detailBody").insertAdjacentHTML("beforeend",`
 <div class="detail-item"><small>Risk</small><strong>${fmt(m.risk?.score)}/100</strong></div>
 <div class="detail-item"><small>Kurum akışı</small><strong>VERİ YOK</strong></div>
 </div>
-<p class="small muted">Analiz kararı: ${esc(x.decision)} · ${esc((x.blockers||[]).join(" · "))}</p><p class="small muted">Değerleme yöntemi: ${esc(m.valuation?.method||"Hesaplanamadı")} · HBK kaynağı: ${esc(m.valuation?.eps_source||"Doğrulanmış HBK yok")} · Referans F/K kaynağı: ${esc(m.valuation?.reference_pe_source||"Kaynaklı referans F/K yok")}</p><p class="small muted">Kalite gerekçeleri: ${esc((m.quality?.reasons||[]).join(" · "))}<br>Risk gerekçeleri: ${esc((m.risk?.reasons||[]).join(" · "))}</p>`);
+<p class="small muted">Analiz kararı: ${esc(x.decision)} · ${esc((x.blockers||[]).join(" · "))}</p><p class="small muted">Uyarılar: ${esc((x.warnings||[]).join(" · ")||"Yok")}</p><p class="result">${esc(x.yorum||"")}</p><p class="small muted">Değerleme yöntemi: ${esc(m.valuation?.method||"Hesaplanamadı")} · HBK kaynağı: ${esc(m.valuation?.eps_source||"Doğrulanmış HBK yok")} · Referans F/K kaynağı: ${esc(m.valuation?.reference_pe_source||"Kaynaklı referans F/K yok")}</p><p class="small muted">Kalite gerekçeleri: ${esc((m.quality?.reasons||[]).join(" · "))}<br>Risk gerekçeleri: ${esc((m.risk?.reasons||[]).join(" · "))}</p>`);
 }
 box.style.display="block";
 box.scrollIntoView({behavior:"smooth",block:"start"});
@@ -473,7 +473,7 @@ async function loadAndDrawChart(ticker){
   const charts=[pc,rc,mcChart];chartObjects=charts;let syncing=false;charts.forEach(a=>a.timeScale().subscribeVisibleLogicalRangeChange(range=>{if(!range||syncing)return;syncing=true;charts.forEach(b=>{if(b!==a)try{b.timeScale().setVisibleLogicalRange(range);}catch(e){}});syncing=false;}));pc.timeScale().fitContent();const visible=pc.timeScale().getVisibleLogicalRange();if(visible){rc.timeScale().setVisibleLogicalRange(visible);mcChart.timeScale().setVisibleLogicalRange(visible);}
   status.textContent=candles.length+" günlük mum · "+new Date(candles[0].time*1000).toLocaleDateString("tr-TR")+" – "+new Date(candles[candles.length-1].time*1000).toLocaleDateString("tr-TR")+" · Grafiği parmakla sürükle, yakınlaştırmak için sıkıştır.";
   const last=all.length-1,recent=all.slice(-15);let atr=0;for(let i=1;i<recent.length;i++){const c=recent[i],prev=recent[i-1];atr+=Math.max(c.high-c.low,Math.abs(c.high-prev.close),Math.abs(c.low-prev.close));}atr/=14;
-  const sig=markers.filter(x=>x.time>=candles[0].time);document.getElementById("signalSummary").innerHTML="<b>Son teknik durum:</b> RSI "+(Number.isFinite(rsi[last])?rsi[last].toFixed(1):"—")+" · MACD "+mc.line[last].toFixed(3)+" · ATR14 "+atr.toFixed(2)+" TL · Destek "+support.toFixed(2)+" TL · Direnç "+resistance.toFixed(2)+" TL<br><b>Grafikte görünen sinyaller:</b> "+sig.length+" (EMA20/50 kesişimi + MACD histogram ve RSI filtresi). Son sinyal: "+(sig.length?(sig[sig.length-1].text+" · "+new Date(sig[sig.length-1].time*1000).toLocaleDateString("tr-TR")):"Seçilen aralıkta yok")+".";
+  const sig=markers.filter(x=>x.time>=candles[0].time);document.getElementById("signalSummary").innerHTML="<b>Son teknik durum:</b> RSI "+(Number.isFinite(rsi[last])?rsi[last].toFixed(1):"—")+" · MACD "+mc.line[last].toFixed(3)+" · ATR14 "+fmt(stocks.find(x=>x.ticker===ticker)?.atr14??atr)+" TL · Destek "+support.toFixed(2)+" TL · Direnç "+resistance.toFixed(2)+" TL<br><b>Grafikte görünen sinyaller:</b> "+sig.length+" (EMA20/50 kesişimi + MACD histogram ve RSI filtresi). Son sinyal: "+(sig.length?(sig[sig.length-1].text+" · "+new Date(sig[sig.length-1].time*1000).toLocaleDateString("tr-TR")):"Seçilen aralıkta yok")+".";
   document.querySelectorAll("[data-range]").forEach(b=>{b.classList.toggle("primary",Number(b.dataset.range)===chartRange);b.onclick=()=>{chartRange=Number(b.dataset.range);loadAndDrawChart(activeTicker);};});
   [["toggleEma20",()=>showEma20=!showEma20,()=>showEma20],["toggleEma50",()=>showEma50=!showEma50,()=>showEma50],["toggleEma100",()=>showEma100=!showEma100,()=>showEma100],["toggleEma200",()=>showEma200=!showEma200,()=>showEma200]].forEach(([id,toggle,get])=>{const b=document.getElementById(id);b.onclick=()=>{toggle();loadAndDrawChart(activeTicker);};b.classList.toggle("primary",get());});
   document.getElementById("toggleBB").onclick=()=>{showBB=!showBB;loadAndDrawChart(activeTicker);};
@@ -492,7 +492,7 @@ function updateQuotePulse(j){
  const text=document.getElementById("quotePulseText"),meta=document.getElementById("quotePulseMeta");
  if(!text||!meta)return;
  text.innerHTML='<b class="'+(status==="INTRADAY_DELAYED_PROVIDER_DEPENDENT"?"good":"warn")+'">'+esc(status)+'</b> · '+updated+' hisse güncellendi · '+missing+' eksik';
- const stamps=(j.records||[]).map(x=>x.quote_time).filter(Boolean).sort(); const lastStamp=stamps.length?new Date(stamps[stamps.length-1]).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"}):"—"; const fresh=(j.records||[]).filter(x=>Number.isFinite(Number(x.quote_age_minutes))&&Number(x.quote_age_minutes)<=30).length; meta.textContent="Son veri çekimi: "+when+" · Son hisse mum zamanı: "+lastStamp+" · Son 30 dk içinde fiyatı güncellenen: "+fresh+" · Kaynak: "+(j.quote_source||"—")+" · Yahoo BIST fiyatları yaklaşık 15 dk gecikmelidir.";
+ const stamps=(j.records||[]).map(x=>x.quote_time).filter(Boolean).sort(); const lastStamp=stamps.length?new Date(stamps[stamps.length-1]).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"}):"—"; const fresh=(j.records||[]).filter(x=>Number.isFinite(Number(x.quote_age_minutes))&&Number(x.quote_age_minutes)<=30).length; meta.textContent="Son veri çekimi: "+when+" · Son hisse mum zamanı: "+lastStamp+" · Son 30 dk içinde fiyatı güncellenen: "+fresh+" · Kaynak: "+(j.quote_source||j.price_source||"—")+" · Yahoo BIST fiyatları yaklaşık 15 dk gecikmelidir.";
 }
 async function refreshQuotesNow(){
  const btn=document.getElementById("refreshQuotesNow"),text=document.getElementById("quotePulseText");
@@ -692,7 +692,7 @@ function renderSignalCenter(){
   const decision=normalizeDecision(x.decision);
   const blocked=decision==="UZAK_DUR"||decision==="VERI_BEKLE"||!ready;
   const score=ready?Math.round(Number(q)*.30+Number(tm)*.20+Number(r)*.20+Math.max(0,Math.min(100,(Number(t.score)+6)/12*100))*.30):null;
-  const shortlist=!blocked&&score>=65&&t.direction==="BULL";
+  const shortlist=!blocked&&score>=65&&t.direction==="BULL"&&!(x.warnings||[]).includes("DEGER_ANALIST_HEDEFINDEN_YUKSEK")&&!(x.warnings||[]).includes("NAKIT_AKISI_ZAYIF");
   const reason=[...(x.blockers||[]),...(m.quality?.reasons||[]).slice(0,2),...(t?.reasons||[]).slice(0,2)];
   return {...x,decision,tech:t,score,ready,blocked,shortlist,reason};
  });
@@ -803,12 +803,13 @@ async function loadOwnershipTable(){
  const rows=[...tickers].map(t=>({t,a:at.records?.[t]||{},o:ow.records?.[t]||{}}));
  let analystCount=0,ownershipCount=0;
  body.innerHTML=rows.map(x=>{
-  const hasAnalyst=valid(x.a.average_target)||valid(x.a.analyst_count);
+  const avgT=x.a.average_target??x.a.fair_value;
+  const hasAnalyst=valid(avgT)||valid(x.a.analyst_count);
   const hasOwnership=valid(x.o.fund_count)||valid(x.o.total_position_value)||valid(x.o.foreign_custody_pct);
   if(hasAnalyst)analystCount++;
   if(hasOwnership)ownershipCount++;
   const state=hasAnalyst&&hasOwnership?"ANALİST + SAHİPLİK":hasAnalyst?"ANALİST VERİSİ VAR":hasOwnership?"SAHİPLİK VERİSİ VAR":"VERİ ALANI EKSİK";
-  return '<tr><td><b>'+esc(x.t)+'</b></td><td>'+(valid(x.a.average_target)?fmt(x.a.average_target):"—")+'</td><td>'+(x.a.analyst_count??"—")+'</td><td>'+(x.o.fund_count??"—")+'</td><td>'+(valid(x.o.total_position_value)?fmt(x.o.total_position_value):"—")+'</td><td>'+(valid(x.o.foreign_custody_pct)?fmt(x.o.foreign_custody_pct)+"%":"—")+'</td><td>'+esc(x.a.as_of||x.o.as_of||"—")+'</td><td>'+state+'</td></tr>';
+  return '<tr><td><b>'+esc(x.t)+'</b></td><td>'+(valid(avgT)?fmt(avgT):"—")+'</td><td>'+(x.a.analyst_count??"—")+'</td><td>'+(x.o.fund_count??"—")+'</td><td>'+(valid(x.o.total_position_value)?fmt(x.o.total_position_value):"—")+'</td><td>'+(valid(x.o.foreign_custody_pct)?fmt(x.o.foreign_custody_pct)+"%":"—")+'</td><td>'+esc(x.a.as_of||x.o.as_of||"—")+'</td><td>'+state+'</td></tr>';
  }).join("")||'<tr><td colspan="8">Henüz doğrulanmış kayıt yok; veri uydurulmadı.</td></tr>';
  status.textContent="Kayıt: "+rows.length+" · Analist verisi olan: "+analystCount+" · Fon/yabancı sahiplik verisi olan: "+ownershipCount+" · Analist tarihi: "+(at.as_of||"bağlı değil")+" · Sahiplik tarihi: "+(ow.as_of||"bağlı değil")+". Eksik alanlar boş bırakılır.";
  }catch(e){status.textContent="Sahiplik/analist dosyaları okunamadı: "+e.message;body.innerHTML='<tr><td colspan="8">Veri yüklenemedi.</td></tr>';}
@@ -851,8 +852,8 @@ kalite.map(x=>satir(x,[x.ticker,x.motors.quality.score+"/100",fmt(x.motors.quali
 
 const deger=motorData.filter(x=>x.motors?.valuation?.fair_value!=null).sort((a,b)=>(b.motors.valuation.upside_pct??-999)-(a.motors.valuation.upside_pct??-999));
 tablo("valueBody","Gerçek değer motoru","HBK × referans F/K tahminidir; kesin hedef fiyat değildir.",
-["Hisse","Fiyat","Model değeri","Alt senaryo","Üst senaryo","Potansiyel %","Güven","Yöntem"],
-deger.map(x=>satir(x,[x.ticker,fmt(x.price),fmt(x.motors.valuation.fair_value),fmt(x.motors.valuation.range_low),fmt(x.motors.valuation.range_high),fmt(x.motors.valuation.upside_pct),esc(x.motors.valuation.confidence||"—"),esc(x.motors.valuation.method||"—")])).join(""));
+["Hisse","Fiyat","Model değeri","Alt senaryo","Üst senaryo","Potansiyel %","Güven","Yöntem","Analist hedefi"],
+deger.map(x=>satir(x,[x.ticker,fmt(x.price),fmt(x.motors.valuation.fair_value),fmt(x.motors.valuation.range_low),fmt(x.motors.valuation.range_high),fmt(x.motors.valuation.upside_pct),esc(x.motors.valuation.confidence||"—"),esc(x.motors.valuation.method||"—"),fmt(x.motors.valuation.analyst_target)])).join(""));
 
 const risk=motorData.filter(x=>x.motors?.risk?.score!=null).sort((a,b)=>b.motors.risk.score-a.motors.risk.score);
 tablo("riskBody","Risk kontrol motoru","Modelin hesapladığı risk puanı ve gerekçeler.",
