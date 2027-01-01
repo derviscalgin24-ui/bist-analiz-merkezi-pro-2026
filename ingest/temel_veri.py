@@ -1,31 +1,39 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""İş Yatırım MaliTablo bilanço toplayıcı -> data/fundamentals.json
-Tutarlar dönem başından beri KÜMÜLATİFTİR (ör. 9 aylık); yıllıklandırma engine.py'de yapılır."""
-import json, math, os, re, sys, time
+"""Is Yatirim MaliTablo bilanco toplayici (itemCode tabanli, 12 aylik TTM).
+Cikti: data/fundamentals.json  (engine.py ile uyumlu)
+Kullanim: python ingest/temel_veri.py [--limit N] [--only THYAO,ASELS] [--workers 4]"""
+import argparse, json, math, os, re, sys, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
-from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
-MARKET, OUT = ROOT / "data" / "market.json", ROOT / "data" / "fundamentals.json"
-CARD = "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/sirket-karti.aspx"
 API = "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo"
-LEGACY = {"1": "XI_29", "2": "UFRS", "3": "UFRS_K"}
-FIELDS = ("net_income", "equity", "total_assets", "operating_cash_flow", "capex",
-          "short_term_debt", "long_term_debt", "cash", "paid_in_capital")
-NI = ["donemnetkarizarari", "donemnetkarzarari", "donemnetkari", "donemnetkar", "netdonemkari",
-      "donemkarizarari", "donemkarzarari", "netincome", "profitfortheperiod"]
+SOURCE = "Is Yatirim Mali Tablo API"
+GROUPS = ("XI_29", "UFRS_K", "UFRS")
+STOCK = {"total_assets": "1BL", "cash": "1AA", "short_term_debt": "2AA", "long_term_debt": "2BA",
+         "paid_in_capital": "2OA", "equity": "2O"}
+FLOW = {"net_income": "3Z", "operating_cash_flow": "4C", "capex": "4CAI"}
+FIELDS = tuple(STOCK) + tuple(FLOW)
+FIN_REQUIRED = ("total_assets", "equity", "net_income")
+NAME_FALLBACK = {
+    "total_assets": ("toplamvarliklar", "toplamaktifler"),
+    "equity": ("toplamozkaynaklar", "ozkaynaklar", "anaortakligaaitozkaynaklar"),
+    "net_income": ("anaortaklikpayları".replace("ı", "i"), "donemnetkarizarari", "donemnetkarzarari",
+                   "donemnetkari", "netdonemkari"),
+}
 S = requests.Session()
 S.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
-                  "Accept-Language": "tr-TR,tr;q=0.9", "Referer": "https://www.isyatirim.com.tr/"})
+                  "Accept": "application/json,*/*", "Accept-Language": "tr-TR,tr;q=0.9",
+                  "Referer": "https://www.isyatirim.com.tr/"})
 
 
 def norm(s):
-    t = str(s or "").lower().translate(str.maketrans("ışğüöçâîû", "isguocaiu"))
+    t = str(s or "").lower().translate(str.maketrans("\u0131\u015f\u011f\u00fc\u00f6\u00e7\u00e2\u00ee\u00fb", "isguocaiu"))
+    t = t.replace("i\u0307", "i")
     return re.sub(r"[^a-z0-9]", "", t)
 
 
@@ -33,154 +41,202 @@ def num(v):
     if v is None or isinstance(v, bool):
         return None
     try:
-        x = float(v)
-    except (TypeError, ValueError):
-        s = str(v).strip().replace(" ", "")
-        if "," in s and "." in s:
-            s = s.replace(".", "").replace(",", ".") if s.rfind(",") > s.rfind(".") else s.replace(",", "")
-        elif "," in s:
-            s = s.replace(",", ".")
-        try:
-            x = float(s)
-        except ValueError:
-            return None
+        x = float(str(v).strip())
+    except ValueError:
+        return None
     return x if math.isfinite(x) else None
 
 
-def get(url, params=None):
+def quarter_candidates(today, n=3, lag_days=25):
+    ends = []
+    for y in (today.year, today.year - 1, today.year - 2):
+        for m in (12, 9, 6, 3):
+            last = (date(y + (m == 12), (m % 12) + 1, 1) - timedelta(days=1))
+            if last <= today - timedelta(days=lag_days):
+                ends.append((y, m))
+    return ends[:n]
+
+
+def table_from_rows(rows):
+    table, names = {}, []
+    for r in rows:
+        vals = [num(r.get("value%d" % i)) for i in (1, 2, 3, 4)]
+        code = str(r.get("itemCode") or "").strip()
+        if code:
+            table[code] = vals
+        names.append((norm(r.get("itemDescTr")), vals))
+    return table, names
+
+
+def ttm(vals, months, has_prior_fy):
+    cur, fy, pcur = vals[0], vals[1], vals[2]
+    if cur is None:
+        return None, None
+    if months == 12:
+        return cur, "FY"
+    if has_prior_fy and fy is not None and pcur is not None:
+        return cur + fy - pcur, "TTM"
+    return cur * 12.0 / months, "ANNUALIZED"
+
+
+def extract(rows, months):
+    table, names = table_from_rows(rows)
+    out = {k: None for k in FIELDS}
+    for k, code in STOCK.items():
+        if code in table:
+            out[k] = table[code][0]
+    prior_assets = table.get("1BL", [None, None])[1]
+    has_prior = prior_assets not in (None, 0)
+    bases = []
+    for k, code in FLOW.items():
+        if code in table:
+            v, b = ttm(table[code], months, has_prior)
+            out[k] = abs(v) if (k == "capex" and v is not None) else v
+            if b:
+                bases.append(b)
+    for k, keys in NAME_FALLBACK.items():
+        if out[k] is None:
+            for nm, vals in names:
+                if nm in keys and vals[0] is not None:
+                    if k == "net_income":
+                        out[k], b = ttm(vals, months, has_prior)
+                        if b:
+                            bases.append(b)
+                    else:
+                        out[k] = vals[0]
+                    break
+    basis = "ANNUALIZED" if "ANNUALIZED" in bases else ("TTM" if "TTM" in bases else ("FY" if bases else None))
+    return out, basis, table
+
+
+def build_record(values, basis, group, y, m, table):
+    is_fin = group != "XI_29" and "4C" not in table and "2AA" not in table
+    need = FIN_REQUIRED if is_fin else FIELDS
+    miss = [k for k in need if values.get(k) is None]
+    rec = dict(values)
+    rec.update(eps=None, period="%d/%d" % (y, m), period_label="%d/%d" % (y, m), period_months=m,
+               flow_basis=basis, financial_group=group, is_financial=is_fin, source=SOURCE,
+               collected_at=datetime.now(timezone.utc).isoformat(), missing_fields=miss,
+               quality_missing_fields=miss, quality_data_complete=not miss,
+               data_status="OK" if not miss else "PARTIAL", api_row_count=len(table))
+    return rec
+
+
+def get_rows(t, group, y, m):
+    prm = {"companyCode": t, "exchange": "TRY", "financialGroup": group,
+           "year1": y, "period1": m, "year2": y - 1, "period2": 12,
+           "year3": y - 1, "period3": m, "year4": y - 2, "period4": 12}
     err = None
     for i in range(3):
         try:
-            r = S.get(url, params=params, timeout=(10, 25))
+            r = S.get(API, params=prm, timeout=(10, 30))
             if r.status_code in (429, 500, 502, 503, 504):
-                raise RuntimeError(f"HTTP {r.status_code}")
+                raise RuntimeError("HTTP %d" % r.status_code)
             r.raise_for_status()
-            return r
+            rows = (r.json() or {}).get("value")
+            return rows if isinstance(rows, list) else []
         except Exception as e:
             err = e
             time.sleep(1 + i)
-    raise RuntimeError(f"istek başarısız: {err}")
+    raise RuntimeError("istek basarisiz: %s" % str(err)[:100])
 
 
-def periods_groups(t):
-    soup = BeautifulSoup(get(CARD, {"hisse": t}).text, "html.parser")
-    ps, gs = soup.find("select", id="ddlMaliTabloFirst"), soup.find("select", id="ddlMaliTabloGroup")
-    if ps is None or gs is None:
-        raise RuntimeError("dönem/grup listesi yok")
-    per = []
-    for o in ps.find_all("option"):
-        m = re.search(r"(20\d{2})\s*/\s*(\d{1,2})", (o.get("value") or "") + " " + o.get_text(" ", strip=True))
-        if m and (m.group(1), m.group(2)) not in per:
-            per.append((m.group(1), m.group(2)))
-    grp = []
-    for o in gs.find_all("option"):
-        v = LEGACY.get(str(o.get("value") or "").strip(), str(o.get("value") or "").strip())
-        if v and v.lower() not in {"select", "seciniz"} and v not in grp:
-            grp.append(v)
-    if len(per) < 4 or not grp:
-        raise RuntimeError("yetersiz dönem/grup")
-    return per[:4], grp
+def collect(t, today=None):
+    today = today or date.today()
+    errs = []
+    for (y, m) in quarter_candidates(today):
+        best = None
+        for gi, g in enumerate(GROUPS):
+            try:
+                rows = get_rows(t, g, y, m)
+            except Exception as e:
+                errs.append("%s %d/%d: %s" % (g, y, m, str(e)[:60]))
+                continue
+            if not rows:
+                continue
+            vals, basis, table = extract(rows, m)
+            if vals["total_assets"] in (None, 0):
+                continue
+            rec = build_record(vals, basis, g, y, m, table)
+            score = (-len(rec["missing_fields"]), -gi)
+            if best is None or score > best[0]:
+                best = (score, rec)
+            if not rec["missing_fields"]:
+                break
+        if best:
+            return best[1]
+    raise RuntimeError("bilanco bulunamadi " + " | ".join(errs[:3]))
 
 
-def extract(rows):
-    best, sec = {}, None
-
-    def put(k, p, v):
-        if k not in best or p < best[k][0]:
-            best[k] = (p, v)
-
-    for r in rows:
-        n, e = norm(r.get("itemDescTr")), norm(r.get("itemDescEng"))
-        if n in ("kisavadeliyukumlulukler", "currentliabilities"): sec = "st"
-        elif n in ("uzunvadeliyukumlulukler", "noncurrentliabilities"): sec = "lt"
-        elif n in ("ozkaynaklar", "equity"): sec = "eq"
-        v = num(r.get("value1"))
-        if v is None:
-            continue
-        if n in ("nakitvenakitbenzerleri",) or e == "cashandcashequivalents": put("cash", 0, v)
-        if n in ("toplamvarliklar", "toplamaktifler") or e == "totalassets": put("total_assets", 0, v)
-        if n in ("ozkaynaklar", "toplamozkaynaklar") or e in ("totalequity", "totalshareholdersequity"): put("equity", 0, v)
-        if n in ("odenmissermaye", "sermaye") or e == "paidincapital": put("paid_in_capital", 0, v)
-        for i, a in enumerate(NI):
-            if n == a or e == a:
-                put("net_income", i, v)
-        if n.startswith("isletmefaaliyetlerinden") or e.startswith("cashflowsfromoperating"): put("operating_cash_flow", 0, v)
-        if "duranvarlik" in n and "alim" in n:
-            put("capex", 0 if ("maddi" in n and "olmayan" not in n) else 1, abs(v))
-        if n == "finansalborclar" and sec == "st" or n.startswith("kisavadelifinansalborc"): put("short_term_debt", 0, v)
-        if n == "finansalborclar" and sec == "lt" or n.startswith("uzunvadelifinansalborc"): put("long_term_debt", 0, v)
-    return {k: best[k][1] if k in best else None for k in FIELDS}
-
-
-def collect(t):
-    per, grp = periods_groups(t)
-    cands, errs = [], []
-    for g in grp:
-        try:
-            prm = {"companyCode": t, "exchange": "TRY", "financialGroup": g}
-            for i, (y, p) in enumerate(per, 1):
-                prm[f"year{i}"], prm[f"period{i}"] = y, p
-            rows = (get(API, prm).json() or {}).get("value")
-            if not isinstance(rows, list) or not rows:
-                raise RuntimeError("boş")
-            x = extract(rows)
-            zero = []
-            if x["total_assets"] is not None:  # satır hiç yoksa borç yok say, işaretle
-                for k in ("short_term_debt", "long_term_debt"):
-                    if x[k] is None:
-                        x[k] = 0.0
-                        zero.append(k)
-            miss = [k for k in FIELDS if x[k] is None]
-            if miss:  # eşleşmeyen kalemler için teşhis: aday satır adları
-                kw = ("kar", "zarar", "nakit", "borc", "alim", "sermaye")
-                x["debug_rows"] = sorted({str(r.get("itemDescTr"))[:60] for r in rows
-                                          if any(k in norm(r.get("itemDescTr")) for k in kw)})[:25]
-            x.update(period=f"{per[0][0]}/{per[0][1]}", period_months=int(per[0][1]), financial_group=g,
-                     debt_assumed_zero=zero, missing_fields=miss, data_status="OK" if not miss else "PARTIAL",
-                     source="Is Yatirim Mali Tablo API", collected_at=datetime.now(timezone.utc).isoformat())
-            cands.append(x)
-        except Exception as e:
-            errs.append(f"{g}: {str(e)[:80]}")
-    if not cands:
-        raise RuntimeError(" | ".join(errs))
-    return min(cands, key=lambda c: len(c["missing_fields"]))
+def jread(p, d):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except Exception:
+        return d
 
 
 def main():
-    mk = json.loads(MARKET.read_text(encoding="utf-8")) if MARKET.exists() else {}
-    ts = sorted({r["ticker"] for r in mk.get("records", []) if r.get("ticker")})
-    if not ts:
-        sys.exit("HATA: önce veri_cek.py çalışmalı (market.json yok).")
-    old = {}
-    if OUT.exists():
-        try:
-            old = json.loads(OUT.read_text(encoding="utf-8")).get("companies", {})
-        except Exception:
-            pass
-    comp, errs = dict(old), {}
-    with ThreadPoolExecutor(4) as ex:
-        fs = {ex.submit(collect, t): t for t in ts}
-        for n, fu in enumerate(as_completed(fs), 1):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--market", default=str(ROOT / "data" / "market.json"))
+    ap.add_argument("--output", default=str(ROOT / "data" / "fundamentals.json"))
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--checkpoint", type=int, default=25)
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--only", default="")
+    a = ap.parse_args()
+    recs = jread(a.market, {}).get("records", [])
+    tickers = sorted({r["ticker"] for r in recs if isinstance(r, dict) and r.get("ticker")})
+    if a.only:
+        tickers = [t for t in a.only.upper().split(",") if t]
+    if a.limit > 0:
+        tickers = tickers[:a.limit]
+    if not tickers:
+        sys.exit("Hisse listesi bos; cikti degistirilmedi.")
+    out = Path(a.output)
+    old = jread(out, {}).get("companies", {})
+    comp = dict(old)
+    upd = failed = kept = 0
+    errors = {}
+
+    def save(done):
+        out.parent.mkdir(parents=True, exist_ok=True)
+        tmp = out.with_suffix(".tmp")
+        now = datetime.now(timezone.utc).isoformat()
+        tmp.write_text(json.dumps({"as_of": now, "collected_at": now, "source": SOURCE,
+                                   "record_count": len(comp), "updated_count": upd, "failed_count": failed,
+                                   "preserved_count": kept, "collection_complete": done, "errors": errors,
+                                   "companies": comp}, ensure_ascii=False, separators=(",", ":"), allow_nan=False),
+                       encoding="utf-8")
+        os.replace(tmp, out)
+
+    with ThreadPoolExecutor(max(1, a.workers)) as ex:
+        fs = {ex.submit(collect, t): t for t in tickers}
+        for i, fu in enumerate(as_completed(fs), 1):
             t = fs[fu]
             try:
-                comp[t] = fu.result()
+                new = fu.result()
+                prev = old.get(t)
+                if (prev and prev.get("period") == new["period"] and
+                        len(prev.get("missing_fields", [])) < len(new["missing_fields"])):
+                    comp[t] = prev
+                    kept += 1
+                else:
+                    comp[t] = new
+                    upd += 1
             except Exception as e:
-                errs[t] = str(e)[:150]
-                if t in comp:
-                    comp[t] = {**comp[t], "data_status": "STALE_PRESERVED"}
-            if n % 50 == 0:
-                print(f"{n}/{len(ts)} | tamam {sum(1 for c in comp.values() if c.get('data_status') == 'OK')}", flush=True)
+                failed += 1
+                errors[t] = str(e)[:200]
+                if t in old:
+                    kept += 1
+            if a.checkpoint > 0 and i % a.checkpoint == 0 and upd:
+                save(False)
+            if i % 50 == 0 or i == len(tickers):
+                print("%d/%d | guncel %d | hata %d | korunan %d" % (i, len(tickers), upd, failed, kept), flush=True)
+    if upd == 0:
+        sys.exit("HATA: hicbir sirket guncellenemedi; dosya degistirilmedi.")
+    save(failed == 0 and a.limit == 0 and not a.only)
     ok = sum(1 for c in comp.values() if c.get("data_status") == "OK")
-    if ok < 30:
-        sys.exit(f"HATA: yalnızca {ok} şirketin bilançosu tam; dosya yazılmadı.")
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    tmp = OUT.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"as_of": datetime.now(timezone.utc).isoformat(), "source": "Is Yatirim Mali Tablo API",
-                               "companies": comp, "errors": errs,
-                               "coverage": {"requested": len(ts), "complete": ok, "errors": len(errs)}},
-                              ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
-    os.replace(tmp, OUT)
-    print(f"Bitti | istenen {len(ts)} | tam {ok} | hata {len(errs)}")
+    print("Bitti | istenen %d | tam %d | hata %d" % (len(tickers), ok, failed))
 
 
 if __name__ == "__main__":
