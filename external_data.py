@@ -4,8 +4,9 @@
 Okur: data/market.json (fiyat ve hacim)  ->  Yazar: data/analyst_targets.json, data/ownership.json
 Kaynaklar: Yahoo Finance (yfinance, ana), borsapy (İş Yatırım/hedeffiyat.com.tr, yedek ve çapraz kontrol).
 Kural: veri uydurulmaz. İki kaynak %25'ten fazla ayrışırsa ortalama yayımlanmaz (UYUSMAZLIK).
-Kullanım: python pro_engine/external_data.py --limit 25   (ilk deneme)   |   --limit 0 (hepsi)"""
+Kullanım: python external_data.py --limit 25   (ilk deneme)   |   --limit 0 (hepsi)"""
 import argparse, json, math, os, sys, time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -124,29 +125,52 @@ def age_days(iso, now):
         return 10 ** 6
 
 
-def build(tickers, prices, yahoo, bpy, old_t, old_o, now, sleep=0.0, max_seconds=None, log=print):
+def build(tickers, prices, yahoo, bpy, old_t, old_o, now, sleep=0.0, max_seconds=None, log=print, workers=1):
     t_rec, o_rec = {}, {}
     stats = {"tried": 0, "yahoo_ok": 0, "yahoo_err": 0, "bp_ok": 0, "bp_err": 0, "target": 0, "conflict": 0, "foreign": 0}
     t0 = time.time()
     iso = now.isoformat()
-    for tk in tickers:
+
+    def fetch(tk):
         if max_seconds and time.time() - t0 > max_seconds:
-            log("Süre bütçesi doldu; kalan hisseler önceki kayıtla bırakıldı.")
-            break
-        stats["tried"] += 1
-        y = b = None
+            return None
+        y = b = ye = be = None
         try:
             y = yahoo(tk)
-            stats["yahoo_ok"] += 1 if y else 0
         except Exception as e:
-            stats["yahoo_err"] += 1
-            log("Yahoo hata %s: %s" % (tk, str(e)[:80]))
+            ye = e
         if bpy:
             try:
                 b = bpy(tk)
-                stats["bp_ok"] += 1 if b else 0
             except Exception as e:
-                stats["bp_err"] += 1
+                be = e
+        if sleep:
+            time.sleep(sleep)
+        return (y, ye, b, be)
+
+    tickers = list(tickers)
+    if workers and workers > 1:
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            results = list(zip(tickers, ex.map(fetch, tickers)))
+    else:
+        results = [(tk, fetch(tk)) for tk in tickers]
+
+    skipped = False
+    for tk, res in results:
+        if res is None:
+            skipped = True
+            continue
+        y, ye, b, be = res
+        stats["tried"] += 1
+        if ye is not None:
+            stats["yahoo_err"] += 1
+            log("Yahoo hata %s: %s" % (tk, str(ye)[:80]))
+        else:
+            stats["yahoo_ok"] += 1 if y else 0
+        if be is not None:
+            stats["bp_err"] += 1
+        else:
+            stats["bp_ok"] += 1 if b else 0
         rec = merge_target(prices.get(tk), y, b)
         if rec:
             rec["as_of"] = iso
@@ -158,8 +182,8 @@ def build(tickers, prices, yahoo, bpy, old_t, old_o, now, sleep=0.0, max_seconds
             o_rec[tk] = {"foreign_custody_pct": round(fp, 2), "source": "İş Yatırım tarama verisi (borsapy)",
                          "confidence": "ORTA", "as_of": iso}
             stats["foreign"] += 1
-        if sleep:
-            time.sleep(sleep)
+    if skipped:
+        log("Süre bütçesi doldu; kalan hisseler önceki kayıtla bırakıldı.")
     for tk, r in (old_t or {}).items():
         if tk not in t_rec and age_days(r.get("as_of", ""), now) <= KEEP_DAYS:
             t_rec[tk] = r
@@ -184,7 +208,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=25)
     ap.add_argument("--sleep", type=float, default=0.4)
-    ap.add_argument("--max-seconds", type=int, default=1500)
+    ap.add_argument("--max-seconds", type=int, default=2700)
+    ap.add_argument("--workers", type=int, default=5)
     ap.add_argument("--no-borsapy", action="store_true")
     a = ap.parse_args(argv)
     D = data_dir()
@@ -204,15 +229,18 @@ def main(argv=None):
             print("borsapy yüklenemedi; yalnızca Yahoo kullanılacak.")
     now = datetime.now(timezone.utc)
     tickers = pick_tickers(market, a.limit)
+    t_start = time.time()
     t_rec, o_rec, st = build(tickers, prices, yahoo_fetch, bpy, rd("analyst_targets.json"), rd("ownership.json"),
-                             now, a.sleep, a.max_seconds)
+                             now, a.sleep, a.max_seconds, workers=a.workers)
+    elapsed = int(time.time() - t_start)
     meta = {"schema_version": 1, "generated_at": now.isoformat(), "as_of": now.isoformat()}
     (D / "analyst_targets.json").write_text(json.dumps({**meta, "source": "Yahoo Finance + borsapy", "stats": st, "records": t_rec},
                                                        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (D / "ownership.json").write_text(json.dumps({**meta, "source": "borsapy (İş Yatırım tarama)", "records": o_rec},
                                                  ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("Harici veri | denenen", st["tried"], "| hedef", st["target"], "| uyuşmazlık", st["conflict"], "| yabancı oranı", st["foreign"],
-          "| yahoo ok/hata", st["yahoo_ok"], "/", st["yahoo_err"], "| borsapy ok/hata", st["bp_ok"], "/", st["bp_err"])
+          "| yahoo ok/hata", st["yahoo_ok"], "/", st["yahoo_err"], "| borsapy ok/hata", st["bp_ok"], "/", st["bp_err"],
+          "| süre", elapsed, "sn")
     if st["tried"] >= 10 and st["yahoo_ok"] == 0 and st["bp_ok"] == 0:
         print("HATA: hiçbir kaynaktan veri gelmedi.")
         return 1
