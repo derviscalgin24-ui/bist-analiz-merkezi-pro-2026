@@ -218,7 +218,6 @@ footer{color:var(--muted);font-size:11px;padding:22px 4px}
 <div class="panel" style="margin-top:12px"><h3>Röntgen nasıl okunur?</h3><div class="result">• <b>Kârlılık:</b> ROE ve ROA, son raporlanan net kârın özkaynak ve aktif büyüklüğüne oranıdır.<br>• <b>Nakit üretimi:</b> Faaliyet nakit akışı eksi yatırım harcaması serbest nakit akışıdır.<br>• <b>Borç baskısı:</b> Net borç = kısa + uzun vadeli borç − nakit. Net borç/özkaynak yükseldikçe kırılganlık artar.<br>• <b>Kâr kalitesi:</b> Faaliyet nakit akışı/net kâr oranı, muhasebe kârının nakde dönüşümüne dair uyarıdır; tek dönem yanıltabilir.<br>• <b>Eksik teşhisler:</b> Cari oran, likidite oranı, faiz karşılama, vade dağılımı, alacak/stok devirleri ve denetçi notları kaynak verisi bağlanana kadar hesaplanmaz.</div></div>
 </div></section>
 
- </div></section>
 <section id="timing">
 <div class="panel">
 <h2>3 · Teknik zamanlama motoru</h2>
@@ -363,10 +362,12 @@ const x=motorData.find(z=>z.ticker===ticker);
 const fundamental=window.fundamentalData?.companies?.[ticker]||{};
 const ownership=window.ownershipData?.records?.[ticker]||{};
 const targets=window.analystTargetData?.records?.[ticker]||{};
-const bvps=Number(fundamental.book_value_per_share);
+const bvps=Number(x?.motors?.valuation?.book_value_per_share??fundamental.book_value_per_share);
 const pb=Number.isFinite(bvps)&&bvps>0?Number(s.price)/bvps:null;
 const fair=Number.isFinite(Number(targets.fair_value))?Number(targets.fair_value):null;
 const discount=fair!==null&&fair>0?(fair-Number(s.price))/fair*100:null;
+const mdiscRaw=x?.motors?.valuation?.discount_pct;
+const mdisc=mdiscRaw!=null&&Number.isFinite(Number(mdiscRaw))?Number(mdiscRaw):null;
 document.getElementById("detailBody").insertAdjacentHTML("beforeend",`
 <div class="panel" style="margin-top:12px"><h3>Gerçek değer ve ucuzluk / pahalılık kontrolü</h3>
 <div class="detail-grid">
@@ -375,7 +376,7 @@ document.getElementById("detailBody").insertAdjacentHTML("beforeend",`
 <div class="detail-item"><small>Defter değerine göre prim/iskonto</small><strong>${pb===null?"—":fmt((Number(s.price)/bvps-1)*100)+"%"}</strong></div>
 <div class="detail-item"><small>Analist hedef fiyat ortalaması</small><strong>${fair===null?"Veri bağlı değil":fmt(fair)+" TL"}</strong></div>
 <div class="detail-item"><small>Analist hedefe göre potansiyel</small><strong>${discount===null?"—":fmt((fair/Number(s.price)-1)*100)+"%"}</strong></div>
-<div class="detail-item"><small>Adil değer iskontosu</small><strong>${discount===null?"Hesaplanamadı":fmt(discount)+"%"}</strong></div>
+<div class="detail-item"><small>Adil değer iskontosu</small><strong>${discount!==null?fmt(discount)+"%":mdisc!==null?fmt(mdisc)+"% (tahmini, düşük güven)":"Hesaplanamadı"}</strong></div>
 </div>
 <p class="muted small">Defter değeri İş Yatırım 2026/09 finansal tablosundan alınmıştır. PD/DD yalnızca defter değerine göre çarpandır; tek başına gerçek eder veya ucuzluk hükmü değildir. Sektör medyanı, normalize edilmiş HBK/FCF ve doğrulanmış hedef fiyat verisi olmadan adil değer üretilmez.</p>
 <h3>Fonlar ve yabancı sahiplik</h3>
