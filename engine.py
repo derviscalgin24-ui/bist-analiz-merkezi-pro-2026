@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""BIST analiz motoru 3.0: kalite, değerleme, zamanlama, risk, karar ve kural tabanlı yorum.
-Okur: data/market.json, data/fundamentals.json  ->  Yazar: data/analysis.json"""
+"""BIST analiz motoru 3.1: kalite, değerleme, zamanlama, risk, karar ve kural tabanlı yorum.
+Okur: data/market.json, data/fundamentals.json  ->  Yazar: data/analysis.json
+3.1: TTM/yıllık akışları tekrar yıllandırmaz; finansal kuruluşlar (banka/sigorta) için ayrı kalite puanı;
+     bayram tatillerinde fiyat eskime eşiği 10 gün."""
 import calendar, json, math, statistics, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 D = Path(__file__).resolve().parent / "data"
-VERSION = "3.0"
+VERSION = "3.1"
+STALE_DAYS = 10
+MIN_PE_SAMPLE = 30
+MIN_TURNOVER_TL = 1_000_000
 
 
 def num(x):
@@ -36,13 +41,14 @@ def jread(p):
 
 
 def fin(c, events):
-    """Kümülatif bilançoyu yıllıklandırır; bilanço sonrası bedelsiz/bölünmeyle pay sayısını günceller."""
+    """Bilançoyu 12 aylık akışa çevirir. Toplayıcı TTM/FY/ANNUALIZED verdiyse tekrar yıllandırmaz;
+    eski (kümülatif) dosyalar için 12/ay ile yıllandırır. Bilanço sonrası bedelsiz/bölünmeyle pay sayısını günceller."""
     try:
         y, m = (int(x) for x in str(c.get("period", "")).split("/"))
         assert 1 <= m <= 12
     except (ValueError, AssertionError):
         return None
-    af = 12.0 / m
+    af = 1.0 if c.get("flow_basis") in ("TTM", "FY", "ANNUALIZED") else 12.0 / m
     g = lambda k: num(c.get(k))
     ni, ocf, cx = (None if g(k) is None else g(k) * af for k in ("net_income", "operating_cash_flow", "capex"))
     end = datetime(y, m, calendar.monthrange(y, m)[1], tzinfo=timezone.utc).timestamp()
@@ -53,7 +59,8 @@ def fin(c, events):
     cap = g("paid_in_capital")
     cap = cap * sf if cap else cap
     return dict(ni=ni, ocf=ocf, cx=cx, eq=g("equity"), assets=g("total_assets"), sd=g("short_term_debt"),
-                ld=g("long_term_debt"), cash=g("cash"), cap=cap, months=m, zero=c.get("debt_assumed_zero") or [])
+                ld=g("long_term_debt"), cash=g("cash"), cap=cap, months=m, zero=c.get("debt_assumed_zero") or [],
+                fin=bool(c.get("is_financial")), basis=c.get("flow_basis"))
 
 
 def quality(F):
@@ -68,30 +75,35 @@ def quality(F):
     nd = F["sd"] + F["ld"] - F["cash"] if None not in (F["sd"], F["ld"], F["cash"]) else None
     nde = ratio(nd, eq) if nd is not None and eq and eq > 0 else None
     cc = ratio(ocf, ni) if ni is not None and ni > 0 and ocf is not None else None
-    comps, why = [], []  # (alınan, azami)
+    comps, why = [], []
     if roe is not None:
         comps.append((25 if roe >= .25 else 20 if roe >= .15 else 12 if roe >= .08 else 5 if roe > 0 else 0, 25))
         if roe <= 0: why.append("Negatif ROE")
     if roa is not None:
-        comps.append((15 if roa >= .12 else 12 if roa >= .06 else 6 if roa > 0 else 0, 15))
-    if fcf is not None:
-        comps.append((15 if fcf > 0 else 0, 15))
-        if fcf <= 0: why.append("Serbest nakit akışı negatif")
-    if cc is not None:
-        comps.append((15 if cc >= 1 else 10 if cc >= .7 else 5 if cc >= .3 else 0, 15))
-        if cc < .3: why.append("Kârın nakde dönüşümü zayıf")
-    if nde is not None:
-        comps.append((15 if nde <= 0 else 12 if nde <= .3 else 7 if nde <= .7 else 0, 15))
-        if nde > 1.5: why.append("Net borç yüksek")
+        lim = (.02, .01, .005) if F["fin"] else (.12, .06, 0)
+        comps.append((15 if roa >= lim[0] else 12 if roa >= lim[1] else 6 if roa > lim[2] else 0, 15))
+    if not F["fin"]:
+        if fcf is not None:
+            comps.append((15 if fcf > 0 else 0, 15))
+            if fcf <= 0: why.append("Serbest nakit akışı negatif")
+        if cc is not None:
+            comps.append((15 if cc >= 1 else 10 if cc >= .7 else 5 if cc >= .3 else 0, 15))
+            if cc < .3: why.append("Kârın nakde dönüşümü zayıf")
+        if nde is not None:
+            comps.append((15 if nde <= 0 else 12 if nde <= .3 else 7 if nde <= .7 else 0, 15))
+            if nde > 1.5: why.append("Net borç yüksek")
     if ni is not None:
         comps.append((15 if ni > 0 else 0, 15))
         if ni <= 0: why.append("Net kâr negatif/sıfır")
-    miss = [n for n, v in (("ROE", roe), ("ROA", roa), ("FCF", fcf), ("nakit dönüşümü", cc), ("net borç", nde)) if v is None]
+    miss = [] if F["fin"] else [n for n, v in (("ROE", roe), ("ROA", roa), ("FCF", fcf), ("nakit dönüşümü", cc), ("net borç", nde)) if v is None]
     base = dict(roe=roe, roa=roa, fcf=fcf, nde=nde, cc=cc, missing=miss)
-    if roe is None or len(comps) < 4:
+    need = 3 if F["fin"] else 4
+    if roe is None or len(comps) < need:
         return {**base, "score": None, "reasons": ["Zorunlu finansal alanlar eksik"] + why}
+    if F["fin"]:
+        why.append("Finansal kuruluş: nakit akışı/borç ölçüleri kullanılmadı")
     if F["zero"]:
-        why.append("Borç satırı bulunmadı, 0 varsayıldı")
+        why.append("Borç satırı bulunamadı, 0 varsayıldı")
     return {**base, "score": clamp(sum(a for a, _ in comps) / sum(b for _, b in comps) * 100), "reasons": why}
 
 
@@ -120,7 +132,7 @@ def risk(r, F):
     g = lambda k: num(r.get(k))
     atr, vol, dd = g("atr_pct"), g("volatility20_annualized_pct"), g("drawdown252_pct")
     nde = None
-    if F and None not in (F["sd"], F["ld"], F["cash"]) and F["eq"] and F["eq"] > 0:
+    if F and not F["fin"] and None not in (F["sd"], F["ld"], F["cash"]) and F["eq"] and F["eq"] > 0:
         nde = (F["sd"] + F["ld"] - F["cash"]) / F["eq"]
     s, why = 100.0, []
     if atr is not None:
@@ -137,22 +149,33 @@ def risk(r, F):
         if nde > 2: s -= 30; why.append("Çok yüksek net borç")
         elif nde > 1: s -= 20; why.append("Yüksek net borç")
         elif nde > .5: s -= 10
-    else:
+    elif not (F and F["fin"]):
         why.append("Net borç verisi eksik")
     if F and F["eq"] is not None and F["eq"] <= 0:
         s = min(s, 10); why.append("Özkaynak negatif")
     return {"score": clamp(s), "reasons": why}
 
 
-def tl(x):
-    return f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+def st(x):
+    return "VERI_YOK" if x is None else "GUCLU" if x >= 65 else "ORTA" if x >= 40 else "ZAYIF"
+
+
+def motors(R, q, tm, rk):
+    u = R["upside"]
+    return {"quality": {"status": st(R["q"]), "score": R["q"], "reasons": q["reasons"]},
+            "valuation": {"status": "VERI_YOK" if u is None else "UCUZ" if u >= 15 else "PAHALI" if u <= -15 else "MAKUL",
+                          "score": None if u is None else round(max(0.0, min(100.0, 50 + u)), 1), "fair_value": R["fair"],
+                          "upside_pct": u, "confidence": R["conf"], "reasons": [] if u is not None else ["F/K medyanı veya kâr verisi yok"]},
+            "timing": {"status": st(R["t"]), "score": R["t"], "reasons": tm["reasons"]},
+            "risk": {"status": st(R["r"]), "score": R["r"], "reasons": rk["reasons"]},
+            "flow": {"status": "VERI_YOK", "score": None, "reasons": ["Kurum/yabancı akış verisi bağlı değil"]}}
 
 
 def yorum(R):
     """Kural tabanlı Türkçe özet (üretken yapay zekâ değildir)."""
     t, p = [], R
     q = p["q"]
-    t.append(f"Kalite {q:.0f}/100" + (f" (ROE %{p['roe'] * 100:.0f}, net borç/özkaynak {p['nde']:.1f}x)." if p.get("roe") is not None and p.get("nde") is not None else ".")
+    t.append(f"Kalite {q:.0f}/100" + (f" (ROE %{p['roe'] * 100:.0f}" + (f", net borç/özkaynak {p['nde']:.1f}x" if p.get("nde") is not None else "") + ")." if p.get("roe") is not None else ".")
              if q is not None else "Finansal kalite hesaplanamadı (bilanço verisi eksik).")
     if p["upside"] is not None:
         d = "ucuz" if p["upside"] >= 15 else "pahalı" if p["upside"] <= -15 else "makul"
@@ -162,10 +185,12 @@ def yorum(R):
     if p["t"] is not None:
         t.append(f"Teknik görünüm {p['t']:.0f}/100" + (", RSI aşırı satımda." if "RSI aşırı satım" in p["reasons"] else ", RSI aşırı alımda." if "RSI aşırı alım" in p["reasons"] else "."))
     if p["r"] is not None:
-        t.append(f"Risk dayanıklılığı {p['r']:.0f}/100" + (" — " + ", ".join(x for x in p["reasons"] if "ATR" in x or "oynak" in x or "düşüş" in x or "borç" in x).lower() + "." if any(k in " ".join(p["reasons"]) for k in ("ATR", "oynak", "düşüş", "borç")) else "."))
+        ks = ("ATR", "oynak", "düşüş", "borç")
+        ex = [x for x in p["reasons"] if any(k in x for k in ks)]
+        t.append(f"Risk dayanıklılığı {p['r']:.0f}/100" + (" — " + ", ".join(ex).lower() + "." if ex else "."))
     msg = {"AL_ADAYI": "Sonuç: inceleme listesinde öncelikli aday; işlem öncesi bilanço ve haberleri doğrula.",
            "IZLE": "Sonuç: izle; belirgin bir alım avantajı yok.",
-           "SAT_INCELE": "Sonuç: değerleme göre pahalı; mevcut pozisyon varsa gözden geçir.",
+           "SAT_INCELE": "Sonuç: değerleme açısından pahalı; mevcut pozisyon varsa gözden geçir.",
            "UZAK_DUR": "Sonuç: kalite/risk düşük; sermaye koruma açısından uzak dur.",
            "VERI_BEKLE": "Sonuç: karar için veri yetersiz: " + ", ".join(p["blockers"]) + "."}[p["decision"]]
     t.append(msg)
@@ -187,7 +212,7 @@ def main():
         if F and p and p > 0 and F["ni"] and F["ni"] > 0 and F["cap"] and F["cap"] > 0:
             pe = p / (F["ni"] / F["cap"])
             if 1 <= pe <= 50: pes.append(pe)
-    mpe = statistics.median(pes) if len(pes) >= 30 else None
+    mpe = statistics.median(pes) if len(pes) >= MIN_PE_SAMPLE else None
     out = []
     for r in recs:
         t, F, p = r["ticker"], pre[r["ticker"]], num(r.get("price"))
@@ -199,7 +224,7 @@ def main():
         if "HACIM_YOK" in w and "SABIT_FIYAT" in w: bl.append("VERI_BOZUK")
         try:
             age = (now - datetime.fromisoformat(r["quote_time"])).days if r.get("quote_time") else None
-            if age is not None and age > 5: bl.append("FIYAT_ESKI")
+            if age is not None and age > STALE_DAYS: bl.append("FIYAT_ESKI")
         except (ValueError, TypeError):
             pass
         if q["score"] is None: bl.append("KALITE_VERISI_EKSIK")
@@ -214,8 +239,9 @@ def main():
                 else:
                     wn.append("SUPHELI_KAR")
         if up is not None and up > 300: wn.append("DEGERLEME_ASIRI_YUKSEK")
-        av, vv = num(r.get("avg_volume20")), p
-        if av is not None and p and av * p < 250000: wn.append("DUSUK_LIKIDITE")
+        av = num(r.get("avg_volume20"))
+        if av is not None and p and av * p < MIN_TURNOVER_TL: wn.append("DUSUK_LIKIDITE")
+        if F and F["basis"] == "ANNUALIZED": wn.append("KISA_GECMIS_BILANCO")
         qs, ts_, rs = q["score"], tm["score"], rk["score"]
         score = round(.35 * qs + .30 * ts_ + .35 * rs, 1) if None not in (qs, ts_, rs) else None
         dec = "VERI_BEKLE"
@@ -228,6 +254,7 @@ def main():
                  fair=fair, upside=up, pe=pe, pb=pb, roe=q.get("roe"), nde=q.get("nde"), conf="DUSUK" if fair else None,
                  blockers=bl, warnings=sorted(wn + [x for x in w if x == "BOLUNME_DUZELTILDI"]),
                  reasons=q["reasons"] + tm["reasons"] + rk["reasons"], period=(comp.get(t) or {}).get("period"))
+        R["motors"] = motors(R, q, tm, rk)
         R["yorum"] = yorum(R)
         out.append(R)
     dist = {}
