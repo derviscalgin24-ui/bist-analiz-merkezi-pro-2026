@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T18:03:15.606971+00:00",
+ "generated_at": "2027-01-01T18:30:52.958598+00:00",
  "source": "KAP public company disclosure search",
  "source_url": "https://www.kap.org.tr/tr/bildirim-sorgu",
  "window": {
@@ -7,9 +7,84 @@
   "to": "2027-01-01"
  },
  "status": "OK",
- "count": 1470,
- "new_in_latest_run": 1470,
+ "count": 1475,
+ "new_in_latest_run": 1475,
  "events": [
+  {
+   "id": "1720558",
+   "ticker_codes": [
+    "PAPIL"
+   ],
+   "company": "PAPİLON SAVUNMA TEKNOLOJİ VE TİCARET A.Ş.",
+   "published_at": "2027-01-01T18:27:11+00:00",
+   "subject": "Şirket Genel Bilgi Formu",
+   "summary": "",
+   "kind": "DIGER_KAP",
+   "is_late": false,
+   "is_correction": false,
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720558",
+   "source": "KAP"
+  },
+  {
+   "id": "1720557",
+   "ticker_codes": [
+    "AKYHO"
+   ],
+   "company": "AKDENİZ YATIRIM HOLDİNG A.Ş.",
+   "published_at": "2027-01-01T18:17:26+00:00",
+   "subject": "Kurumsal Yönetim Bilgi Formu (Güncelleme) - Yönetim Kurulu-2",
+   "summary": "Güncelleme",
+   "kind": "DIGER_KAP",
+   "is_late": false,
+   "is_correction": false,
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720557",
+   "source": "KAP"
+  },
+  {
+   "id": "1720556",
+   "ticker_codes": [
+    "AKYHO"
+   ],
+   "company": "AKDENİZ YATIRIM HOLDİNG A.Ş.",
+   "published_at": "2027-01-01T18:11:22+00:00",
+   "subject": "Şirket Genel Bilgi Formu",
+   "summary": "",
+   "kind": "DIGER_KAP",
+   "is_late": false,
+   "is_correction": false,
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720556",
+   "source": "KAP"
+  },
+  {
+   "id": "1720555",
+   "ticker_codes": [
+    "AKYHO"
+   ],
+   "company": "AKDENİZ YATIRIM HOLDİNG A.Ş.",
+   "published_at": "2027-01-01T18:05:35+00:00",
+   "subject": "Özel Durum Açıklaması",
+   "summary": "Yatırımcı İlişkileri Yöneticisi Değişikliği Hakkında",
+   "kind": "DIGER_KAP",
+   "is_late": false,
+   "is_correction": false,
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720555",
+   "source": "KAP"
+  },
+  {
+   "id": "1720554",
+   "ticker_codes": [
+    "AKYHO"
+   ],
+   "company": "AKDENİZ YATIRIM HOLDİNG A.Ş.",
+   "published_at": "2027-01-01T18:03:19+00:00",
+   "subject": "Özel Durum Açıklaması",
+   "summary": "Bağımsız Yönetim Kurulu Üyesi Değişikliği Hakkında",
+   "kind": "DIGER_KAP",
+   "is_late": false,
+   "is_correction": false,
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720554",
+   "source": "KAP"
+  },
   {
    "id": "1720553",
    "ticker_codes": [
