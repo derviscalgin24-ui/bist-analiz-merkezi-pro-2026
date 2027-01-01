@@ -1,0 +1,80 @@
+name: BIST Veri ve Analiz
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full = günlük tam veri + KAP, quotes = yalnız fiyat, temel = bilanço, kap = yalnız KAP bildirimleri"
+        type: choice
+        options: [full, quotes, temel, kap]
+        default: full
+  schedule:
+    - cron: "30 15 * * 1-5"      # 18:30 TR: günlük tam veri + KAP
+    - cron: "*/15 7-14 * * 1-5"  # 10:00-17:45 TR: fiyat güncelle
+    - cron: "0 3 * * 6"          # Cumartesi 06:00 TR: bilanço yenile
+permissions:
+  contents: write
+concurrency:
+  group: bist-veri
+  cancel-in-progress: false
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      MODE: ${{ inputs.mode || (github.event.schedule == '30 15 * * 1-5' && 'full') || (github.event.schedule == '0 3 * * 6' && 'temel') || 'quotes' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Kütüphaneler
+        run: pip install requests pandas numpy beautifulsoup4
+      - name: Fiyat ve teknik veri
+        if: env.MODE == 'full' || env.MODE == 'quotes'
+        run: python ingest/veri_cek.py --mode "$MODE"
+      - name: Bilanço verisi
+        if: env.MODE == 'temel'
+        run: python ingest/temel_veri.py
+      - name: KAP bildirimleri
+        if: env.MODE == 'full' || env.MODE == 'kap'
+        continue-on-error: true
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+          python ingest/kap_events.py
+      - name: Analiz motoru
+        run: python engine.py
+      - name: Veri doğrula
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          d = pathlib.Path("data")
+          mode = os.environ["MODE"]
+          m = json.loads((d / "market.json").read_text(encoding="utf-8"))
+          assert len(m["records"]) >= 400, "market.json kayıt sayısı düşük"
+          a = json.loads((d / "analysis.json").read_text(encoding="utf-8"))
+          assert len(a["records"]) >= 400, "analysis.json kayıt sayısı düşük"
+          h = d / "history.json"
+          ok = h.exists() and h.stat().st_size > 1_000_000
+          if mode == "full":
+              assert ok, "history.json eksik/boş (full modunda zorunlu)"
+          elif not ok:
+              print("UYARI: history.json eksik; 'full' modunu çalıştırın.")
+          print("Doğrulama tamam:", mode, len(m["records"]), "kayıt")
+          PY
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Veri güncelle ($MODE)"
+          for i in 1 2 3 4; do
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 8
+          done
+          exit 1
