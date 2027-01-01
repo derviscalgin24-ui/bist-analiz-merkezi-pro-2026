@@ -404,7 +404,7 @@ document.getElementById("detailBody").insertAdjacentHTML("beforeend",`
 </div>
 <p class="small muted">Rapor dönemi: ${esc(xr.period||"—")} · Kaynak: ${esc(xr.source||"—")}</p>
 <p class="result">${xr.flags.length?xr.flags.map(z=>"• "+esc(z)).join("<br>"):"Belirgin otomatik uyarı bulunmadı."}</p>
-<p class="small muted">Hesaplanamayan kontroller: ${esc(xr.missing.join(" · ")||"Yok")}</p></div>`);
+<p class="small muted">${xr.fin?"Finansal kuruluş: puan ROE ve ROA ile hesaplanır; serbest nakit akışı ve borç/nakit ölçüleri uygulanmaz.":"Hesaplanamayan kontroller: "+esc(xr.missing.join(" · ")||"Yok")}</p></div>`);
 }
 if(x){
 const m=x.motors||{};
@@ -590,6 +590,7 @@ function buildXray(ticker){
  const f=window.fundamentalData?.companies?.[ticker],s=stocks.find(z=>z.ticker===ticker);
  if(!f||!s)return null;
  const n=k=>valid(f[k])?Number(f[k]):null;
+ const fin=f.is_financial===true;
  const ni=n("net_income"),eq=n("equity"),assets=n("total_assets"),ocf=n("operating_cash_flow"),capex=n("capex"),cash=n("cash"),st=n("short_term_debt"),lt=n("long_term_debt");
  const debt=st!==null&&lt!==null?st+lt:null,netDebt=debt!==null&&cash!==null?debt-cash:null;
  const roe=ni!==null&&eq>0?ni/eq*100:null,roa=ni!==null&&assets>0?ni/assets*100:null;
@@ -598,13 +599,14 @@ function buildXray(ticker){
  const conversion=ni!==null&&ni>0&&ocf!==null?ocf/ni:null;
  let flags=[],missing=[];
  if(ni===null)missing.push("Net kâr");if(eq===null)missing.push("Özkaynak");if(assets===null)missing.push("Aktif toplamı");
- if(ocf===null||capex===null)missing.push("Serbest nakit akışı bileşenleri");
- if(st===null||lt===null||cash===null)missing.push("Borç/nakit bileşenleri");
+ if(!fin&&(ocf===null||capex===null))missing.push("Serbest nakit akışı bileşenleri");
+ if(!fin&&(st===null||lt===null||cash===null))missing.push("Borç/nakit bileşenleri");
  if(eq!==null&&eq<=0)flags.push("Özkaynak negatif veya sıfır: sermaye yapısı kritik.");
  if(ni!==null&&ni<0)flags.push("Son rapor döneminde net zarar var.");
  if(roe!==null&&roe<0)flags.push("Özkaynak kârlılığı negatif.");
  if(roe!==null&&roe<5&&roe>=0)flags.push("ROE %5 altında: özkaynak verimliliği zayıf.");
- if(roa!==null&&roa<2)flags.push("ROA %2 altında: aktiflerden kâr üretimi düşük.");
+ if(roa!==null&&!fin&&roa<2)flags.push("ROA %2 altında: aktiflerden kâr üretimi düşük.");
+ if(roa!==null&&fin&&roa<1)flags.push("ROA %1 altında: finansal kuruluş için aktif kârlılığı düşük.");
  if(fcf!==null&&fcf<0)flags.push("Yatırım harcamaları sonrası serbest nakit akışı negatif.");
  if(nde!==null&&nde>1)flags.push("Net borç özkaynağın üzerinde.");
  if(nde!==null&&nde>2)flags.push("Net borç/özkaynak 2x üzerinde: yüksek bilanço baskısı.");
@@ -615,14 +617,15 @@ function buildXray(ticker){
  let score=50,used=0;
  const add=(v,fn)=>{if(v!==null){score+=fn(v);used++;}};
  add(roe,v=>v>=20?15:v>=12?8:v>=5?0:-15);
- add(roa,v=>v>=8?10:v>=4?5:v>=2?0:-10);
+ add(roa,v=>fin?(v>=2?10:v>=1?5:v>=.5?0:-10):(v>=8?10:v>=4?5:v>=2?0:-10));
  add(fcf,v=>v>0?12:-15);
  add(nde,v=>v<=0?10:v<.5?5:v<1?0:v<2?-10:-18);
  add(cashDebt,v=>v>=.5?8:v>=.2?0:-8);
  add(conversion,v=>v>=1?8:v>=.5?0:-8);
  score=Math.max(0,Math.min(100,Math.round(score)));
- const label=used<3?"VERİ YETERSİZ":score>=70?"SAĞLAM":score>=45?"İZLE":"KRİTİK";
- return {ticker,score:used<3?null:score,label,roe,roa,fcf,netDebt,netDebtEquity:nde,cashDebt,cashConversion:conversion,flags,missing,period:f.period||f.period_label,source:f.source};
+ const need=fin?2:3;
+ const label=used<need?"VERİ YETERSİZ":score>=70?"SAĞLAM":score>=45?"İZLE":"KRİTİK";
+ return {ticker,score:used<need?null:score,label,roe,roa,fcf,netDebt,netDebtEquity:nde,cashDebt,cashConversion:conversion,fin,flags,missing,period:f.period||f.period_label,source:f.source};
 }
 function renderXray(){
  const rows=stocks.map(s=>buildXray(s.ticker)).filter(Boolean);
