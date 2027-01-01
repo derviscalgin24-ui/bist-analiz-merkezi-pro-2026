@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T17:03:11.942687+00:00",
+ "generated_at": "2027-01-01T18:03:15.606971+00:00",
  "source": "KAP public company disclosure search",
  "source_url": "https://www.kap.org.tr/tr/bildirim-sorgu",
  "window": {
@@ -7,9 +7,39 @@
   "to": "2027-01-01"
  },
  "status": "OK",
- "count": 1468,
- "new_in_latest_run": 1468,
+ "count": 1470,
+ "new_in_latest_run": 1470,
  "events": [
+  {
+   "id": "1720553",
+   "ticker_codes": [
+    "AKYHO"
+   ],
+   "company": "AKDENİZ YATIRIM HOLDİNG A.Ş.",
+   "published_at": "2027-01-01T17:58:27+00:00",
+   "subject": "Özel Durum Açıklaması",
+   "summary": "Bağlı Ortaklığımız Milya Endüstri Plastik Sanayi ve Ticaret A.Ş.'nin Üretim Faaliyetlerine Geçici Olarak Ara Verilmesi Hakkında",
+   "kind": "DIGER_KAP",
+   "is_late": false,
+   "is_correction": false,
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720553",
+   "source": "KAP"
+  },
+  {
+   "id": "1720552",
+   "ticker_codes": [
+    "PAPIL"
+   ],
+   "company": "PAPİLON SAVUNMA TEKNOLOJİ VE TİCARET A.Ş.",
+   "published_at": "2027-01-01T17:29:17+00:00",
+   "subject": "Şirket Genel Bilgi Formu",
+   "summary": "",
+   "kind": "DIGER_KAP",
+   "is_late": false,
+   "is_correction": false,
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720552",
+   "source": "KAP"
+  },
   {
    "id": "1720551",
    "ticker_codes": [
